@@ -57,6 +57,10 @@ Click a follower in your camp to open its screen: the perk tree, the story so fa
 ## Installation
 
 Download the zip from the latest [release](../../releases) and put it (unextracted) into the game's `data` folder.
+
+### Testing version
+
+Each release also has a **`-testing`** zip for trying the followers out quickly: every **Look for Followers** finds someone, hiring costs **90% less**, and **all five slots are open from day one**. Buying a round and the one-search-a-day rule still apply. Install **either** the normal zip **or** the testing zip, never both.
 The mod can be added to an existing campaign: followers already in your retinue are kept, everyone else starts unknown. Removing it from a campaign is not recommended.
 
 ## Early release: not active yet
