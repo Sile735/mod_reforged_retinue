@@ -68,51 +68,126 @@
 	right: 0;
 }
 
-/* ----- Left column ----- */
+/* ----- Tier track across the top: rounded badges joined by arrows ----- */
 
-.rr-left
+.rr-track
 {
 	position: absolute;
 	left: 3.0rem;
+	right: 3.0rem;
 	top: 1.0rem;
-	width: 40.0rem;
-	bottom: 1.0rem;
-}
-
-.rr-tiers
-{
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 0;
-	height: 3.0rem;
+	height: 5.0rem;
 }
 
 .rr-tier
 {
 	position: absolute;
 	top: 0;
-	width: 7.6rem;
-	height: 2.8rem;
-	line-height: 2.8rem;
+	width: 17.0rem;
+	height: 5.0rem;
+	border-radius: 2.5rem;
+	border: 0.2rem solid #5c4529;
+	background: -webkit-linear-gradient(top, #2a2018 0%, #120c08 100%);
 	text-align: center;
+}
+
+.rr-tier-name
+{
+	line-height: 2.6rem;
+	margin-top: 0.2rem;
 	color: #8f7e5f;
-	background-color: rgba(0, 0, 0, 0.45);
-	border: 0.1rem solid #5c4529;
-	overflow: hidden;
+}
+
+.rr-tier-sub
+{
+	line-height: 1.6rem;
+	color: #6b5a40;
 }
 
 .rr-tier.is-done
 {
-	color: #d9b26a;
-	border-color: #8a6d3e;
+	border-color: #a8834b;
+	background: -webkit-linear-gradient(top, #4a3620 0%, #241a10 100%);
+}
+
+.rr-tier.is-done .rr-tier-name
+{
+	color: #e9c77d;
+}
+
+.rr-tier.is-done .rr-tier-sub
+{
+	color: #7fc46b;
 }
 
 .rr-tier.is-current
 {
+	border-color: #fff2c4;
+	background: -webkit-linear-gradient(top, #e6c27c 0%, #a87c3c 100%);
+	box-shadow: 0 0 1.6rem #e9c77d;
+}
+
+.rr-tier.is-current .rr-tier-name
+{
 	color: #1a120c;
-	background-color: #c9a45c;
-	border-color: #f0d79a;
+}
+
+.rr-tier.is-current .rr-tier-sub
+{
+	color: #3a2a17;
+}
+
+/* Arrow between two badges: a bar and a head */
+.rr-tier-arrow
+{
+	position: absolute;
+	top: 1.6rem;
+	width: 5.0rem;
+	height: 1.8rem;
+}
+
+.rr-tier-arrow-bar
+{
+	position: absolute;
+	left: 0;
+	top: 0.6rem;
+	width: 3.4rem;
+	height: 0.6rem;
+	border-radius: 0.3rem;
+	background-color: #5c4529;
+}
+
+.rr-tier-arrow-head
+{
+	position: absolute;
+	left: 3.2rem;
+	top: 0;
+	width: 0;
+	height: 0;
+	border-top: 0.9rem solid transparent;
+	border-bottom: 0.9rem solid transparent;
+	border-left: 1.6rem solid #5c4529;
+}
+
+.rr-tier-arrow.is-done .rr-tier-arrow-bar
+{
+	background-color: #e9c77d;
+}
+
+.rr-tier-arrow.is-done .rr-tier-arrow-head
+{
+	border-left-color: #e9c77d;
+}
+
+/* ----- Left column: story and goals ----- */
+
+.rr-left
+{
+	position: absolute;
+	left: 3.0rem;
+	top: 7.0rem;
+	width: 40.0rem;
+	bottom: 1.0rem;
 }
 
 .rr-box
@@ -126,13 +201,13 @@
 
 .rr-story-box
 {
-	top: 3.8rem;
-	height: 34.0rem;
+	top: 0;
+	height: 32.0rem;
 }
 
 .rr-goals-box
 {
-	top: 38.8rem;
+	top: 33.0rem;
 	bottom: 0;
 }
 
@@ -266,10 +341,10 @@
 .rr-field
 {
 	position: absolute;
-	left: 46.0rem;
-	top: 1.0rem;
-	width: 84.0rem;
-	height: 72.0rem;
+	left: 47.0rem;
+	top: 7.0rem;
+	width: 80.5rem;
+	height: 69.0rem;
 	overflow: hidden;
 }
 
@@ -279,7 +354,7 @@
 	position: absolute;
 	right: 0;
 	top: 0;
-	height: 54.0rem;
+	height: 51.7rem;
 	opacity: 0.3;
 }
 
@@ -306,6 +381,34 @@
 	height: 0.6rem;
 	margin-top: -0.3rem;
 	background-color: #e9c77d;
+	opacity: 1.0;
+}
+
+/* Arrowhead touching the later perk: its tip sits at (left, top) and it turns around the tip */
+.rr-arrow-head
+{
+	position: absolute;
+	width: 0;
+	height: 0;
+	margin-left: -1.6rem;
+	margin-top: -0.9rem;
+	border-top: 0.9rem solid transparent;
+	border-bottom: 0.9rem solid transparent;
+	border-left: 1.6rem solid #5c4529;
+	opacity: 0.8;
+	-webkit-transform-origin: 100% 50%;
+	transform-origin: 100% 50%;
+}
+
+.rr-arrow-head.is-open
+{
+	border-left-color: #a8834b;
+	opacity: 0.9;
+}
+
+.rr-arrow-head.is-owned
+{
+	border-left-color: #e9c77d;
 	opacity: 1.0;
 }
 

@@ -3,10 +3,14 @@
 // follower's slot is clicked; Back returns to the camp, Swap Follower opens the hire screen for that slot.
 "use strict";
 
-// Perk positions come in a 700 x 600 field and are scaled up to the 84 x 72rem perk field; 1rem = 10px in the game's UI
+// Perk positions come in a 700 x 600 field and are scaled up to the 80.5 x 69rem perk field; 1rem = 10px in the game's UI
 var RRFollowerScreen = {
-	Scale: 1.2,
-	toRem: function (_px) { return (_px * RRFollowerScreen.Scale / 10) + 'rem'; }
+	Scale: 1.15,
+	NodeRadius: 35,		// px on screen (the 7rem circle)
+	ArrowLength: 16,	// px on screen
+	toRem: function (_px) { return (_px * RRFollowerScreen.Scale / 10) + 'rem'; },
+	// Screen px -> field units
+	toField: function (_px) { return _px / RRFollowerScreen.Scale; }
 };
 
 // Script errors are sent to the game log (they would otherwise vanish silently)
@@ -111,17 +115,33 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	var content = this.mRRDialog.findDialogContentContainer();
 	content.empty();
 
-	// ----- Left column: tiers, story, goals -----
-	var left = $('<div class="rr-left"/>');
-	content.append(left);
-
-	var tiers = $('<div class="rr-tiers"/>');
-	left.append(tiers);
+	// ----- Tier track across the top: five badges joined by arrows -----
+	var track = $('<div class="rr-track"/>');
+	content.append(track);
+	var badgeWidth = 17.0, gapWidth = 7.0;
+	var trackLeft = (130.0 - (5 * badgeWidth + 4 * gapWidth)) / 2;
 	for (var t = 0; t < _data.TierNames.length; ++t)
 	{
-		var state = t < _data.Tier ? 'is-done' : (t === _data.Tier ? 'is-current' : '');
-		tiers.append($('<div class="rr-tier text-font-small ' + state + '">' + _data.TierNames[t] + '</div>').css('left', (t * 8.1) + 'rem'));
+		var state = t < _data.Tier ? 'is-done' : (t === _data.Tier ? 'is-current' : 'is-future');
+		var sub = t < _data.Tier ? '&#10003; Reached' : (t === _data.Tier ? 'Current tier' : _data.TierPoints[t] + ' perk points');
+		var badge = $('<div class="rr-tier ' + state + '"/>').css('left', (trackLeft + t * (badgeWidth + gapWidth)) + 'rem');
+		badge.append($('<div class="rr-tier-name title-font-normal font-bold">' + _data.TierNames[t] + '</div>'));
+		badge.append($('<div class="rr-tier-sub text-font-small">' + sub + '</div>'));
+		track.append(badge);
+
+		if (t < _data.TierNames.length - 1)
+		{
+			// The arrow to the next tier turns gold once that tier is reached
+			var arrow = $('<div class="rr-tier-arrow' + (t < _data.Tier ? ' is-done' : '') + '"/>').css('left', (trackLeft + t * (badgeWidth + gapWidth) + badgeWidth + 1.0) + 'rem');
+			arrow.append($('<div class="rr-tier-arrow-bar"/>'));
+			arrow.append($('<div class="rr-tier-arrow-head"/>'));
+			track.append(arrow);
+		}
 	}
+
+	// ----- Left column: story, goals -----
+	var left = $('<div class="rr-left"/>');
+	content.append(left);
 
 	var storyBox = $('<div class="rr-box rr-story-box"/>');
 	left.append(storyBox);
@@ -178,7 +198,10 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	for (var i = 0; i < _data.Perks.length; ++i)
 		byId[_data.Perks[i].ID] = _data.Perks[i];
 
-	// Lines from each perk to the perks it needs (drawn first, under the circles)
+	// Arrows from each required perk to the perk that needs it (drawn first, under the circles).
+	// The line runs from circle edge to circle edge and ends in an arrowhead touching the later perk.
+	var radius = RRFollowerScreen.toField(RRFollowerScreen.NodeRadius + 2);
+	var arrowLength = RRFollowerScreen.toField(RRFollowerScreen.ArrowLength);
 	for (i = 0; i < _data.Perks.length; ++i)
 	{
 		var perk = _data.Perks[i];
@@ -186,13 +209,18 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 		{
 			var from = byId[perk.Needs[n]];
 			var dx = perk.X - from.X, dy = perk.Y - from.Y;
-			var length = Math.sqrt(dx * dx + dy * dy);
+			var distance = Math.sqrt(dx * dx + dy * dy);
+			var ux = dx / distance, uy = dy / distance;
 			var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+			var rotate = '-webkit-transform:rotate(' + angle + 'deg);transform:rotate(' + angle + 'deg);';	// the game's UI needs -webkit-
 			var cls = perk.Owned ? 'is-owned' : (from.Owned ? 'is-open' : '');
-			// The game's UI needs the -webkit- prefix for rotations, so the style is written out in full
-			var style = 'left:' + RRFollowerScreen.toRem(from.X) + ';top:' + RRFollowerScreen.toRem(from.Y) + ';width:' + RRFollowerScreen.toRem(length)
-				+ ';-webkit-transform:rotate(' + angle + 'deg);transform:rotate(' + angle + 'deg);';
-			field.append($('<div class="rr-line ' + cls + '" style="' + style + '"/>'));
+
+			var startX = from.X + ux * radius, startY = from.Y + uy * radius;
+			var tipX = perk.X - ux * radius, tipY = perk.Y - uy * radius;
+			var lineLength = Math.max(0, distance - 2 * radius - arrowLength);
+			field.append($('<div class="rr-line ' + cls + '" style="left:' + RRFollowerScreen.toRem(startX) + ';top:' + RRFollowerScreen.toRem(startY)
+				+ ';width:' + RRFollowerScreen.toRem(lineLength) + ';' + rotate + '"/>'));
+			field.append($('<div class="rr-arrow-head ' + cls + '" style="left:' + RRFollowerScreen.toRem(tipX) + ';top:' + RRFollowerScreen.toRem(tipY) + ';' + rotate + '"/>'));
 		}
 	}
 
