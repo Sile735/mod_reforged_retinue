@@ -3,9 +3,10 @@
 // follower's slot is clicked; Back returns to the camp, Swap Follower opens the hire screen for that slot.
 "use strict";
 
-// Perk positions come in a 700 x 600 field; 1rem = 10px in the game's UI
+// Perk positions come in a 700 x 600 field and are scaled up to the 84 x 72rem perk field; 1rem = 10px in the game's UI
 var RRFollowerScreen = {
-	toRem: function (_px) { return (_px / 10) + 'rem'; }
+	Scale: 1.2,
+	toRem: function (_px) { return (_px * RRFollowerScreen.Scale / 10) + 'rem'; }
 };
 
 // Script errors are sent to the game log (they would otherwise vanish silently)
@@ -54,14 +55,14 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 	// Footer: Back and Swap Follower
 	var bar = $('<div class="l-button-bar rr-button-bar"/>');
 	this.mRRDialog.findDialogFooterContainer().append(bar);
-	var back = $('<div class="rr-footer-button"/>');
+	var back = $('<div class="rr-footer-button is-left"/>');
 	bar.append(back);
 	back.createTextButton('Back', function ()
 	{
 		self.rrCloseFollower();
 		SQ.call(self.mSQHandle, 'rr_onBack');
 	}, '', 1);
-	var swap = $('<div class="rr-footer-button"/>');
+	var swap = $('<div class="rr-footer-button is-right"/>');
 	bar.append(swap);
 	swap.createTextButton('Swap Follower', function ()
 	{
@@ -119,7 +120,7 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	for (var t = 0; t < _data.TierNames.length; ++t)
 	{
 		var state = t < _data.Tier ? 'is-done' : (t === _data.Tier ? 'is-current' : '');
-		tiers.append($('<div class="rr-tier text-font-small ' + state + '">' + _data.TierNames[t] + '</div>'));
+		tiers.append($('<div class="rr-tier text-font-small ' + state + '">' + _data.TierNames[t] + '</div>').css('left', (t * 8.1) + 'rem'));
 	}
 
 	var storyBox = $('<div class="rr-box rr-story-box"/>');
@@ -188,9 +189,10 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 			var length = Math.sqrt(dx * dx + dy * dy);
 			var angle = Math.atan2(dy, dx) * 180 / Math.PI;
 			var cls = perk.Owned ? 'is-owned' : (from.Owned ? 'is-open' : '');
-			var line = $('<div class="rr-line ' + cls + '"/>');
-			line.css({ left: RRFollowerScreen.toRem(from.X), top: RRFollowerScreen.toRem(from.Y), width: RRFollowerScreen.toRem(length), transform: 'rotate(' + angle + 'deg)' });
-			field.append(line);
+			// The game's UI needs the -webkit- prefix for rotations, so the style is written out in full
+			var style = 'left:' + RRFollowerScreen.toRem(from.X) + ';top:' + RRFollowerScreen.toRem(from.Y) + ';width:' + RRFollowerScreen.toRem(length)
+				+ ';-webkit-transform:rotate(' + angle + 'deg);transform:rotate(' + angle + 'deg);';
+			field.append($('<div class="rr-line ' + cls + '" style="' + style + '"/>'));
 		}
 	}
 
@@ -221,8 +223,8 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Finish a step of goals to earn one.</div>';
 				tip.html(html);
 				// Show the tip beside the perk, on whichever side has room
-				var left = perk.X < 420 ? perk.X + 40 : perk.X - 300;
-				var top = Math.min(perk.Y - 20, 440);
+				var left = perk.X < 420 ? perk.X + 40 : perk.X - 330;
+				var top = Math.min(perk.Y - 20, 430);
 				tip.css({ left: RRFollowerScreen.toRem(left), top: RRFollowerScreen.toRem(top) });
 				tip.removeClass('display-none');
 			});

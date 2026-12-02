@@ -1,5 +1,7 @@
-/* Reforged Retinue: the follower screen inside the camp. Content area of a 1024x768 dialog: 102.4rem x 62.8rem.
-   Left: tiers, story and goals (30rem). Right: the perk field, 70 x 60rem (perk positions come in px / 10). */
+/* Reforged Retinue: the follower screen inside the camp.
+   Dialog 136 x 90rem; content area (below the 8rem header, above the 6rem footer) 136 x 76rem.
+   Left: tiers, story and goals (40rem). Right: the perk field, 84 x 72rem; perk positions come in a 700 x 600
+   field and are scaled by RRFollowerScreen.Scale (1.2) in the script. Note: this UI needs -webkit- prefixes. */
 
 /* Covers the whole camp screen, above the camp's own dialogs (they use z-index 1-2) */
 .world-campfire-screen > .rr-follower-layer
@@ -22,28 +24,48 @@
 	left: 0;
 	right: 0;
 	bottom: 0;
-	width: 102.4rem;
-	height: 76.8rem;
+	width: 136.0rem;
+	height: 90.0rem;
 	margin: auto;
 }
 
-.rr-button-bar
+/* The game's 1024x768 dialog skin, stretched to our size */
+.rr-follower-dialog .ui-control.dialog
 {
-	position: absolute;
-	left: 0;
-	right: 0;
-	top: 1.2rem;
-	height: 4.0rem;
-	text-align: center;
+	background-size: 136.0rem 90.0rem;
 }
 
-.rr-footer-button
+/* ----- Footer: Back and Swap Follower, the game's button skin (17.5 x 4.3rem) ----- */
+
+.rr-follower-dialog .rr-button-bar
 {
-	display: inline-block;
-	position: relative;
-	width: 20.0rem;
-	height: 4.1rem;
-	margin: 0 1.0rem;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 38.0rem;
+	height: 4.3rem;
+	margin: auto;
+}
+
+.rr-follower-dialog .rr-footer-button
+{
+	position: absolute;
+	top: 0;
+	width: 17.5rem;
+	height: 4.3rem;
+	line-height: 3.0rem;
+}
+
+.rr-follower-dialog .rr-footer-button.is-left
+{
+	left: 0;
+}
+
+.rr-follower-dialog .rr-footer-button.is-right
+{
+	right: 0;
 }
 
 /* ----- Left column ----- */
@@ -51,9 +73,9 @@
 .rr-left
 {
 	position: absolute;
-	left: 2.0rem;
+	left: 3.0rem;
 	top: 1.0rem;
-	width: 30.0rem;
+	width: 40.0rem;
 	bottom: 1.0rem;
 }
 
@@ -63,20 +85,21 @@
 	left: 0;
 	right: 0;
 	top: 0;
-	height: 2.6rem;
+	height: 3.0rem;
 }
 
 .rr-tier
 {
-	display: inline-block;
-	width: 5.6rem;
-	height: 2.4rem;
-	line-height: 2.4rem;
-	margin-right: 0.2rem;
+	position: absolute;
+	top: 0;
+	width: 7.6rem;
+	height: 2.8rem;
+	line-height: 2.8rem;
 	text-align: center;
 	color: #8f7e5f;
 	background-color: rgba(0, 0, 0, 0.45);
 	border: 0.1rem solid #5c4529;
+	overflow: hidden;
 }
 
 .rr-tier.is-done
@@ -103,13 +126,13 @@
 
 .rr-story-box
 {
-	top: 3.2rem;
-	height: 27.0rem;
+	top: 3.8rem;
+	height: 34.0rem;
 }
 
 .rr-goals-box
 {
-	top: 31.0rem;
+	top: 38.8rem;
 	bottom: 0;
 }
 
@@ -119,8 +142,8 @@
 	left: 1.0rem;
 	right: 1.0rem;
 	top: 0.4rem;
-	height: 2.8rem;
-	line-height: 2.8rem;
+	height: 3.2rem;
+	line-height: 3.2rem;
 }
 
 .rr-box-count
@@ -134,13 +157,18 @@
 	position: absolute;
 	left: 0.4rem;
 	right: 0.4rem;
-	top: 3.4rem;
+	top: 4.0rem;
 	bottom: 0.4rem;
 }
 
 .rr-chapter
 {
-	margin: 0.4rem 0.8rem 1.0rem 0.6rem;
+	margin: 0.4rem 1.2rem 1.2rem 0.8rem;
+}
+
+.rr-chapter-title
+{
+	line-height: 2.4rem;
 }
 
 .rr-chapter-tier
@@ -153,7 +181,7 @@
 .rr-chapter-text
 {
 	margin-top: 0.3rem;
-	line-height: 1.8rem;
+	line-height: 2.0rem;
 }
 
 .rr-chapter.is-locked .rr-chapter-title,
@@ -165,9 +193,14 @@
 
 .rr-step
 {
-	margin: 0.4rem 0.8rem 0.8rem 0.6rem;
-	padding-bottom: 0.6rem;
+	margin: 0.4rem 1.2rem 0.8rem 0.8rem;
+	padding-bottom: 0.8rem;
 	border-bottom: 0.1rem solid rgba(92, 69, 41, 0.5);
+}
+
+.rr-step-head
+{
+	line-height: 2.4rem;
 }
 
 .rr-step-reward
@@ -184,7 +217,12 @@
 
 .rr-goal
 {
-	margin: 0.4rem 0 0 1.4rem;
+	margin: 0.4rem 0 0 1.6rem;
+}
+
+.rr-goal-text
+{
+	line-height: 2.0rem;
 }
 
 .rr-goal.is-done .rr-goal-text
@@ -196,8 +234,8 @@
 .rr-bar
 {
 	position: relative;
-	height: 1.4rem;
-	margin-top: 0.2rem;
+	height: 1.8rem;
+	margin-top: 0.3rem;
 	background-color: #0b0806;
 	border: 0.1rem solid #a8834b;
 }
@@ -218,7 +256,7 @@
 	right: 0;
 	top: 0;
 	bottom: 0;
-	line-height: 1.4rem;
+	line-height: 1.6rem;
 	text-align: center;
 	color: #ffffff;
 }
@@ -228,10 +266,10 @@
 .rr-field
 {
 	position: absolute;
-	left: 31.4rem;
+	left: 46.0rem;
 	top: 1.0rem;
-	width: 70.0rem;
-	height: 60.0rem;
+	width: 84.0rem;
+	height: 72.0rem;
 	overflow: hidden;
 }
 
@@ -241,36 +279,43 @@
 	position: absolute;
 	right: 0;
 	top: 0;
-	height: 45.0rem;
+	height: 54.0rem;
 	opacity: 0.3;
 }
 
+/* Lines between perks: solid bars rotated in place (the script sets their angle) */
 .rr-line
 {
 	position: absolute;
-	height: 0;
-	border-top: 0.4rem dashed #5c4529;
+	height: 0.5rem;
+	margin-top: -0.25rem;
+	background-color: #5c4529;
+	opacity: 0.8;
+	-webkit-transform-origin: 0 50%;
 	transform-origin: 0 50%;
-	margin-top: -0.2rem;
 }
 
 .rr-line.is-open
 {
-	border-top-color: #a8834b;
+	background-color: #a8834b;
+	opacity: 0.9;
 }
 
 .rr-line.is-owned
 {
-	border-top: 0.5rem solid #e9c77d;
+	height: 0.6rem;
+	margin-top: -0.3rem;
+	background-color: #e9c77d;
+	opacity: 1.0;
 }
 
 .rr-node
 {
 	position: absolute;
-	width: 5.8rem;
-	height: 5.8rem;
-	margin-left: -2.9rem;
-	margin-top: -2.9rem;
+	width: 7.0rem;
+	height: 7.0rem;
+	margin-left: -3.5rem;
+	margin-top: -3.5rem;
 	border-radius: 50%;
 	border: 0.4rem solid #5c4529;
 	background-color: #120c08;
@@ -278,20 +323,20 @@
 
 .rr-node.is-base
 {
-	border-width: 0.5rem;
+	border-width: 0.6rem;
 }
 
 .rr-node.is-owned
 {
 	border-color: #e9c77d;
 	background-color: #3a2a17;
-	box-shadow: 0 0 1.2rem #e9c77d;
+	box-shadow: 0 0 1.4rem #e9c77d;
 }
 
 .rr-node.is-available
 {
 	border-color: #c9a45c;
-	cursor: pointer;
+	-webkit-animation: rr-pulse 1.8s ease-in-out infinite;
 	animation: rr-pulse 1.8s ease-in-out infinite;
 }
 
@@ -305,10 +350,17 @@
 	opacity: 0.55;
 }
 
+@-webkit-keyframes rr-pulse
+{
+	0% { box-shadow: 0 0 0.2rem #c9a45c; }
+	50% { box-shadow: 0 0 1.6rem #fff2c4; }
+	100% { box-shadow: 0 0 0.2rem #c9a45c; }
+}
+
 @keyframes rr-pulse
 {
 	0% { box-shadow: 0 0 0.2rem #c9a45c; }
-	50% { box-shadow: 0 0 1.4rem #fff2c4; }
+	50% { box-shadow: 0 0 1.6rem #fff2c4; }
 	100% { box-shadow: 0 0 0.2rem #c9a45c; }
 }
 
@@ -317,18 +369,19 @@
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	width: 3.0rem;
-	height: 3.0rem;
-	margin-left: -1.5rem;
-	margin-top: -1.5rem;
+	width: 3.6rem;
+	height: 3.6rem;
+	margin-left: -1.8rem;
+	margin-top: -1.8rem;
 }
 
 .rr-node-name
 {
 	position: absolute;
-	left: -5.0rem;
-	right: -5.0rem;
-	top: 6.0rem;
+	left: -6.0rem;
+	right: -6.0rem;
+	top: 7.0rem;
+	line-height: 2.0rem;
 	text-align: center;
 	color: #dccaa4;
 	text-shadow: 0 0 0.3rem #000000;
@@ -343,8 +396,8 @@
 {
 	position: absolute;
 	left: 0.4rem;
-	bottom: 2.6rem;
-	width: 11.0rem;
+	bottom: 3.2rem;
+	width: 14.0rem;
 	padding: 0.6rem 0;
 	text-align: center;
 	background-color: rgba(0, 0, 0, 0.6);
@@ -353,6 +406,7 @@
 
 .rr-points-number
 {
+	line-height: 3.6rem;
 	color: #8f7e5f;
 }
 
@@ -363,6 +417,7 @@
 
 .rr-points-label
 {
+	line-height: 2.0rem;
 	color: #8f7e5f;
 }
 
@@ -371,6 +426,7 @@
 	position: absolute;
 	left: 0.4rem;
 	bottom: 0.4rem;
+	line-height: 2.4rem;
 	color: #8f7e5f;
 	font-style: italic;
 }
@@ -378,28 +434,35 @@
 .rr-tip
 {
 	position: absolute;
-	width: 28.0rem;
-	padding: 0.8rem 1.0rem;
-	background-color: rgba(20, 14, 9, 0.95);
+	width: 34.0rem;
+	padding: 1.0rem 1.2rem;
+	background-color: rgba(20, 14, 9, 0.96);
 	border: 0.1rem solid #a8834b;
 	z-index: 10;
+}
+
+.rr-tip-title
+{
+	line-height: 2.6rem;
 }
 
 .rr-tip-state
 {
 	color: #8f7e5f;
 	font-style: italic;
+	line-height: 2.0rem;
 	margin-bottom: 0.4rem;
 }
 
 .rr-tip-text
 {
-	line-height: 1.8rem;
+	line-height: 2.0rem;
 }
 
 .rr-tip-req
 {
 	margin-top: 0.4rem;
+	line-height: 2.0rem;
 	color: #8f7e5f;
 }
 
@@ -411,5 +474,6 @@
 .rr-tip-act
 {
 	margin-top: 0.4rem;
+	line-height: 2.0rem;
 	color: #7fc46b;
 }
