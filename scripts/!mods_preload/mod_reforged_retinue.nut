@@ -7,7 +7,7 @@
 ::RR <- {
 	ID = "mod_reforged_retinue",
 	Name = "Reforged Retinue",
-	Version = "0.1.6",	// keep in sync with the GitHub release tag
+	Version = "0.1.7",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_retinue"
 };
 
@@ -49,6 +49,8 @@ foreach (requirement in requiredMods)
 	local idx = requirement.find(" ");
 	queueLoadOrder.push(">" + (idx == null ? requirement : requirement.slice(0, idx)));
 }
+// Optional mods we hook into when present: load after them (ignored when they aren't installed)
+queueLoadOrder.push(">mod_EIMO");	// repairs at a nearby smith from the inventory screen count for the Armorer
 
 ::RR.HooksMod.queue(queueLoadOrder, function() {
 	::RR.checkConflictWithFilename();

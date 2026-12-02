@@ -75,6 +75,9 @@ Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps f
 
 ## Changelog
 
+**0.1.7**
+- Repairs paid at a nearby smith from the inventory screen (mod *EIMO*) now count for the Armorer's smith goal
+
 **0.1.6**
 - Fixed: the game crashed when a brother used Bandages (or a used-up item) in battle
 

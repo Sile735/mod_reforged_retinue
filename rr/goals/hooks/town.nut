@@ -155,3 +155,23 @@ local snapshot = function( _stash )
 		return ret;
 	}}.craft;
 });
+
+// EIMO (End's Inventory Management Overhaul) can pay a nearby town's smith from the inventory screen.
+// Every item it repairs that way counts like a repair at the smith.
+if (::Hooks.hasMod("mod_EIMO"))
+{
+	::RR.HooksMod.hook("scripts/ui/screens/character/character_screen", function(q) {
+		q.eimo_paidRepairItem = @(__original) { function eimo_paidRepairItem( _item )
+		{
+			local damaged = false;
+			try
+			{
+				damaged = _item.getCondition() < _item.getConditionMax();
+			}
+			catch (e) {}
+			__original(_item);
+			if (damaged)
+				::RR.Goals.progress("smith_repairs");
+		}}.eimo_paidRepairItem;
+	});
+}
