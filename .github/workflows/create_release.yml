@@ -22,8 +22,8 @@ jobs:
       - name: Create versioned ZIPs
         run: |
           # The zip root must contain scripts/ etc. directly, exactly as in the game's data folder.
-          # Development-only files are left out: git files, the BBBuilder cache, the testing add-on.
-          zip -r "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" . -x '*.git*' '.bbbuilder/*' '.editorconfig' '*.sublime-*' 'testing/*'
+          # Development-only files are left out: git files, the BBBuilder cache, the testing add-on, the brush sources.
+          zip -r "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" . -x '*.git*' '.bbbuilder/*' '.editorconfig' '*.sublime-*' 'testing/*' 'unpacked_brushes/*'
           # Testing build: the same zip plus the contents of testing/ at the zip root
           cp "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" "mod_reforged_retinue-${{ github.event.release.tag_name }}-testing.zip"
           (cd testing && zip -r "../mod_reforged_retinue-${{ github.event.release.tag_name }}-testing.zip" .)

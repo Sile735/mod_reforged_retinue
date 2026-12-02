@@ -37,6 +37,8 @@ You still have **5 retinue slots**, so one follower is always left out.
 
 Click a follower in your camp to open its screen: the perk tree, the story so far, the goals and your perk points.
 
+While **the Pathfinder** rides with you, a faint shadow on the world map marks how far your company can see. It shrinks at night and grows on hills and mountains. If you use the mod *Vision Radius*, that mod shows it instead.
+
 ## Camp
 
 - Each cart upgrade (Cart, Wagon, Big Wagon) adds **45** stash slots instead of 27. This replaces the mod *Better Cart and Quartermaster*.
@@ -72,6 +74,9 @@ Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps f
 ---
 
 ## Changelog
+
+**0.1.3**
+- The Pathfinder shows your sight range on the world map as a faint shadow (left to *Vision Radius* if that mod is installed)
 
 **0.1.2**
 - Hiring prices set by how much each follower does: Warden and Pathfinder 1,500, Steward and Armorer 1,250, Herald 1,000, Fence 750
