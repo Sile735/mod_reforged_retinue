@@ -1,0 +1,125 @@
+// The retinue manager: our six followers replace the base game's, slots open by renown, and old follower checks
+// are answered per perk (rr/compat.nut).
+::RR.HooksMod.hook("scripts/retinue/retinue_manager", function(q) {
+	// The base game creates every script in scripts/retinue/followers/, ours included. Keep only ours as hireable;
+	// the old ones stay available to the compatibility layer.
+	q.create = @(__original) { function create()
+	{
+		__original();
+		::RR.State.Swaps = 0;	// a new world: nothing replaced yet (a loaded save restores its own count)
+
+		local ours = [];
+		foreach (follower in this.m.Followers)
+		{
+			if (follower.getID().find("follower.rr_") == 0)
+				ours.push(follower);
+			else
+				::RR.OldFollowers[follower.getID()] <- follower;
+		}
+		this.m.Followers = ours;
+	}}.create;
+
+	q.getRRFollowers <- function()
+	{
+		return this.m.Followers;
+	}
+
+	q.getRRFollower <- function( _id )
+	{
+		foreach (follower in this.m.Followers)
+		{
+			if (follower.getID() == _id)
+				return follower;
+		}
+		return null;
+	}
+
+	q.isInSlot <- function( _id )
+	{
+		foreach (follower in this.m.Slots)
+		{
+			if (follower != null && follower.getID() == _id)
+				return true;
+		}
+		return false;
+	}
+
+	// Old follower IDs count as present when the merged follower has the matching perk
+	q.hasFollower = @(__original) { function hasFollower( _id )
+	{
+		if (_id in ::RR.Compat)
+			return ::RR.isCompatActive(_id);
+		return __original(_id);
+	}}.hasFollower;
+
+	// Only the Bounty Hunter and the Cartographer are fetched to call their methods (champion and location rewards)
+	q.getFollower = @(__original) { function getFollower( _id )
+	{
+		if (_id in ::RR.Compat)
+			return ::RR.isCompatActive(_id) && _id in ::RR.OldFollowers ? ::RR.OldFollowers[_id] : null;
+		return __original(_id);
+	}}.getFollower;
+
+	// Slots open at fixed renown (::RR.Const.SlotRenown) instead of the base game's reputation levels
+	q.getNumberOfUnlockedSlots = @() { function getNumberOfUnlockedSlots()
+	{
+		local renown = ::World.Assets.getBusinessReputation();
+		local unlocked = 0;
+		foreach (needed in ::RR.Const.SlotRenown)
+		{
+			if (renown >= needed)
+				unlocked++;
+		}
+		return ::Math.min(unlocked, this.m.Slots.len());
+	}}.getNumberOfUnlockedSlots;
+
+	// Copy of the base game with our slot unlocks
+	q.getCurrentFollowersForUI = @() { function getCurrentFollowersForUI()
+	{
+		local ret = [];
+		ret.resize(this.m.Slots.len());
+		local unlocked = this.getNumberOfUnlockedSlots();
+
+		foreach (i, follower in this.m.Slots)
+		{
+			if (follower != null)
+				ret[i] = { Image = follower.getImage(), ID = follower.getID(), Slot = i };
+			else if (i >= unlocked)
+				ret[i] = { Image = "ui/campfire/locked_slot", ID = "locked", Slot = i };
+			else
+				ret[i] = { Image = "ui/campfire/free_slot", ID = "free", Slot = i };
+		}
+		return ret;
+	}}.getCurrentFollowersForUI;
+
+	// Replacing a follower makes every later hire more expensive; a newly hired follower fixes its story
+	q.setFollower = @(__original) { function setFollower( _slot, _follower )
+	{
+		local previous = this.m.Slots[_slot];
+		if (previous != null && (_follower == null || previous.getID() != _follower.getID()))
+			::RR.State.Swaps++;
+
+		if (_follower != null && "onHired" in _follower)
+			_follower.onHired();
+
+		__original(_slot, _follower);
+
+		// Perks the follower brings along take effect now (e.g. Informants reveals open contracts)
+		if (_follower != null && "getDef" in _follower)
+		{
+			foreach (perk in _follower.getDef().Perks)
+			{
+				if (_follower.hasPerk(perk.ID))
+					::RR.onPerkGained(_follower, perk.ID);
+			}
+		}
+	}}.setFollower;
+
+	// The slots are read from the save here; our own state comes from MSU flags right after
+	q.onDeserialize = @(__original) { function onDeserialize( _in )
+	{
+		__original(_in);
+		::RR.loadState();
+		::World.Assets.resetToDefaults();
+	}}.onDeserialize;
+});

@@ -1,0 +1,20 @@
+// Numbers and names shared by the whole mod. Follower data (perks, goals, stories) lives in rr/config/followers/.
+
+// Filled by rr/config/followers/*.nut, one entry per follower (Pathfinder, Steward, Armorer, Herald, Fence, Warden)
+::RR.Followers <- {};
+
+::RR.Const <- {
+	// Tiers rise with perk points EARNED (finished goal steps), whether the points are spent or not
+	TierNames = ["Apprentice", "Journeyman", "Expert", "Master", "Legendary"],
+	TierPoints = [0, 2, 4, 6, 8],
+
+	// Retinue slots: renown needed to open each slot, and the hiring cost for that slot
+	SlotRenown = [0, 400, 800, 1200, 1600],
+	HireCost = [200, 400, 800, 1200, 1600],
+	// Every time a follower is replaced, hiring costs this much more from then on
+	SwapCostIncrease = 400,
+
+	// Upkeep of each follower in a slot: a flat wage (does not rise with tier) and food like a brother
+	DailyWage = 20,
+	DailyFood = 2
+};
