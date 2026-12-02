@@ -12,17 +12,15 @@
 	// The first slot opens where Reforged opens it (250), the second at 600, then every 600 up to 2400
 	// (Reforged: 250 / 750 / 1400 / 2250 / 3350).
 	SlotRenown = [250, 600, 1200, 1800, 2400],
-	// Hiring price: the cheapest base-game price among the three followers a follower merges (read from the game,
-	// see ::RR.getHireCost); these are the base-game prices in case one can't be read
-	// Multiplier on that price: followers cost half of their cheapest base-game follower
-	HirePriceMult = 0.5,
-	FallbackPrices = {
-		["follower.scout"] = 2500, ["follower.lookout"] = 2500, ["follower.cartographer"] = 2500,
-		["follower.recruiter"] = 3000, ["follower.paymaster"] = 3500, ["follower.bounty_hunter"] = 4000,
-		["follower.blacksmith"] = 3000, ["follower.scavenger"] = 3000, ["follower.quartermaster"] = 3000,
-		["follower.agent"] = 4000, ["follower.negotiator"] = 3000, ["follower.minstrel"] = 2000,
-		["follower.alchemist"] = 2500, ["follower.trader"] = 3500, ["follower.brigand"] = 2500,
-		["follower.cook"] = 2000, ["follower.surgeon"] = 3500, ["follower.drill_sergeant"] = 3500
+	// Hiring price of each follower, by how much it does for the company: the Warden (life-saving, experience)
+	// and the Pathfinder (speed) are worth the most, the Fence the least
+	HirePrices = {
+		["follower.rr_warden"] = 1500,
+		["follower.rr_pathfinder"] = 1500,
+		["follower.rr_steward"] = 1250,
+		["follower.rr_armorer"] = 1250,
+		["follower.rr_herald"] = 1000,
+		["follower.rr_fence"] = 750
 	},
 	// Every time a follower is replaced, hiring costs this much more from then on
 	SwapCostIncrease = 400,

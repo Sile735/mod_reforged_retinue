@@ -10,18 +10,10 @@
 	LastSearchDay = -1		// day of the last search (one search a day)
 };
 
-// Half the cheapest base-game price among the followers _follower merges (Pathfinder 1250, Steward 1500,
-// Armorer 1500, Herald 1000, Fence 1250, Warden 1000), plus SwapCostIncrease for every follower replaced so far
+// The follower's price (::RR.Const.HirePrices), plus SwapCostIncrease for every follower replaced so far
 ::RR.getHireCost <- function( _follower )
 {
-	local cheapest = null;
-	foreach (id in _follower.getDef().Merges)
-	{
-		local price = id in ::RR.OldFollowers ? ::RR.OldFollowers[id].getCost() : ::RR.Const.FallbackPrices[id];
-		if (cheapest == null || price < cheapest)
-			cheapest = price;
-	}
-	return ::Math.floor(cheapest * ::RR.Const.HirePriceMult) + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
+	return ::RR.Const.HirePrices[_follower.getID()] + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
 }
 
 ::RR.resetState <- function()

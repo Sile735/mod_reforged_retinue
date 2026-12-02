@@ -23,7 +23,7 @@ You still have **5 retinue slots**, so one follower is always left out.
 
 - Every follower starts **unknown**. You meet them in **taverns**: buy your men a round, and once the place is lively enough the **Look for Followers** button opens. Searching may turn up someone willing to join.
 - You can search **once a day**. Your chances grow with your renown and with every search, and shrink with every follower already found.
-- Once found, a follower is hired at your **camp** (Retinue). The price is half the cheapest of its three base-game followers (Herald and Warden 1,000, Pathfinder and Fence 1,250, Steward and Armorer 1,500), plus 400 for every follower you have replaced so far.
+- Once found, a follower is hired at your **camp** (Retinue). Prices: Warden and Pathfinder 1,500, Steward and Armorer 1,250, Herald 1,000, Fence 750, plus 400 for every follower you have replaced so far.
 - Retinue slots open at **250 / 600 / 1,200 / 1,800 / 2,400** renown.
 - Every follower in a slot draws **20 crowns a day** and eats like one of your men.
 - A follower you dismiss keeps everything it has learned and comes back where it left off.
