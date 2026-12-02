@@ -1,0 +1,11 @@
+/* Reforged Retinue: "Person - The Role" in the camp's hire screen. The person keeps the game's gold name colour,
+   the role is set apart in a soft green (the same idea as the tavern's search result). */
+.world-campfire-screen .rr-hire-name
+{
+	white-space: nowrap;
+}
+
+.world-campfire-screen .rr-hire-role
+{
+	color: #9ccc84;
+}

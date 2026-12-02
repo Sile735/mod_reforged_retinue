@@ -29,3 +29,7 @@ foreach (file in ::IO.enumerateFiles("rr/hooks"))
 // The tavern's "Look for Followers" button
 ::Hooks.registerJS("ui/mods/rr/tavern.js");
 ::Hooks.registerCSS("ui/mods/rr/css/tavern.css");
+
+// The camp's hire screen: "Person - The Role"
+::Hooks.registerJS("ui/mods/rr/hire.js");
+::Hooks.registerCSS("ui/mods/rr/css/hire.css");

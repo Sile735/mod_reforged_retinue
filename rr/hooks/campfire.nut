@@ -9,3 +9,21 @@
 		return __original(_followerID);
 	}}.onHireFollower;
 });
+
+// The hire list names the person as well as the role, once they have been found: "Wren Ashby - The Pathfinder".
+// The role gets its own colour (rr-hire-role in ui/mods/rr/css/hire.css); hire.js shrinks long names to fit.
+::RR.HooksMod.hook("scripts/retinue/retinue_manager", function(q) {
+	q.getFollowersForUI = @(__original) { function getFollowersForUI()
+	{
+		local ret = __original();
+		foreach (entry in ret)
+		{
+			local follower = this.getRRFollower(entry.ID);
+			if (follower == null || !follower.isDiscovered())
+				continue;
+			entry.Name = "<span class=\"rr-hire-name\"><span class=\"rr-hire-person\">" + follower.getOrigin().Name + "</span>"
+				+ " - <span class=\"rr-hire-role\">" + follower.getName() + "</span></span>";
+		}
+		return ret;
+	}}.getFollowersForUI;
+});

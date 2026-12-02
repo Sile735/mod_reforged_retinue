@@ -75,6 +75,9 @@ Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps f
 
 ## Changelog
 
+**0.1.4**
+- The camp's hire screen names the person as well as the role once found, e.g. *Wren Ashby - The Pathfinder*
+
 **0.1.3**
 - The Pathfinder shows your sight range on the world map as a faint shadow (left to *Vision Radius* if that mod is installed)
 
