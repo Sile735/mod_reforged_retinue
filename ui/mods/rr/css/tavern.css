@@ -1,0 +1,26 @@
+/* Reforged Retinue: "Look for Followers" button and its hint, left side of the tavern footer
+   (the Leave button sits on the right). The game's button skin is 17.5 x 4.3rem. */
+.l-tavern-dialog-container .rr-tavern-search-button
+{
+	position: absolute;
+	left: 2.0rem;
+	top: 0;
+	bottom: 0;
+	width: 22.0rem;
+	height: 4.3rem;
+	margin: auto 0;
+	line-height: 3.0rem;
+}
+
+.l-tavern-dialog-container .rr-tavern-search-hint
+{
+	position: absolute;
+	left: 25.0rem;
+	top: 0;
+	bottom: 0;
+	width: 52.0rem;
+	height: 4.0rem;
+	margin: auto 0;
+	line-height: 2.0rem;
+	overflow: hidden;
+}

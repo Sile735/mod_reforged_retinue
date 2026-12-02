@@ -10,6 +10,7 @@ foreach (file in ::IO.enumerateFiles("rr/config/followers"))
 ::include("rr/compat.nut");
 ::include("rr/perks/effects.nut");
 ::include("rr/state.nut");
+::include("rr/tavern.nut");
 
 // Goal tracking: the API, then the game events that feed it
 ::include("rr/goals/goals.nut");
@@ -24,3 +25,7 @@ foreach (file in ::IO.enumerateFiles("rr/hooks"))
 ::include("rr/ui/follower_screen.nut");
 ::Hooks.registerJS("ui/mods/rr/follower_screen.js");
 ::Hooks.registerCSS("ui/mods/rr/css/follower_screen.css");
+
+// The tavern's "Look for Followers" button
+::Hooks.registerJS("ui/mods/rr/tavern.js");
+::Hooks.registerCSS("ui/mods/rr/css/tavern.css");

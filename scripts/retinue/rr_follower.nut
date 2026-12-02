@@ -6,6 +6,7 @@
 //  - Memory: sets some goals count (visited settlements, landscapes, food kinds, ...): key -> { item -> true }
 //  - Origin: which of the three stories this follower tells (picked from the campaign seed)
 //  - WasHired: hired at least once (perks and progress are kept when the follower is dismissed)
+//  - Discovered: met in a tavern; only then can the follower be hired (rr/tavern.nut)
 this.rr_follower <- this.inherit("scripts/retinue/follower", {
 	m = {
 		Def = null,
@@ -14,7 +15,8 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		Paid = null,
 		Memory = null,
 		Origin = -1,
-		WasHired = false
+		WasHired = false,
+		Discovered = false
 	},
 
 	function create()
@@ -51,6 +53,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		this.m.Memory = {};
 		this.m.Origin = -1;
 		this.m.WasHired = false;
+		this.m.Discovered = false;
 		foreach (perk in this.m.Def.Perks)
 		{
 			if ("IsBase" in perk && perk.IsBase)
@@ -270,10 +273,10 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 
 	// ----- Hiring -----
 
-	// Cost depends on the slot being filled and on how often followers were replaced (rr/hooks/retinue_manager.nut)
+	// The cheapest base-game price of the three merged followers, plus the swap surcharge (::RR.getHireCost)
 	function getCost()
 	{
-		return ::RR.getHireCost();
+		return ::RR.getHireCost(this);
 	}
 
 	function onHired()
@@ -298,9 +301,26 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		return ret;
 	}
 
+	// Followers have to be found in a tavern before they can be hired
+	function isDiscovered()
+	{
+		return this.m.Discovered;
+	}
+
+	function setDiscovered()
+	{
+		this.m.Discovered = true;
+	}
+
 	function isUnlocked()
 	{
-		return true;
+		return this.m.Discovered;
+	}
+
+	// The hire screen shows this as the follower's requirement while it is locked
+	function getRequirements()
+	{
+		return [{ IsSatisfied = this.m.Discovered, Text = "Found in a tavern: buy your men a round, then look for followers" }];
 	}
 
 	// The base class expects followers to reset an unlock flag here; ours have no requirements
@@ -360,7 +380,8 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			Paid = paid,
 			Memory = clone this.m.Memory,
 			Origin = this.m.Origin,
-			WasHired = this.m.WasHired
+			WasHired = this.m.WasHired,
+			Discovered = this.m.Discovered
 		};
 	}
 
@@ -386,5 +407,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			this.m.Memory = _t.Memory;
 		this.m.Origin = _t.Origin;
 		this.m.WasHired = _t.WasHired;
+		// Saves from before taverns existed: anyone hired before counts as found
+		this.m.Discovered = ("Discovered" in _t && _t.Discovered) || this.m.WasHired;
 	}
 });

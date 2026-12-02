@@ -8,11 +8,20 @@
 	TierNames = ["Apprentice", "Journeyman", "Expert", "Master", "Legendary"],
 	TierPoints = [0, 2, 4, 6, 8],
 
-	// Retinue slots: renown needed to open each slot, and the hiring cost for that slot.
+	// Retinue slots: renown needed to open each slot.
 	// The first slot opens where Reforged opens it (250), the second at 600, then every 600 up to 2400
 	// (Reforged: 250 / 750 / 1400 / 2250 / 3350).
 	SlotRenown = [250, 600, 1200, 1800, 2400],
-	HireCost = [200, 400, 800, 1200, 1600],
+	// Hiring price: the cheapest base-game price among the three followers a follower merges (read from the game,
+	// see ::RR.getHireCost); these are the base-game prices in case one can't be read
+	FallbackPrices = {
+		["follower.scout"] = 2500, ["follower.lookout"] = 2500, ["follower.cartographer"] = 2500,
+		["follower.recruiter"] = 3000, ["follower.paymaster"] = 3500, ["follower.bounty_hunter"] = 4000,
+		["follower.blacksmith"] = 3000, ["follower.scavenger"] = 3000, ["follower.quartermaster"] = 3000,
+		["follower.agent"] = 4000, ["follower.negotiator"] = 3000, ["follower.minstrel"] = 2000,
+		["follower.alchemist"] = 2500, ["follower.trader"] = 3500, ["follower.brigand"] = 2500,
+		["follower.cook"] = 2000, ["follower.surgeon"] = 3500, ["follower.drill_sergeant"] = 3500
+	},
 	// Every time a follower is replaced, hiring costs this much more from then on
 	SwapCostIncrease = 400,
 

@@ -9,6 +9,8 @@
 		// A new world: nothing replaced, no crisis ended, no news (a loaded save restores its own state)
 		::RR.State.Swaps = 0;
 		::RR.State.CrisesDefeated = 0;
+		::RR.State.TavernSearches = 0;
+		::RR.Tavern.Visit = { SettlementID = -1, Rounds = 0, Needed = 0, IsOpen = false };
 		::RR.News.clear();
 
 		local ours = [];

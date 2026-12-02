@@ -5,21 +5,28 @@
 
 ::RR.State <- {
 	Swaps = 0,				// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
-	CrisesDefeated = 0		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
+	CrisesDefeated = 0,		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
+	TavernSearches = 0		// times the company looked for followers in a tavern; each makes the next search likelier
 };
 
-// Slot the hire screen is filling right now (set when the hire screen opens, rr/hooks/campfire.nut)
-::RR.HireSlot <- 0;
-
-::RR.getHireCost <- function()
+// The cheapest base-game price among the followers _follower merges (Pathfinder 2500, Steward 3000, Armorer 3000,
+// Herald 2000, Fence 2500, Warden 2000), plus SwapCostIncrease for every follower replaced so far
+::RR.getHireCost <- function( _follower )
 {
-	local slot = ::Math.min(::Math.max(0, ::RR.HireSlot), ::RR.Const.HireCost.len() - 1);
-	return ::RR.Const.HireCost[slot] + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
+	local cheapest = null;
+	foreach (id in _follower.getDef().Merges)
+	{
+		local price = id in ::RR.OldFollowers ? ::RR.OldFollowers[id].getCost() : ::RR.Const.FallbackPrices[id];
+		if (cheapest == null || price < cheapest)
+			cheapest = price;
+	}
+	return cheapest + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
 }
 
 ::RR.resetState <- function()
 {
 	::RR.State.Swaps = 0;
+	::RR.State.TavernSearches = 0;
 	::RR.State.CrisesDefeated = ::World.Statistics.getFlags().getAsInt("GreaterEvilsDefeated");
 	foreach (follower in ::World.Retinue.getRRFollowers())
 		follower.resetState();
@@ -36,6 +43,7 @@
 		Version = 1,
 		Swaps = ::RR.State.Swaps,
 		CrisesDefeated = ::RR.State.CrisesDefeated,
+		TavernSearches = ::RR.State.TavernSearches,
 		Followers = followers
 	});
 }
@@ -51,6 +59,8 @@
 	::RR.State.Swaps = saved.Swaps;
 	if ("CrisesDefeated" in saved)
 		::RR.State.CrisesDefeated = saved.CrisesDefeated;
+	if ("TavernSearches" in saved)
+		::RR.State.TavernSearches = saved.TavernSearches;
 	foreach (follower in ::World.Retinue.getRRFollowers())
 	{
 		if (follower.getID() in saved.Followers)
