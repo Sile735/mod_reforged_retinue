@@ -1,16 +1,19 @@
 // Followers are found in taverns. Buying the men a round can open the "Look for Followers" button
 // (1 round: 75%, 2 rounds: 90%, 3 rounds: certain), and each search may turn up one follower not yet found.
-// The chance grows with the company's renown and with every search made: on a normal campaign the company has
-// usually met all six by about 1300 renown and ten searches.
+// The chance grows with the company's renown and with every search made, and drops with every follower already
+// found: about 2-3 are found in the first five nights, all six after about 12-14 nightly searches.
 ::RR.Tavern <- {
 	// Chance that the button has opened after 1, 2, 3 rounds in the same tavern
 	OpenChance = [75, 90, 100],
 
-	// Search chance in % = Base + renown / RenownPerPoint + PerSearch x searches made (this one included), up to Max
+	// Search chance in % = Base + renown / RenownPerPoint + PerSearch x searches made (this one included)
+	//   - PerFound x followers already found, between Min and Max
 	SearchBase = 20,
 	SearchRenownPerPoint = 30,
 	SearchPerSearch = 5,
 	SearchMax = 95,
+	SearchPerFound = 15,	// each follower found makes the next one harder to find
+	SearchMin = 5,
 
 	// After a search, the next one has to wait this many days
 	CooldownDays = 1,
@@ -105,8 +108,10 @@
 
 ::RR.Tavern.getSearchChance <- function()
 {
-	local chance = this.SearchBase + ::World.Assets.getBusinessReputation() / this.SearchRenownPerPoint + this.SearchPerSearch * (::RR.State.TavernSearches + 1);
-	return ::Math.min(this.SearchMax, chance);
+	local found = ::World.Retinue.getRRFollowers().len() - this.getUndiscovered().len();
+	local chance = this.SearchBase + ::World.Assets.getBusinessReputation() / this.SearchRenownPerPoint + this.SearchPerSearch * (::RR.State.TavernSearches + 1)
+		- this.SearchPerFound * found;
+	return ::Math.max(this.SearchMin, ::Math.min(this.SearchMax, chance));
 }
 
 // "Look for Followers": returns the text to show. Closes the button again until the next rounds.
