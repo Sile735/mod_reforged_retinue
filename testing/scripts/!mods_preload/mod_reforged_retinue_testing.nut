@@ -6,7 +6,7 @@
 ::RRTesting <- {
 	ID = "mod_reforged_retinue_testing",
 	Name = "Reforged Retinue (Testing)",
-	Version = "0.1.4"
+	Version = "0.1.5"
 };
 
 ::RRTesting.HooksMod <- ::Hooks.register(::RRTesting.ID, ::RRTesting.Version, ::RRTesting.Name);
