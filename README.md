@@ -75,6 +75,9 @@ Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps f
 
 ## Changelog
 
+**0.1.6**
+- Fixed: the game crashed when a brother used Bandages (or a used-up item) in battle
+
 **0.1.5**
 - The Pathfinder's sight shadow stays fixed to the map when zooming, and is much fainter: a thin band at the edge of sight
 

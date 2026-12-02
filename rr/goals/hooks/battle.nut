@@ -122,13 +122,47 @@
 	}}.updateLevel;
 });
 
+// The character holding a skill or item, or null. A used-up item (a bandage, the last throwing axe) can lose
+// its owner while it is being used, so this is read BEFORE calling the original and never throws.
+::RR.getOwner <- function( _obj )
+{
+	try
+	{
+		local container = _obj.getContainer();
+		if (container == null)
+			return null;
+		local actor = container.getActor();
+		if (actor == null || ::MSU.isNull(actor))
+			return null;
+		return actor;
+	}
+	catch (e)
+	{
+		return null;
+	}
+}
+
+// True if _actor is one of our men, in a real battle (not the combat simulator / scenario)
+::RR.isOurManInBattle <- function( _actor )
+{
+	try
+	{
+		return _actor != null && ("State" in ::Tactical) && ::Tactical.State != null && !::Tactical.State.isScenarioMode()
+			&& _actor.isPlayerControlled();
+	}
+	catch (e)
+	{
+		return false;
+	}
+}
+
 // Injuries our men take during a battle (for the flawless streak)
 ::RR.HooksMod.hook("scripts/skills/injury/injury", function(q) {
 	q.onAdded = @(__original) { function onAdded()
 	{
+		local actor = ::RR.getOwner(this);
 		__original();
-		local actor = this.getContainer().getActor();
-		if (("State" in ::Tactical) && ::Tactical.State != null && !::Tactical.State.isScenarioMode() && actor.isPlayerControlled())
+		if (::RR.isOurManInBattle(actor))
 			::RR.Battle.Injuries++;
 	}}.onAdded;
 });
@@ -171,8 +205,8 @@
 	q.applyShieldDamage = @(__original) { function applyShieldDamage( _damage, _playHitSound = true )
 	{
 		local wasIntact = this.getCondition() > 0;
+		local owner = ::RR.getOwner(this);	// before: a broken shield is taken off its owner
 		local ret = __original(_damage, _playHitSound);
-		local owner = this.getContainer() != null ? this.getContainer().getActor() : null;
 		if (wasIntact && this.getCondition() <= 0 && owner != null && !owner.isPlayerControlled()
 			&& ("State" in ::Tactical) && ::Tactical.State != null && !::Tactical.State.isScenarioMode())
 		{
@@ -183,27 +217,26 @@
 });
 
 // Ammunition used by our men: quivers and powder (ammo) and throwing weapons (weapons with ammo)
-local countAmmo = function( _item )
+local countAmmo = function( _owner )
 {
-	local container = _item.getContainer();
-	if (container == null || container.getActor() == null || !container.getActor().isPlayerControlled())
-		return;
-	if (("State" in ::Tactical) && ::Tactical.State != null && !::Tactical.State.isScenarioMode())
+	if (::RR.isOurManInBattle(_owner))
 		::RR.Goals.progress("ammo_used");
 };
 ::RR.HooksMod.hook("scripts/items/ammo/ammo", function(q) {
 	q.consumeAmmo = @(__original) { function consumeAmmo()
 	{
+		local owner = ::RR.getOwner(this);
 		local ret = __original();
-		countAmmo(this);
+		countAmmo(owner);
 		return ret;
 	}}.consumeAmmo;
 });
 ::RR.HooksMod.hook("scripts/items/weapons/weapon", function(q) {
 	q.consumeAmmo = @(__original) { function consumeAmmo()
 	{
+		local owner = ::RR.getOwner(this);
 		local ret = __original();
-		countAmmo(this);
+		countAmmo(owner);
 		return ret;
 	}}.consumeAmmo;
 });
@@ -213,12 +246,12 @@ local countAmmo = function( _item )
 ::RR.HooksMod.hook("scripts/skills/skill", function(q) {
 	q.use = @(__original) { function use( _targetTile, _forFree = false )
 	{
+		// The bandage is used up and removed during the original call, so its owner is read first
+		local isBandage = ::RR.BandageSkills.find(this.getID()) != null;
+		local owner = isBandage ? ::RR.getOwner(this) : null;
 		local ret = __original(_targetTile, _forFree);
-		if (ret && ::RR.BandageSkills.find(this.getID()) != null && this.getContainer() != null
-			&& this.getContainer().getActor().isPlayerControlled() && !::Tactical.State.isScenarioMode())
-		{
+		if (ret && isBandage && ::RR.isOurManInBattle(owner))
 			::RR.Goals.progress("bandages_used");
-		}
 		return ret;
 	}}.use;
 });
