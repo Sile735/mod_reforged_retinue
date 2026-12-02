@@ -67,15 +67,15 @@
 	return this.Visit.IsOpen && this.getUndiscovered().len() > 0;
 }
 
-// Shown next to the button
+// Shown next to the button (short: the footer has room for two lines)
 ::RR.Tavern.getHint <- function( _tavern )
 {
 	this.enter(_tavern);
 	if (this.getUndiscovered().len() == 0)
-		return "You have already met every follower worth knowing.";
+		return "Every follower has been found.";
 	if (this.Visit.IsOpen)
-		return "The drink is flowing and tongues are loose. A good moment to look for people who might join the company.";
-	return "Buy your men a round first. Nobody talks to a dry table.";
+		return "Tongues are loose. Look around!";
+	return "Buy your men a round first.";
 }
 
 ::RR.Tavern.getSearchChance <- function()
