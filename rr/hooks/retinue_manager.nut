@@ -102,13 +102,13 @@
 		if (previous != null && (_follower == null || previous.getID() != _follower.getID()))
 			::RR.State.Swaps++;
 
-		if (_follower != null && "onHired" in _follower)
+		if (::RR.isOurFollower(_follower))
 			_follower.onHired();
 
 		__original(_slot, _follower);
 
 		// Perks the follower brings along take effect now (e.g. Informants reveals open contracts)
-		if (_follower != null && "getDef" in _follower)
+		if (::RR.isOurFollower(_follower))
 		{
 			foreach (perk in _follower.getDef().Perks)
 			{

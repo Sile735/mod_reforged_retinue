@@ -75,8 +75,9 @@
 			return;
 
 		local follower = ::World.Retinue.m.Slots[_data];
-		if (follower != null && "getDef" in follower)
+		if (::RR.isOurFollower(follower))
 		{
+			::logInfo("Reforged Retinue: opening the follower screen for " + follower.getID());
 			::Tooltip.hide();
 			this.m.JSHandle.asyncCall("rrShowFollower", ::RR.UI.getFollowerData(follower, _data));
 			return;
@@ -100,6 +101,12 @@
 	{
 		this.m.HireDialogModule.setCurrentSlot(_slot);
 		this.showHireDialog();
+	}
+
+	// The screen reports its own script errors here, so they show up in the game log
+	q.rr_onJSError <- function( _message )
+	{
+		::logError("Reforged Retinue follower screen: " + _message);
 	}
 
 	q.rr_onBack <- function()

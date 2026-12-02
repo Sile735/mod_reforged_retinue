@@ -8,7 +8,28 @@ var RRFollowerScreen = {
 	toRem: function (_px) { return (_px / 10) + 'rem'; }
 };
 
+// Script errors are sent to the game log (they would otherwise vanish silently)
+WorldCampfireScreen.prototype.rrReportError = function (_where, _error)
+{
+	var message = _where + ': ' + (_error && _error.message ? _error.message : String(_error)) + (_error && _error.stack ? ' | ' + _error.stack : '');
+	console.error(message);
+	if (this.mSQHandle !== null)
+		SQ.call(this.mSQHandle, 'rr_onJSError', message);
+};
+
 WorldCampfireScreen.prototype.rrShowFollower = function (_data)
+{
+	try
+	{
+		this.rrShowFollowerInner(_data);
+	}
+	catch (e)
+	{
+		this.rrReportError('rrShowFollower', e);
+	}
+};
+
+WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 {
 	var self = this;
 	this.rrCloseFollower();
@@ -57,6 +78,18 @@ WorldCampfireScreen.prototype.rrCloseFollower = function ()
 
 // Builds the content from the backend data; called again after every perk learned
 WorldCampfireScreen.prototype.rrFillFollower = function (_data)
+{
+	try
+	{
+		this.rrFillFollowerInner(_data);
+	}
+	catch (e)
+	{
+		this.rrReportError('rrFillFollower', e);
+	}
+};
+
+WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 {
 	var self = this;
 	this.mRRData = _data;

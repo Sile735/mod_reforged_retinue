@@ -40,6 +40,12 @@
 // getFollower("follower.cartographer").onLocationDiscovered() still find an object to call. Filled by the retinue manager.
 ::RR.OldFollowers <- {};
 
+// True for the six followers of this mod (checked by ID: method lookups with "in" don't see inherited functions)
+::RR.isOurFollower <- function( _follower )
+{
+	return _follower != null && _follower.getID().find("follower.rr_") == 0;
+}
+
 // True when the old follower _id counts as present (see the table above)
 ::RR.isCompatActive <- function( _id )
 {
