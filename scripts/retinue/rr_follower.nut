@@ -172,7 +172,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 
 	function isGoalDone( _goal )
 	{
-		return this.getGoalProgress(_goal.ID) >= _goal.Max;
+		return this.getGoalProgress(_goal.ID) >= this.getGoalMax(_goal);
 	}
 
 	function isStepDone( _stepIndex )
@@ -196,6 +196,12 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			}
 		}
 		return null;
+	}
+
+	// How much a goal needs (1 for every goal while ::RR.Const.PlaytestGoals is on)
+	function getGoalMax( _goal )
+	{
+		return ::RR.Const.PlaytestGoals ? 1 : _goal.Max;
 	}
 
 	function hasGoal( _goalID )
@@ -244,7 +250,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		if (goal == null || !this.isGoalCounting(_goalID) || _value <= this.getGoalProgress(_goalID))
 			return;
 
-		this.m.Progress[_goalID] <- ::Math.min(_value, goal.Max);
+		this.m.Progress[_goalID] <- ::Math.min(_value, this.getGoalMax(goal));
 		this.checkSteps();
 	}
 

@@ -34,7 +34,7 @@
 	{
 		local goals = [];
 		foreach (goal in step)
-			goals.push({ Text = goal.Text, Progress = _f.getGoalProgress(goal.ID), Max = goal.Max, Done = _f.isGoalDone(goal) });
+			goals.push({ Text = goal.Text, Progress = _f.getGoalProgress(goal.ID), Max = _f.getGoalMax(goal), Done = _f.isGoalDone(goal) });
 		steps.push({ Done = _f.isStepDone(i), Goals = goals });
 	}
 

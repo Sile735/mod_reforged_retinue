@@ -18,6 +18,10 @@
 	// Taken over from the mod Better Cart and Quartermaster, which this mod replaces.
 	CartUpgradeSlots = 45,
 
+	// TEMPORARY playtest switch: every goal needs only 1 (one location, one battle, one crown...), so followers
+	// level up fast. Set to false before a release.
+	PlaytestGoals = true,
+
 	// Upkeep of each follower in a slot: a flat wage (does not rise with tier) and food like a brother
 	DailyWage = 20,
 	DailyFood = 2
