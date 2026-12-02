@@ -73,6 +73,9 @@ Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps f
 
 ## Changelog
 
+**0.1.2**
+- Hiring prices set by how much each follower does: Warden and Pathfinder 1,500, Steward and Armorer 1,250, Herald 1,000, Fence 750
+
 **0.1.1**
 - Hiring prices halved: Herald and Warden 1,000, Pathfinder and Fence 1,250, Steward and Armorer 1,500
 - Each release now also has a testing zip (see Installation)
