@@ -8,8 +8,10 @@
 	TierNames = ["Apprentice", "Journeyman", "Expert", "Master", "Legendary"],
 	TierPoints = [0, 2, 4, 6, 8],
 
-	// Retinue slots: renown needed to open each slot, and the hiring cost for that slot
-	SlotRenown = [0, 400, 800, 1200, 1600],
+	// Retinue slots: renown needed to open each slot, and the hiring cost for that slot.
+	// The first slot opens where Reforged opens it (250); after that evenly spaced up to 2500
+	// (Reforged: 250 / 750 / 1400 / 2250 / 3350).
+	SlotRenown = [250, 825, 1375, 1925, 2500],
 	HireCost = [200, 400, 800, 1200, 1600],
 	// Every time a follower is replaced, hiring costs this much more from then on
 	SwapCostIncrease = 400,
