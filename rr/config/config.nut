@@ -11,7 +11,7 @@
 	// Retinue slots: renown needed to open each slot.
 	// The first slot opens where Reforged opens it (250), the second at 600, then every 600 up to 2400
 	// (Reforged: 250 / 750 / 1400 / 2250 / 3350).
-	SlotRenown = [0, 600, 1200, 1800, 2400],	// TEMPORARY for testing: first slot at 0 (release: 250)
+	SlotRenown = [250, 600, 1200, 1800, 2400],
 	// Hiring price: the cheapest base-game price among the three followers a follower merges (read from the game,
 	// see ::RR.getHireCost); these are the base-game prices in case one can't be read
 	FallbackPrices = {
