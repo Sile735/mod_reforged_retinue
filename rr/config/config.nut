@@ -9,7 +9,7 @@
 	TierPoints = [0, 2, 4, 6, 8],
 
 	// Retinue slots: renown needed to open each slot, and the hiring cost for that slot.
-	// The first slot opens where Reforged opens it (250), then every 600 up to 2400
+	// The first slot opens where Reforged opens it (250), the second at 600, then every 600 up to 2400
 	// (Reforged: 250 / 750 / 1400 / 2250 / 3350).
 	SlotRenown = [250, 600, 1200, 1800, 2400],
 	HireCost = [200, 400, 800, 1200, 1600],
