@@ -57,9 +57,9 @@
 		local ring = this.addSprite(::RR.VisionRing.Sprite);
 		ring.setBrush(::RR.VisionRing.Brush);
 		ring.Visible = false;
-		ring.IgnoreAmbientColor = false;
 		this.setSpriteColorization(::RR.VisionRing.Sprite, false);
-		this.setSpriteScaling(::RR.VisionRing.Sprite, false);	// world size: doesn't grow when zooming out
+		// Sprite scaling is left on, as on the game's own debug vision circle: with it off the circle changed size
+		// with the zoom instead of staying fixed to the map
 	}}.onInit;
 
 	q.onUpdate = @(__original) { function onUpdate()
