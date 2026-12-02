@@ -12,6 +12,12 @@
 	SearchPerSearch = 5,
 	SearchMax = 95,
 
+	// After a search, the next one has to wait this many days
+	CooldownDays = 1,
+
+	// Colour of the person's name in a search result
+	NameColor = "#e9c77d",
+
 	// This visit: which tavern, rounds bought there, rounds it takes to open the button (rolled on the first round)
 	Visit = { SettlementID = -1, Rounds = 0, Needed = 0, IsOpen = false }
 };
@@ -61,10 +67,16 @@
 		this.Visit.IsOpen = true;
 }
 
+// One search a day: true while today's search has been made
+::RR.Tavern.isOnCooldown <- function()
+{
+	return ::RR.State.LastSearchDay >= 0 && ::World.getTime().Days < ::RR.State.LastSearchDay + this.CooldownDays;
+}
+
 ::RR.Tavern.canSearch <- function( _tavern )
 {
 	this.enter(_tavern);
-	return this.Visit.IsOpen && this.getUndiscovered().len() > 0;
+	return this.Visit.IsOpen && !this.isOnCooldown() && this.getUndiscovered().len() > 0;
 }
 
 // Shown next to the button (short: the footer has room for two lines)
@@ -73,8 +85,21 @@
 	this.enter(_tavern);
 	if (this.getUndiscovered().len() == 0)
 		return "Every follower has been found.";
+	if (this.isOnCooldown())
+	{
+		// Already searched today: a different brush-off each time
+		return ::MSU.Array.rand([
+			"Nobody here worth meeting tonight.",
+			"The tavern is mostly empty. No followers here.",
+			"Only drunks and dice players tonight.",
+			"The same tired faces as before. Try tomorrow.",
+			"Nobody new has come in since you last asked."
+		]);
+	}
 	if (this.Visit.IsOpen)
 		return "Tongues are loose. Look around!";
+	if (this.Visit.Rounds > 0)
+		return "Not lively enough yet. Buy another round.";
 	return "Buy your men a round first.";
 }
 
@@ -92,6 +117,7 @@
 
 	local chance = this.getSearchChance();
 	::RR.State.TavernSearches++;
+	::RR.State.LastSearchDay = ::World.getTime().Days;
 	this.Visit = { SettlementID = _tavern.getSettlement().getID(), Rounds = 0, Needed = 0, IsOpen = false };
 
 	local intro = ::MSU.Array.rand([
@@ -113,9 +139,12 @@
 	local follower = ::MSU.Array.rand(candidates);
 	follower.setDiscovered();
 	local origin = follower.getOrigin();
+	// The person found stands out in gold, the follower they become in green
+	local who = "[color=" + this.NameColor + "]" + origin.Name + ", " + origin.Title + "[/color]";
+	local role = "[color=" + ::Const.UI.Color.PositiveValue + "]" + follower.getName() + "[/color]";
 	return intro + "\n\n" + ::MSU.Array.rand([
-		"At a table near the fire you find " + origin.Name + ", " + origin.Title + ". After a long talk and a longer drink, you shake hands.",
-		"Someone taps you on the shoulder. " + origin.Name + ", " + origin.Title + ", has heard of the company and wants to hear your terms.",
-		"In the quietest corner sits " + origin.Name + ", " + origin.Title + ". It takes some convincing, but in the end you have a deal."
-	]) + "\n\n[color=" + ::Const.UI.Color.PositiveValue + "]" + follower.getName() + " can now be hired at your camp, in the Retinue.[/color]";
+		"At a table near the fire you find " + who + ". After a long talk and a longer drink, you shake hands.",
+		"Someone taps you on the shoulder: " + who + " has heard of the company and wants to hear your terms.",
+		"In the quietest corner sits " + who + ". It takes some convincing, but in the end you have a deal."
+	]) + "\n\n" + role + " can now be hired at your camp, in the Retinue.";
 }

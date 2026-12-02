@@ -17,8 +17,11 @@ WorldTownScreenTavernDialogModule.prototype.createDIV = function (_parentDiv)
 	}, '', 1);
 	this.mRRSearchButton.enableButton(false);
 
-	this.mRRSearchHint = $('<div class="rr-tavern-search-hint text-font-small font-bottom-shadow font-color-description"/>');
-	footer.append(this.mRRSearchHint);
+	// The hint sits in a small framed panel next to the button; the inner cell centres one or two lines
+	var hintBox = $('<div class="rr-tavern-search-hint"/>');
+	footer.append(hintBox);
+	this.mRRSearchHint = $('<div class="rr-tavern-search-hint-text text-font-small font-bottom-shadow font-color-description"/>');
+	hintBox.append(this.mRRSearchHint);
 };
 
 var rrTavernUpdateButtons = WorldTownScreenTavernDialogModule.prototype.updateButtons;

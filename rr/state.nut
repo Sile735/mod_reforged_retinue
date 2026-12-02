@@ -6,7 +6,8 @@
 ::RR.State <- {
 	Swaps = 0,				// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
 	CrisesDefeated = 0,		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
-	TavernSearches = 0		// times the company looked for followers in a tavern; each makes the next search likelier
+	TavernSearches = 0,		// times the company looked for followers in a tavern; each makes the next search likelier
+	LastSearchDay = -1		// day of the last search (one search a day)
 };
 
 // The cheapest base-game price among the followers _follower merges (Pathfinder 2500, Steward 3000, Armorer 3000,
@@ -27,6 +28,7 @@
 {
 	::RR.State.Swaps = 0;
 	::RR.State.TavernSearches = 0;
+	::RR.State.LastSearchDay = -1;
 	::RR.State.CrisesDefeated = ::World.Statistics.getFlags().getAsInt("GreaterEvilsDefeated");
 	foreach (follower in ::World.Retinue.getRRFollowers())
 		follower.resetState();
@@ -44,6 +46,7 @@
 		Swaps = ::RR.State.Swaps,
 		CrisesDefeated = ::RR.State.CrisesDefeated,
 		TavernSearches = ::RR.State.TavernSearches,
+		LastSearchDay = ::RR.State.LastSearchDay,
 		Followers = followers
 	});
 }
@@ -61,6 +64,8 @@
 		::RR.State.CrisesDefeated = saved.CrisesDefeated;
 	if ("TavernSearches" in saved)
 		::RR.State.TavernSearches = saved.TavernSearches;
+	if ("LastSearchDay" in saved)
+		::RR.State.LastSearchDay = saved.LastSearchDay;
 	foreach (follower in ::World.Retinue.getRRFollowers())
 	{
 		if (follower.getID() in saved.Followers)
