@@ -10,8 +10,8 @@
 	LastSearchDay = -1		// day of the last search (one search a day)
 };
 
-// The cheapest base-game price among the followers _follower merges (Pathfinder 2500, Steward 3000, Armorer 3000,
-// Herald 2000, Fence 2500, Warden 2000), plus SwapCostIncrease for every follower replaced so far
+// Half the cheapest base-game price among the followers _follower merges (Pathfinder 1250, Steward 1500,
+// Armorer 1500, Herald 1000, Fence 1250, Warden 1000), plus SwapCostIncrease for every follower replaced so far
 ::RR.getHireCost <- function( _follower )
 {
 	local cheapest = null;
@@ -21,7 +21,7 @@
 		if (cheapest == null || price < cheapest)
 			cheapest = price;
 	}
-	return cheapest + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
+	return ::Math.floor(cheapest * ::RR.Const.HirePriceMult) + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
 }
 
 ::RR.resetState <- function()

@@ -14,6 +14,8 @@
 	SlotRenown = [250, 600, 1200, 1800, 2400],
 	// Hiring price: the cheapest base-game price among the three followers a follower merges (read from the game,
 	// see ::RR.getHireCost); these are the base-game prices in case one can't be read
+	// Multiplier on that price: followers cost half of their cheapest base-game follower
+	HirePriceMult = 0.5,
 	FallbackPrices = {
 		["follower.scout"] = 2500, ["follower.lookout"] = 2500, ["follower.cartographer"] = 2500,
 		["follower.recruiter"] = 3000, ["follower.paymaster"] = 3500, ["follower.bounty_hunter"] = 4000,
