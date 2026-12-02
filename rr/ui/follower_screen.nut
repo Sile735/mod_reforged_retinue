@@ -109,6 +109,11 @@
 		::logError("Reforged Retinue follower screen: " + _message);
 	}
 
+	q.rr_onJSLog <- function( _message )
+	{
+		::logInfo("Reforged Retinue follower screen: " + _message);
+	}
+
 	q.rr_onBack <- function()
 	{
 		this.showMainDialog();

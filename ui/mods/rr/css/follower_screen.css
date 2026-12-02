@@ -1,12 +1,21 @@
 /* Reforged Retinue: the follower screen inside the camp. Content area of a 1024x768 dialog: 102.4rem x 62.8rem.
    Left: tiers, story and goals (30rem). Right: the perk field, 70 x 60rem (perk positions come in px / 10). */
 
-.rr-follower-layer
+/* Covers the whole camp screen, above the camp's own dialogs (they use z-index 1-2) */
+.world-campfire-screen > .rr-follower-layer
 {
-	z-index: 50;
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.6);
+	z-index: 100;
 }
 
-.rr-follower-dialog
+.world-campfire-screen > .rr-follower-layer > .rr-follower-dialog
 {
 	position: absolute;
 	top: 0;
