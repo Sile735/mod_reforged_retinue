@@ -22,16 +22,8 @@ WorldCampfireScreen.prototype.rrReportError = function (_where, _error)
 		SQ.call(this.mSQHandle, 'rr_onJSError', message);
 };
 
-// Progress messages to the game log while the screen is being debugged
-WorldCampfireScreen.prototype.rrLog = function (_message)
-{
-	if (this.mSQHandle !== null)
-		SQ.call(this.mSQHandle, 'rr_onJSLog', _message);
-};
-
 WorldCampfireScreen.prototype.rrShowFollower = function (_data)
 {
-	this.rrLog('rrShowFollower called, data: ' + (_data === null || _data === undefined ? 'missing' : _data.ID));
 	try
 	{
 		this.rrShowFollowerInner(_data);
@@ -54,7 +46,6 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 	var holder = $('<div class="rr-follower-dialog"/>');
 	layer.append(holder);
 	this.mRRDialog = holder.createDialog(_data.Title, _data.Name + ', ' + _data.OriginTitle, null, false, 'dialog-1024-768');
-	this.rrLog('dialog created');
 
 	// Footer: Back (to the camp), Swap Follower, Close (straight back to the world map)
 	var bar = $('<div class="l-button-bar rr-button-bar"/>');
@@ -81,8 +72,6 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 		self.rrCloseFollower();
 		SQ.call(self.mSQHandle, 'rr_onClose');
 	}, '', 1);
-
-	this.rrLog('buttons created');
 	this.rrFillFollower(_data);
 };
 
@@ -194,8 +183,6 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 		goalsList.append(stepDiv);
 	}
 
-	this.rrLog('left column built');
-
 	// ----- Right: the perk tree over the faded portrait -----
 	var field = $('<div class="rr-field"/>');
 	content.append(field);
@@ -293,5 +280,4 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	field.append($('<div class="rr-next text-font-small">' + nextText + '</div>'));
 
 	field.append(tip);
-	this.rrLog('perk field built, screen complete');
 };

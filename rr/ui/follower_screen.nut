@@ -77,7 +77,6 @@
 		local follower = ::World.Retinue.m.Slots[_data];
 		if (::RR.isOurFollower(follower))
 		{
-			::logInfo("Reforged Retinue: opening the follower screen for " + follower.getID());
 			::Tooltip.hide();
 			this.m.JSHandle.asyncCall("rrShowFollower", ::RR.UI.getFollowerData(follower, _data));
 			return;
@@ -107,11 +106,6 @@
 	q.rr_onJSError <- function( _message )
 	{
 		::logError("Reforged Retinue follower screen: " + _message);
-	}
-
-	q.rr_onJSLog <- function( _message )
-	{
-		::logInfo("Reforged Retinue follower screen: " + _message);
 	}
 
 	// Close: leave the camp entirely, back to the world map (same path as the camp's own Leave button)

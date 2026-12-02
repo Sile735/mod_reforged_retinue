@@ -18,8 +18,29 @@ local requiredMods = [
 
 ::RR.HooksMod <- ::Hooks.register(::RR.ID, ::RR.Version, ::RR.Name);
 ::RR.HooksMod.require(requiredMods);
-// Retinue Ups promotes the base-game followers, which this mod replaces
-::RR.HooksMod.conflictWith("mod_retinue_ups");
+// Mods that change the base-game followers or retinue, which this mod replaces
+::RR.HooksMod.conflictWith([
+	"mod_retinue_ups [Promotes the base-game followers, which Reforged Retinue replaces]",
+	"mod_more_followers [Adds base-game style followers; Reforged Retinue replaces the retinue]",
+	"tnf_expandedRetinue [Changes the base-game retinue, which Reforged Retinue replaces]"
+]);
+
+// Mods that don't register with hooks are found by their file name in the data folder (as Reforged does).
+// Better Cart and Quartermaster overwrites the whole retinue manager; its features are part of this mod.
+::RR.checkConflictWithFilename <- function()
+{
+	local conflicts = {
+		mod_bettercartandquartermaster = "Better Cart and Quartermaster is not compatible with Reforged Retinue: its bigger cart and Quartermaster are already part of Reforged Retinue. Remove it from your data folder."
+	};
+	foreach (filePath in ::IO.enumerateFiles("data/"))
+	{
+		foreach (filename, reason in conflicts)
+		{
+			if (filePath.find("data/" + filename) != null)
+				::Hooks.errorAndQuit(reason);
+		}
+	}
+}
 
 // ">" = load AFTER these mods. Version constraints are stripped down to the mod ID.
 local queueLoadOrder = [];
@@ -30,6 +51,7 @@ foreach (requirement in requiredMods)
 }
 
 ::RR.HooksMod.queue(queueLoadOrder, function() {
+	::RR.checkConflictWithFilename();
 	::RR.Mod <- ::MSU.Class.Mod(::RR.ID, ::RR.Version, ::RR.Name);
 
 	// In-game "new version available" notification via MSU

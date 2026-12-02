@@ -1,0 +1,73 @@
+# Reforged Retinue
+
+A **Battle Brothers** mod for **[Reforged](https://github.com/Battle-Modders/mod-reforged)** that replaces the 18 base-game followers with **6 followers who grow with your company**. Each one has a story, a perk tree and goals to work towards, from Apprentice to Legendary.
+
+---
+
+## The six followers
+
+Each follower takes over the jobs of three base-game followers.
+
+| Follower | Takes over | Role |
+|---|---|---|
+| **The Pathfinder** | Scout, Lookout, Cartographer | Travel, sight, discovery |
+| **The Steward** | Recruiter, Paymaster, Bounty Hunter | Hiring, wages, bounties |
+| **The Armorer** | Blacksmith, Scavenger, Quartermaster | Repairs, salvage, supplies |
+| **The Herald** | Agent, Negotiator, Minstrel | Contracts, relations, renown |
+| **The Fence** | Alchemist, Trader, Brigand | Trade goods, crafting, caravans |
+| **The Warden** | Cook, Surgeon, Drill Sergeant | Food, healing, training, morale |
+
+You still have **5 retinue slots**, so one follower is always left out.
+
+## Finding and hiring followers
+
+- Every follower starts **unknown**. You meet them in **taverns**: buy your men a round, and once the place is lively enough the **Look for Followers** button opens. Searching may turn up someone willing to join.
+- You can search **once a day**. Your chances grow with your renown and with every search, and shrink with every follower already found.
+- Once found, a follower is hired at your **camp** (Retinue). The price is the cheapest of its three base-game followers (Herald and Warden 2,000, Pathfinder and Fence 2,500, Steward and Armorer 3,000), plus 400 for every follower you have replaced so far.
+- Retinue slots open at **250 / 600 / 1,200 / 1,800 / 2,400** renown.
+- Every follower in a slot draws **20 crowns a day** and eats like one of your men.
+- A follower you dismiss keeps everything it has learned and comes back where it left off.
+
+## Growing: goals, perk points, tiers
+
+- Every follower has **9 perks**: a base ability it always has, and 8 to learn.
+- Perks cost **perk points**. A follower earns them by finishing **goals**, grouped in 8 steps (for the Pathfinder: discover locations, win battles against beasts, find the Curious Ship Wreck, clear a legendary location...). Each finished step gives 1 perk point. Goals only count while the follower is in a slot.
+- Points earned raise the follower's **tier**: Apprentice, Journeyman (2 points), Expert (4), Master (6), Legendary (8).
+- Each follower has **three possible stories**; your campaign decides which one you get. A new chapter is told every time the follower reaches a new tier.
+
+Click a follower in your camp to open its screen: the perk tree, the story so far, the goals and your perk points.
+
+## Camp
+
+- Each cart upgrade (Cart, Wagon, Big Wagon) adds **45** stash slots instead of 27. This replaces the mod *Better Cart and Quartermaster*.
+
+---
+
+## Requirements
+
+- Modern Hooks
+- Modding Standards and Utilities (MSU)
+- Reforged
+- Blazing Deserts DLC (the base game's retinue needs it)
+
+**Not compatible with** (the game will tell you at startup if one is installed):
+- **Retinue Ups** (`mod_retinue_ups`), **More Followers** (`mod_more_followers`), **Expanded Retinue** (`tnf_expandedRetinue`): they change the base-game followers, which this mod replaces.
+- **Better Cart and Quartermaster**: its features are part of this mod. Remove it from your data folder.
+
+## Installation
+
+Download the zip from the latest [release](../../releases) and put it (unextracted) into the game's `data` folder.
+The mod can be added to an existing campaign: followers already in your retinue are kept, everyone else starts unknown. Removing it from a campaign is not recommended.
+
+## Early release: not active yet
+
+The following perks can already be learned but have **no effect yet**; they will come in an update:
+Owl Watch, Treasure Hunter, Signing Bonus, Eye for Talent, Spare Parts, Salvager's Eye, Fair Appraisal, Town Crier, Sung Deeds, Letters of Introduction, Bulk Deals, Smuggler's Routes, Haggler, No Questions Asked, Quiet Word, Bandage Kits, Grief Counsel.
+Snake Oil is currently unlocked by Thrifty Hands, and Field Rations only keeps food from going bad.
+
+---
+
+## Changelog
+
+**0.1.0**
+- First release: six merged followers with perks, goals, tiers and stories; finding followers in taverns; the follower screen in the camp; bigger cart upgrades.
