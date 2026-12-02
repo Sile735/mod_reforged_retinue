@@ -50,12 +50,13 @@
 	if (_f.hasPerk("mending_the_fallen")) _assets.m.IsBlacksmithed = true;
 	if (_f.hasPerk("field_salvage")) _assets.m.IsRecoveringArmor = true;
 	if (_f.hasPerk("arrow_gathering")) _assets.m.IsRecoveringAmmo = true;
+	// Twice the base game's Quartermaster, as in Better Cart and Quartermaster (integrated into this mod)
 	if (_f.hasPerk("packed_stores"))
 	{
-		_assets.m.MedicineMaxAdditional += 50;
-		_assets.m.ArmorPartsMaxAdditional += 50;
+		_assets.m.MedicineMaxAdditional += 100;
+		_assets.m.ArmorPartsMaxAdditional += 100;
 	}
-	if (_f.hasPerk("ammo_wagon")) _assets.m.AmmoMaxAdditional += 100;
+	if (_f.hasPerk("ammo_wagon")) _assets.m.AmmoMaxAdditional += 200;
 }
 
 ::RR.PerkEffects["follower.rr_herald"] <- function( _f, _assets )

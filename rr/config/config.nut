@@ -14,6 +14,10 @@
 	// Every time a follower is replaced, hiring costs this much more from then on
 	SwapCostIncrease = 400,
 
+	// Each cart upgrade at the camp (cart, wagon, big wagon) adds this many stash slots (base game: 27).
+	// Taken over from the mod Better Cart and Quartermaster, which this mod replaces.
+	CartUpgradeSlots = 45,
+
 	// Upkeep of each follower in a slot: a flat wage (does not rise with tier) and food like a brother
 	DailyWage = 20,
 	DailyFood = 2
