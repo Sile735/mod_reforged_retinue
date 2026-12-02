@@ -1,0 +1,214 @@
+// Reforged Retinue: the follower screen inside the camp (WorldCampfireScreen). Shows a follower's perk tree,
+// the story told so far, the goals and the perk points. Opened by the backend (rr/ui/follower_screen.nut) when a
+// follower's slot is clicked; Back returns to the camp, Swap Follower opens the hire screen for that slot.
+"use strict";
+
+// Perk positions come in a 700 x 600 field; 1rem = 10px in the game's UI
+var RRFollowerScreen = {
+	toRem: function (_px) { return (_px / 10) + 'rem'; }
+};
+
+WorldCampfireScreen.prototype.rrShowFollower = function (_data)
+{
+	var self = this;
+	this.rrCloseFollower();
+
+	var layer = $('<div class="rr-follower-layer ui-control dialog-modal-background"/>');
+	this.mContainer.append(layer);
+	this.mRRLayer = layer;
+
+	var holder = $('<div class="rr-follower-dialog"/>');
+	layer.append(holder);
+	this.mRRDialog = holder.createDialog(_data.Title, _data.Name + ', ' + _data.OriginTitle, null, false, 'dialog-1024-768');
+
+	// Footer: Back and Swap Follower
+	var bar = $('<div class="l-button-bar rr-button-bar"/>');
+	this.mRRDialog.findDialogFooterContainer().append(bar);
+	var back = $('<div class="rr-footer-button"/>');
+	bar.append(back);
+	back.createTextButton('Back', function ()
+	{
+		self.rrCloseFollower();
+		SQ.call(self.mSQHandle, 'rr_onBack');
+	}, '', 1);
+	var swap = $('<div class="rr-footer-button"/>');
+	bar.append(swap);
+	swap.createTextButton('Swap Follower', function ()
+	{
+		var slot = self.mRRData.Slot;
+		self.rrCloseFollower();
+		SQ.call(self.mSQHandle, 'rr_onSwap', slot);
+	}, '', 1);
+
+	this.rrFillFollower(_data);
+};
+
+WorldCampfireScreen.prototype.rrCloseFollower = function ()
+{
+	if (this.mRRLayer !== undefined && this.mRRLayer !== null)
+	{
+		this.mRRLayer.empty();
+		this.mRRLayer.remove();
+	}
+	this.mRRLayer = null;
+	this.mRRDialog = null;
+	this.mRRData = null;
+};
+
+// Builds the content from the backend data; called again after every perk learned
+WorldCampfireScreen.prototype.rrFillFollower = function (_data)
+{
+	var self = this;
+	this.mRRData = _data;
+
+	// The title shows the tier, which can change
+	this.mRRDialog.find('.header .title').first().html(_data.Title);
+
+	var content = this.mRRDialog.findDialogContentContainer();
+	content.empty();
+
+	// ----- Left column: tiers, story, goals -----
+	var left = $('<div class="rr-left"/>');
+	content.append(left);
+
+	var tiers = $('<div class="rr-tiers"/>');
+	left.append(tiers);
+	for (var t = 0; t < _data.TierNames.length; ++t)
+	{
+		var state = t < _data.Tier ? 'is-done' : (t === _data.Tier ? 'is-current' : '');
+		tiers.append($('<div class="rr-tier text-font-small ' + state + '">' + _data.TierNames[t] + '</div>'));
+	}
+
+	var storyBox = $('<div class="rr-box rr-story-box"/>');
+	left.append(storyBox);
+	storyBox.append($('<div class="rr-box-title title-font-normal font-bold font-color-title">Story</div>'));
+	var storyListHolder = $('<div class="rr-list-holder"/>');
+	storyBox.append(storyListHolder);
+	var storyList = storyListHolder.createList(2.0, null, true).findListScrollContainer();
+	for (var c = 0; c < _data.Chapters.length; ++c)
+	{
+		var chapter = _data.Chapters[c];
+		var block = $('<div class="rr-chapter' + (chapter.Unlocked ? '' : ' is-locked') + '"/>');
+		block.append($('<div class="rr-chapter-title title-font-small font-bold font-color-title">' + chapter.Title + '<span class="rr-chapter-tier text-font-small">' + chapter.Tier + '</span></div>'));
+		block.append($('<div class="rr-chapter-text text-font-normal font-color-description">' + (chapter.Unlocked ? chapter.Text : 'Reach ' + chapter.Tier + ' to learn more.') + '</div>'));
+		storyList.append(block);
+	}
+
+	var goalsBox = $('<div class="rr-box rr-goals-box"/>');
+	left.append(goalsBox);
+	var doneSteps = 0;
+	for (var s = 0; s < _data.Steps.length; ++s)
+		if (_data.Steps[s].Done) doneSteps++;
+	goalsBox.append($('<div class="rr-box-title title-font-normal font-bold font-color-title">Goals <span class="rr-box-count text-font-small">' + doneSteps + ' of ' + _data.Steps.length + ' steps</span></div>'));
+	var goalsListHolder = $('<div class="rr-list-holder"/>');
+	goalsBox.append(goalsListHolder);
+	var goalsList = goalsListHolder.createList(2.0, null, true).findListScrollContainer();
+	for (s = 0; s < _data.Steps.length; ++s)
+	{
+		var step = _data.Steps[s];
+		var stepDiv = $('<div class="rr-step' + (step.Done ? ' is-done' : '') + '"/>');
+		stepDiv.append($('<div class="rr-step-head title-font-small font-bold font-color-title">' + (step.Done ? '&#10003; ' : '') + 'Step ' + (s + 1)
+			+ '<span class="rr-step-reward text-font-small">' + (step.Done ? 'Perk point earned' : '+1 perk point') + '</span></div>'));
+		for (var g = 0; g < step.Goals.length; ++g)
+		{
+			var goal = step.Goals[g];
+			var goalDiv = $('<div class="rr-goal' + (goal.Done ? ' is-done' : '') + '"/>');
+			goalDiv.append($('<div class="rr-goal-text text-font-normal font-color-description">' + goal.Text + '</div>'));
+			var bar = $('<div class="rr-bar"/>');
+			bar.append($('<div class="rr-bar-fill"/>').css('width', Math.min(100, 100 * goal.Progress / goal.Max) + '%'));
+			bar.append($('<div class="rr-bar-text text-font-small">' + goal.Progress + ' / ' + goal.Max + '</div>'));
+			goalDiv.append(bar);
+			stepDiv.append(goalDiv);
+		}
+		goalsList.append(stepDiv);
+	}
+
+	// ----- Right: the perk tree over the faded portrait -----
+	var field = $('<div class="rr-field"/>');
+	content.append(field);
+	field.append($('<img class="rr-portrait" src="' + Path.GFX + _data.Portrait + '"/>'));
+
+	var byId = {};
+	for (var i = 0; i < _data.Perks.length; ++i)
+		byId[_data.Perks[i].ID] = _data.Perks[i];
+
+	// Lines from each perk to the perks it needs (drawn first, under the circles)
+	for (i = 0; i < _data.Perks.length; ++i)
+	{
+		var perk = _data.Perks[i];
+		for (var n = 0; n < perk.Needs.length; ++n)
+		{
+			var from = byId[perk.Needs[n]];
+			var dx = perk.X - from.X, dy = perk.Y - from.Y;
+			var length = Math.sqrt(dx * dx + dy * dy);
+			var angle = Math.atan2(dy, dx) * 180 / Math.PI;
+			var cls = perk.Owned ? 'is-owned' : (from.Owned ? 'is-open' : '');
+			var line = $('<div class="rr-line ' + cls + '"/>');
+			line.css({ left: RRFollowerScreen.toRem(from.X), top: RRFollowerScreen.toRem(from.Y), width: RRFollowerScreen.toRem(length), transform: 'rotate(' + angle + 'deg)' });
+			field.append(line);
+		}
+	}
+
+	var tip = $('<div class="rr-tip display-none"/>');
+
+	for (i = 0; i < _data.Perks.length; ++i)
+	{
+		(function (perk)
+		{
+			var cls = perk.Owned ? 'is-owned' : (perk.CanLearn ? 'is-available' : 'is-locked');
+			if (perk.IsBase) cls += ' is-base';
+			var node = $('<div class="rr-node ' + cls + '"/>');
+			node.css({ left: RRFollowerScreen.toRem(perk.X), top: RRFollowerScreen.toRem(perk.Y) });
+			node.append($('<img class="rr-node-icon" src="' + Path.GFX + perk.Icon + '"/>'));
+			node.append($('<div class="rr-node-name text-font-small">' + perk.Name + '</div>'));
+			field.append(node);
+
+			node.mouseenter(function ()
+			{
+				var html = '<div class="rr-tip-title title-font-normal font-bold font-color-title">' + perk.Name + '</div>';
+				html += '<div class="rr-tip-state text-font-small">' + (perk.IsBase ? 'Base ability, always learned' : (perk.Owned ? 'Learned' : 'Not learned')) + '</div>';
+				html += '<div class="rr-tip-text text-font-normal font-color-description">' + perk.Description + '</div>';
+				if (perk.NeedsNames.length > 0)
+					html += '<div class="rr-tip-req text-font-small">Requires: ' + perk.NeedsNames.join(', ') + '</div>';
+				if (perk.CanLearn)
+					html += '<div class="rr-tip-act text-font-small">Click to learn (1 perk point)</div>';
+				else if (!perk.Owned && self.mRRData.FreePoints <= 0)
+					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Finish a step of goals to earn one.</div>';
+				tip.html(html);
+				// Show the tip beside the perk, on whichever side has room
+				var left = perk.X < 420 ? perk.X + 40 : perk.X - 300;
+				var top = Math.min(perk.Y - 20, 440);
+				tip.css({ left: RRFollowerScreen.toRem(left), top: RRFollowerScreen.toRem(top) });
+				tip.removeClass('display-none');
+			});
+			node.mouseleave(function ()
+			{
+				tip.addClass('display-none');
+			});
+
+			if (perk.CanLearn)
+			{
+				node.click(function ()
+				{
+					SQ.call(self.mSQHandle, 'rr_onLearnPerk', [self.mRRData.ID, perk.ID, self.mRRData.Slot], function (_newData)
+					{
+						if (_newData !== null && _newData !== undefined && self.mRRDialog !== null)
+							self.rrFillFollower(_newData);
+					});
+				});
+			}
+		})(_data.Perks[i]);
+	}
+
+	// Perk points and the next tier, bottom left of the field
+	var points = $('<div class="rr-points"/>');
+	points.append($('<div class="rr-points-number title-font-big font-bold' + (_data.FreePoints > 0 ? ' has-points' : '') + '">' + _data.FreePoints + '</div>'));
+	points.append($('<div class="rr-points-label text-font-small">Perk points</div>'));
+	field.append(points);
+	var nextText = _data.NextTier !== null
+		? _data.NextTier.Name + ' at ' + _data.NextTier.Points + ' perk points earned (' + _data.Earned + ' / ' + _data.NextTier.Points + ')'
+		: 'Every perk point earned';
+	field.append($('<div class="rr-next text-font-small">' + nextText + '</div>'));
+
+	field.append(tip);
+};

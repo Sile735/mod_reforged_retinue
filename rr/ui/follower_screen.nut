@@ -1,0 +1,109 @@
+// The follower screen: clicking a follower in the camp opens its perk tree, story and goals
+// (ui/mods/rr/follower_screen.js). This builds the data the screen shows and answers its buttons.
+::RR.UI <- {};
+
+::RR.UI.getFollowerData <- function( _f, _slot )
+{
+	local origin = _f.getOrigin();
+	local layout = ::RR.Layouts[_f.getID()];
+
+	local perks = [];
+	foreach (perk in _f.getDef().Perks)
+	{
+		local needs = [];
+		foreach (id in perk.Needs)
+			needs.push(_f.getPerkDef(id).Name);
+		local place = perk.ID in layout ? layout[perk.ID] : { X = 50, Y = 50, Icon = "special" };
+		perks.push({
+			ID = perk.ID,
+			Name = perk.Name,
+			Description = perk.Description,
+			Needs = perk.Needs,
+			NeedsNames = needs,
+			IsBase = "IsBase" in perk && perk.IsBase,
+			Owned = _f.hasPerk(perk.ID),
+			CanLearn = _f.canLearn(perk.ID),
+			X = place.X,
+			Y = place.Y,
+			Icon = "ui/icons/" + place.Icon + ".png"
+		});
+	}
+
+	local steps = [];
+	foreach (i, step in _f.getDef().Steps)
+	{
+		local goals = [];
+		foreach (goal in step)
+			goals.push({ Text = goal.Text, Progress = _f.getGoalProgress(goal.ID), Max = goal.Max, Done = _f.isGoalDone(goal) });
+		steps.push({ Done = _f.isStepDone(i), Goals = goals });
+	}
+
+	local tier = _f.getTier();
+	local chapters = [];
+	foreach (i, chapter in origin.Chapters)
+	{
+		local unlocked = i <= tier;
+		chapters.push({ Title = unlocked ? chapter.Title : "???", Text = unlocked ? chapter.Text : "", Tier = ::RR.Const.TierNames[i], Unlocked = unlocked });
+	}
+
+	local next = tier + 1 < ::RR.Const.TierPoints.len() ? { Name = ::RR.Const.TierNames[tier + 1], Points = ::RR.Const.TierPoints[tier + 1] } : null;
+
+	return {
+		Slot = _slot,
+		ID = _f.getID(),
+		Title = ::RR.Const.TierNames[tier] + " " + _f.getName().slice(4),	// "Journeyman Pathfinder"
+		Name = origin.Name,
+		OriginTitle = origin.Title,
+		Portrait = origin.Portrait + ".png",
+		Tier = tier,
+		TierNames = ::RR.Const.TierNames,
+		TierPoints = ::RR.Const.TierPoints,
+		Earned = _f.getEarnedPoints(),
+		FreePoints = _f.getFreePoints(),
+		NextTier = next,
+		Perks = perks,
+		Steps = steps,
+		Chapters = chapters
+	};
+}
+
+::RR.HooksMod.hook("scripts/ui/screens/world/world_campfire_screen", function(q) {
+	// A click on one of our followers opens its screen; free slots still open the hire screen
+	q.onSlotClicked = @(__original) { function onSlotClicked( _data )
+	{
+		if (this.isAnimating())
+			return;
+
+		local follower = ::World.Retinue.m.Slots[_data];
+		if (follower != null && "getDef" in follower)
+		{
+			::Tooltip.hide();
+			this.m.JSHandle.asyncCall("rrShowFollower", ::RR.UI.getFollowerData(follower, _data));
+			return;
+		}
+		__original(_data);
+	}}.onSlotClicked;
+
+	// [followerID, perkID, slot] -> the refreshed screen data
+	q.rr_onLearnPerk <- function( _data )
+	{
+		local follower = ::World.Retinue.getRRFollower(_data[0]);
+		if (follower == null)
+			return null;
+		follower.learnPerk(_data[1]);
+		::World.State.updateTopbarAssets();
+		return ::RR.UI.getFollowerData(follower, _data[2]);
+	}
+
+	// Swap Follower: the hire screen for this slot
+	q.rr_onSwap <- function( _slot )
+	{
+		this.m.HireDialogModule.setCurrentSlot(_slot);
+		this.showHireDialog();
+	}
+
+	q.rr_onBack <- function()
+	{
+		this.showMainDialog();
+	}
+});

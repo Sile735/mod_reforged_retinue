@@ -68,8 +68,8 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 
 		local key = ::World.Assets.getSeedString() + this.m.ID;
 		local hash = 0;
-		foreach (c in key)
-			hash = (hash * 31 + c) % 1000003;
+		for (local i = 0; i < key.len(); i++)
+			hash = (hash * 31 + key[i]) % 1000003;
 		return hash % this.m.Def.Origins.len();
 	}
 
@@ -227,7 +227,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 	{
 		if (!(_key in this.m.Memory))
 			this.m.Memory[_key] <- {};
-		this.m.Memory[_key][_item] <- true;
+		this.m.Memory[_key][_item.tostring()] <- true;		// string keys keep the saved data simple
 		return this.m.Memory[_key].len();
 	}
 

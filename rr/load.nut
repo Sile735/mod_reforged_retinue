@@ -4,6 +4,7 @@
 ::include("rr/config/config.nut");
 foreach (file in ::IO.enumerateFiles("rr/config/followers"))
 	::include(file);
+::include("rr/config/layouts.nut");
 
 // Old follower IDs answered per perk, perk effects, campaign state and saving
 ::include("rr/compat.nut");
@@ -18,3 +19,8 @@ foreach (file in ::IO.enumerateFiles("rr/goals/hooks"))
 // Hooks
 foreach (file in ::IO.enumerateFiles("rr/hooks"))
 	::include(file);
+
+// The follower screen in the camp (perk tree, story, goals)
+::include("rr/ui/follower_screen.nut");
+::Hooks.registerJS("ui/mods/rr/follower_screen.js");
+::Hooks.registerCSS("ui/mods/rr/css/follower_screen.css");

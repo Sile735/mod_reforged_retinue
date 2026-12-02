@@ -1,0 +1,406 @@
+/* Reforged Retinue: the follower screen inside the camp. Content area of a 1024x768 dialog: 102.4rem x 62.8rem.
+   Left: tiers, story and goals (30rem). Right: the perk field, 70 x 60rem (perk positions come in px / 10). */
+
+.rr-follower-layer
+{
+	z-index: 50;
+}
+
+.rr-follower-dialog
+{
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 102.4rem;
+	height: 76.8rem;
+	margin: auto;
+}
+
+.rr-button-bar
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 1.2rem;
+	height: 4.0rem;
+	text-align: center;
+}
+
+.rr-footer-button
+{
+	display: inline-block;
+	position: relative;
+	width: 20.0rem;
+	height: 4.1rem;
+	margin: 0 1.0rem;
+}
+
+/* ----- Left column ----- */
+
+.rr-left
+{
+	position: absolute;
+	left: 2.0rem;
+	top: 1.0rem;
+	width: 30.0rem;
+	bottom: 1.0rem;
+}
+
+.rr-tiers
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 2.6rem;
+}
+
+.rr-tier
+{
+	display: inline-block;
+	width: 5.6rem;
+	height: 2.4rem;
+	line-height: 2.4rem;
+	margin-right: 0.2rem;
+	text-align: center;
+	color: #8f7e5f;
+	background-color: rgba(0, 0, 0, 0.45);
+	border: 0.1rem solid #5c4529;
+}
+
+.rr-tier.is-done
+{
+	color: #d9b26a;
+	border-color: #8a6d3e;
+}
+
+.rr-tier.is-current
+{
+	color: #1a120c;
+	background-color: #c9a45c;
+	border-color: #f0d79a;
+}
+
+.rr-box
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	background-color: rgba(0, 0, 0, 0.35);
+	border: 0.1rem solid #5c4529;
+}
+
+.rr-story-box
+{
+	top: 3.2rem;
+	height: 27.0rem;
+}
+
+.rr-goals-box
+{
+	top: 31.0rem;
+	bottom: 0;
+}
+
+.rr-box-title
+{
+	position: absolute;
+	left: 1.0rem;
+	right: 1.0rem;
+	top: 0.4rem;
+	height: 2.8rem;
+	line-height: 2.8rem;
+}
+
+.rr-box-count
+{
+	float: right;
+	color: #8f7e5f;
+}
+
+.rr-list-holder
+{
+	position: absolute;
+	left: 0.4rem;
+	right: 0.4rem;
+	top: 3.4rem;
+	bottom: 0.4rem;
+}
+
+.rr-chapter
+{
+	margin: 0.4rem 0.8rem 1.0rem 0.6rem;
+}
+
+.rr-chapter-tier
+{
+	float: right;
+	color: #8f7e5f;
+	font-weight: normal;
+}
+
+.rr-chapter-text
+{
+	margin-top: 0.3rem;
+	line-height: 1.8rem;
+}
+
+.rr-chapter.is-locked .rr-chapter-title,
+.rr-chapter.is-locked .rr-chapter-text
+{
+	color: #6b5a40;
+	font-style: italic;
+}
+
+.rr-step
+{
+	margin: 0.4rem 0.8rem 0.8rem 0.6rem;
+	padding-bottom: 0.6rem;
+	border-bottom: 0.1rem solid rgba(92, 69, 41, 0.5);
+}
+
+.rr-step-reward
+{
+	float: right;
+	color: #8f7e5f;
+	font-weight: normal;
+}
+
+.rr-step.is-done .rr-step-reward
+{
+	color: #7fc46b;
+}
+
+.rr-goal
+{
+	margin: 0.4rem 0 0 1.4rem;
+}
+
+.rr-goal.is-done .rr-goal-text
+{
+	color: #8f7e5f;
+	text-decoration: line-through;
+}
+
+.rr-bar
+{
+	position: relative;
+	height: 1.4rem;
+	margin-top: 0.2rem;
+	background-color: #0b0806;
+	border: 0.1rem solid #a8834b;
+}
+
+.rr-bar-fill
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	background-color: #4f8f3b;
+}
+
+.rr-bar-text
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	line-height: 1.4rem;
+	text-align: center;
+	color: #ffffff;
+}
+
+/* ----- Perk field ----- */
+
+.rr-field
+{
+	position: absolute;
+	left: 31.4rem;
+	top: 1.0rem;
+	width: 70.0rem;
+	height: 60.0rem;
+	overflow: hidden;
+}
+
+/* The follower's portrait, faded, top right; the layouts keep its face clear of perks */
+.rr-portrait
+{
+	position: absolute;
+	right: 0;
+	top: 0;
+	height: 45.0rem;
+	opacity: 0.3;
+}
+
+.rr-line
+{
+	position: absolute;
+	height: 0;
+	border-top: 0.4rem dashed #5c4529;
+	transform-origin: 0 50%;
+	margin-top: -0.2rem;
+}
+
+.rr-line.is-open
+{
+	border-top-color: #a8834b;
+}
+
+.rr-line.is-owned
+{
+	border-top: 0.5rem solid #e9c77d;
+}
+
+.rr-node
+{
+	position: absolute;
+	width: 5.8rem;
+	height: 5.8rem;
+	margin-left: -2.9rem;
+	margin-top: -2.9rem;
+	border-radius: 50%;
+	border: 0.4rem solid #5c4529;
+	background-color: #120c08;
+}
+
+.rr-node.is-base
+{
+	border-width: 0.5rem;
+}
+
+.rr-node.is-owned
+{
+	border-color: #e9c77d;
+	background-color: #3a2a17;
+	box-shadow: 0 0 1.2rem #e9c77d;
+}
+
+.rr-node.is-available
+{
+	border-color: #c9a45c;
+	cursor: pointer;
+	animation: rr-pulse 1.8s ease-in-out infinite;
+}
+
+.rr-node.is-available:hover
+{
+	border-color: #fff2c4;
+}
+
+.rr-node.is-locked
+{
+	opacity: 0.55;
+}
+
+@keyframes rr-pulse
+{
+	0% { box-shadow: 0 0 0.2rem #c9a45c; }
+	50% { box-shadow: 0 0 1.4rem #fff2c4; }
+	100% { box-shadow: 0 0 0.2rem #c9a45c; }
+}
+
+.rr-node-icon
+{
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 3.0rem;
+	height: 3.0rem;
+	margin-left: -1.5rem;
+	margin-top: -1.5rem;
+}
+
+.rr-node-name
+{
+	position: absolute;
+	left: -5.0rem;
+	right: -5.0rem;
+	top: 6.0rem;
+	text-align: center;
+	color: #dccaa4;
+	text-shadow: 0 0 0.3rem #000000;
+}
+
+.rr-node.is-owned .rr-node-name
+{
+	color: #e9c77d;
+}
+
+.rr-points
+{
+	position: absolute;
+	left: 0.4rem;
+	bottom: 2.6rem;
+	width: 11.0rem;
+	padding: 0.6rem 0;
+	text-align: center;
+	background-color: rgba(0, 0, 0, 0.6);
+	border: 0.1rem solid #a8834b;
+}
+
+.rr-points-number
+{
+	color: #8f7e5f;
+}
+
+.rr-points-number.has-points
+{
+	color: #e9c77d;
+}
+
+.rr-points-label
+{
+	color: #8f7e5f;
+}
+
+.rr-next
+{
+	position: absolute;
+	left: 0.4rem;
+	bottom: 0.4rem;
+	color: #8f7e5f;
+	font-style: italic;
+}
+
+.rr-tip
+{
+	position: absolute;
+	width: 28.0rem;
+	padding: 0.8rem 1.0rem;
+	background-color: rgba(20, 14, 9, 0.95);
+	border: 0.1rem solid #a8834b;
+	z-index: 10;
+}
+
+.rr-tip-state
+{
+	color: #8f7e5f;
+	font-style: italic;
+	margin-bottom: 0.4rem;
+}
+
+.rr-tip-text
+{
+	line-height: 1.8rem;
+}
+
+.rr-tip-req
+{
+	margin-top: 0.4rem;
+	color: #8f7e5f;
+}
+
+.rr-tip-req.is-bad
+{
+	color: #c45b4b;
+}
+
+.rr-tip-act
+{
+	margin-top: 0.4rem;
+	color: #7fc46b;
+}
