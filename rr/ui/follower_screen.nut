@@ -114,6 +114,13 @@
 		::logInfo("Reforged Retinue follower screen: " + _message);
 	}
 
+	// Close: leave the camp entirely, back to the world map (same path as the camp's own Leave button)
+	q.rr_onClose <- function()
+	{
+		this.m.LastActiveModule = null;
+		this.onModuleClosed();
+	}
+
 	q.rr_onBack <- function()
 	{
 		this.showMainDialog();

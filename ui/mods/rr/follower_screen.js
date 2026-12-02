@@ -56,7 +56,7 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 	this.mRRDialog = holder.createDialog(_data.Title, _data.Name + ', ' + _data.OriginTitle, null, false, 'dialog-1024-768');
 	this.rrLog('dialog created');
 
-	// Footer: Back and Swap Follower
+	// Footer: Back (to the camp), Swap Follower, Close (straight back to the world map)
 	var bar = $('<div class="l-button-bar rr-button-bar"/>');
 	this.mRRDialog.findDialogFooterContainer().append(bar);
 	var back = $('<div class="rr-footer-button is-left"/>');
@@ -66,13 +66,20 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 		self.rrCloseFollower();
 		SQ.call(self.mSQHandle, 'rr_onBack');
 	}, '', 1);
-	var swap = $('<div class="rr-footer-button is-right"/>');
+	var swap = $('<div class="rr-footer-button is-middle"/>');
 	bar.append(swap);
 	swap.createTextButton('Swap Follower', function ()
 	{
 		var slot = self.mRRData.Slot;
 		self.rrCloseFollower();
 		SQ.call(self.mSQHandle, 'rr_onSwap', slot);
+	}, '', 1);
+	var close = $('<div class="rr-footer-button is-right"/>');
+	bar.append(close);
+	close.createTextButton('Close', function ()
+	{
+		self.rrCloseFollower();
+		SQ.call(self.mSQHandle, 'rr_onClose');
 	}, '', 1);
 
 	this.rrLog('buttons created');

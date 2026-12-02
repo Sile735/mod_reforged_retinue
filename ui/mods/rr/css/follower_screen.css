@@ -44,7 +44,7 @@
 	bottom: 0;
 	left: 0;
 	right: 0;
-	width: 38.0rem;
+	width: 57.5rem;
 	height: 4.3rem;
 	margin: auto;
 }
@@ -61,6 +61,11 @@
 .rr-follower-dialog .rr-footer-button.is-left
 {
 	left: 0;
+}
+
+.rr-follower-dialog .rr-footer-button.is-middle
+{
+	left: 20.0rem;
 }
 
 .rr-follower-dialog .rr-footer-button.is-right
