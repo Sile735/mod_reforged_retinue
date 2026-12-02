@@ -51,7 +51,7 @@
 		],
 		[
 			{ ID = "clear_greenskin", Text = "Clear 10 locations belonging to orcs and goblins", Max = 10 },
-			{ ID = "slay_champions_more", Text = "Slay 5 more champions", Max = 5 },
+			{ ID = "slay_champions_more", Text = "Slay 5 more champions", Max = 5, After = "slay_champions" },
 		],
 		[
 			{ ID = "hire_level_11", Text = "A man hired while the Steward serves reaches level 11", Max = 1 },

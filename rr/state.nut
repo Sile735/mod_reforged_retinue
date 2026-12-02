@@ -4,7 +4,8 @@
 // this mod still loads without it: the slots then hold unknown follower IDs, which the base game simply skips.
 
 ::RR.State <- {
-	Swaps = 0		// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
+	Swaps = 0,				// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
+	CrisesDefeated = 0		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
 };
 
 // Slot the hire screen is filling right now (set when the hire screen opens, rr/hooks/campfire.nut)
@@ -19,6 +20,7 @@
 ::RR.resetState <- function()
 {
 	::RR.State.Swaps = 0;
+	::RR.State.CrisesDefeated = ::World.Statistics.getFlags().getAsInt("GreaterEvilsDefeated");
 	foreach (follower in ::World.Retinue.getRRFollowers())
 		follower.resetState();
 }
@@ -33,6 +35,7 @@
 	::RR.Mod.Serialization.flagSerialize("State", {
 		Version = 1,
 		Swaps = ::RR.State.Swaps,
+		CrisesDefeated = ::RR.State.CrisesDefeated,
 		Followers = followers
 	});
 }
@@ -46,6 +49,8 @@
 		return;		// a campaign started without this mod: everyone starts fresh
 
 	::RR.State.Swaps = saved.Swaps;
+	if ("CrisesDefeated" in saved)
+		::RR.State.CrisesDefeated = saved.CrisesDefeated;
 	foreach (follower in ::World.Retinue.getRRFollowers())
 	{
 		if (follower.getID() in saved.Followers)
@@ -53,10 +58,37 @@
 	}
 }
 
-// A follower finished a goal step and earned a perk point. Phase 2 shows the popup / story event here.
+// News waiting to be shown on the world map (scripts/events/events/special/rr_follower_news_event.nut). Not saved:
+// news still waiting when the game is saved is simply not shown, the perk point itself is kept.
+::RR.News <- [];
+
+// A follower finished a goal step and earned a perk point: a short note, or the next story chapter on a tier-up
 ::RR.onStepFinished <- function( _follower, _stepIndex, _isTierUp )
 {
-	::logInfo("Reforged Retinue: " + _follower.getName() + " finished step " + (_stepIndex + 1) + (_isTierUp ? ", now " + _follower.getTierName() : ""));
+	::RR.News.push({ Follower = _follower, Step = _stepIndex, IsTierUp = _isTierUp, IsIntro = false });
+}
+
+// A follower is hired for the first time: the opening chapter of its story
+::RR.onFirstHire <- function( _follower )
+{
+	::RR.News.push({ Follower = _follower, Step = -1, IsTierUp = false, IsIntro = true });
+}
+
+// "Discover 5 locations on your own and win 5 battles against beasts"
+::RR.describeStep <- function( _follower, _stepIndex )
+{
+	local parts = [];
+	foreach (goal in _follower.getDef().Steps[_stepIndex])
+		parts.push(goal.Text.slice(0, 1).tolower() + goal.Text.slice(1));
+	local ret = parts[0];
+	for (local i = 1; i < parts.len(); i++)
+		ret += " and " + parts[i];
+	return ret;
+}
+
+::RR.getArticle <- function( _word )
+{
+	return "AEIOU".find(_word.slice(0, 1)) != null ? "an" : "a";
 }
 
 // A perk became active (learned while in a slot, or brought along when hired).
@@ -71,4 +103,9 @@
 		if ("RF_fakeStart" in contract)		// added by Reforged
 			contract.RF_fakeStart();
 	}
+}
+
+// A recruit joined the company (town hire screen). Signing Bonus (phase 4) acts here.
+::RR.onRecruitHired <- function( _bro )
+{
 }

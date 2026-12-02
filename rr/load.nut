@@ -10,6 +10,11 @@ foreach (file in ::IO.enumerateFiles("rr/config/followers"))
 ::include("rr/perks/effects.nut");
 ::include("rr/state.nut");
 
+// Goal tracking: the API, then the game events that feed it
+::include("rr/goals/goals.nut");
+foreach (file in ::IO.enumerateFiles("rr/goals/hooks"))
+	::include(file);
+
 // Hooks
 foreach (file in ::IO.enumerateFiles("rr/hooks"))
 	::include(file);

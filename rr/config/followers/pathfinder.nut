@@ -29,6 +29,7 @@
 	],
 
 	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// After = this goal only starts counting once the named goal is done ("10 MORE"). Counting: rr/goals/.
 	Steps = [
 		[
 			{ ID = "discover_any", Text = "Discover 5 locations on your own", Max = 5 },
@@ -48,7 +49,7 @@
 			{ ID = "beast_wins_total", Text = "Win 25 battles against beasts in total", Max = 25 },
 		],
 		[
-			{ ID = "discover_greenskin_more", Text = "Discover 10 more locations belonging to orcs and goblins", Max = 10 },
+			{ ID = "discover_greenskin_more", Text = "Discover 10 more locations belonging to orcs and goblins", Max = 10, After = "discover_greenskin" },
 			{ ID = "landscapes_all", Text = "Win battles in every landscape", Max = 8 },
 		],
 		[

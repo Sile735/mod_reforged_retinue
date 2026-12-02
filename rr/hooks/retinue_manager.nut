@@ -6,7 +6,10 @@
 	q.create = @(__original) { function create()
 	{
 		__original();
-		::RR.State.Swaps = 0;	// a new world: nothing replaced yet (a loaded save restores its own count)
+		// A new world: nothing replaced, no crisis ended, no news (a loaded save restores its own state)
+		::RR.State.Swaps = 0;
+		::RR.State.CrisesDefeated = 0;
+		::RR.News.clear();
 
 		local ours = [];
 		foreach (follower in this.m.Followers)

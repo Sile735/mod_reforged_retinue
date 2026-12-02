@@ -3,6 +3,7 @@
 // State (saved through MSU flags, see rr/state.nut, never in the vanilla save stream):
 //  - Owned: learned perks (the base ability is always owned)
 //  - Progress: goal ID -> progress, Paid: indices of steps that already paid their perk point
+//  - Memory: sets some goals count (visited settlements, landscapes, food kinds, ...): key -> { item -> true }
 //  - Origin: which of the three stories this follower tells (picked from the campaign seed)
 //  - WasHired: hired at least once (perks and progress are kept when the follower is dismissed)
 this.rr_follower <- this.inherit("scripts/retinue/follower", {
@@ -11,6 +12,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		Owned = null,
 		Progress = null,
 		Paid = null,
+		Memory = null,
 		Origin = -1,
 		WasHired = false
 	},
@@ -21,6 +23,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		this.m.Owned = {};
 		this.m.Progress = {};
 		this.m.Paid = {};
+		this.m.Memory = {};
 	}
 
 	// Called by each follower script with its entry from ::RR.Followers
@@ -45,6 +48,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		this.m.Owned = {};
 		this.m.Progress = {};
 		this.m.Paid = {};
+		this.m.Memory = {};
 		this.m.Origin = -1;
 		this.m.WasHired = false;
 		foreach (perk in this.m.Def.Perks)
@@ -181,33 +185,66 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		return true;
 	}
 
-	function hasGoal( _goalID )
+	function getGoalDef( _goalID )
 	{
 		foreach (step in this.m.Def.Steps)
 		{
 			foreach (goal in step)
 			{
 				if (goal.ID == _goalID)
-					return true;
+					return goal;
 			}
 		}
-		return false;
+		return null;
+	}
+
+	function hasGoal( _goalID )
+	{
+		return this.getGoalDef(_goalID) != null;
+	}
+
+	// A goal with After ("Slay 5 MORE champions") only starts counting once that other goal is done
+	function isGoalCounting( _goalID )
+	{
+		local goal = this.getGoalDef(_goalID);
+		if (goal == null)
+			return false;
+		if ("After" in goal && !this.isGoalDone(this.getGoalDef(goal.After)))
+			return false;
+		return true;
 	}
 
 	// Adds progress to a goal (counters: battles won, crowns paid, ...)
 	function addGoalProgress( _goalID, _amount = 1 )
 	{
+		if (!this.isGoalCounting(_goalID))
+			return;
 		this.setGoalProgress(_goalID, this.getGoalProgress(_goalID) + _amount);
+	}
+
+	// Adds _item to the set _key; returns the size of the set (used for "visit 12 settlements", "every landscape", ...)
+	function remember( _key, _item )
+	{
+		if (!(_key in this.m.Memory))
+			this.m.Memory[_key] <- {};
+		this.m.Memory[_key][_item] <- true;
+		return this.m.Memory[_key].len();
+	}
+
+	function getMemory( _key )
+	{
+		return _key in this.m.Memory ? this.m.Memory[_key] : {};
 	}
 
 	// Sets progress directly (states: "have 16 men", "own 3 named items"). Progress never goes back down,
 	// so a goal that was reached once stays reached.
 	function setGoalProgress( _goalID, _value )
 	{
-		if (!this.hasGoal(_goalID) || _value <= this.getGoalProgress(_goalID))
+		local goal = this.getGoalDef(_goalID);
+		if (goal == null || !this.isGoalCounting(_goalID) || _value <= this.getGoalProgress(_goalID))
 			return;
 
-		this.m.Progress[_goalID] <- _value;
+		this.m.Progress[_goalID] <- ::Math.min(_value, goal.Max);
 		this.checkSteps();
 	}
 
@@ -236,7 +273,10 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 	function onHired()
 	{
 		if (!this.m.WasHired)
+		{
 			this.m.Origin = this.getOriginIndex();	// fix the story from now on
+			::RR.onFirstHire(this);
+		}
 		this.m.WasHired = true;
 	}
 
@@ -312,6 +352,7 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			Owned = owned,
 			Progress = clone this.m.Progress,
 			Paid = paid,
+			Memory = clone this.m.Memory,
 			Origin = this.m.Origin,
 			WasHired = this.m.WasHired
 		};
@@ -335,6 +376,8 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			if (i < this.m.Def.Steps.len())
 				this.m.Paid[i] <- true;
 		}
+		if ("Memory" in _t)
+			this.m.Memory = _t.Memory;
 		this.m.Origin = _t.Origin;
 		this.m.WasHired = _t.WasHired;
 	}
