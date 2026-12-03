@@ -23,7 +23,7 @@
 		["follower.rr_fence"] = 1500
 	},
 	// Once a follower has been replaced, hiring costs this much more from then on (only once, it doesn't stack)
-	SwapCostIncrease = 400,
+	SwapCostIncrease = 500,
 	// After one follower is swapped for another, the next swap must wait this many hours (hiring into a free slot
 	// and dismissing are not affected)
 	SwapCooldownHours = 24,
