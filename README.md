@@ -78,6 +78,9 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 
 ## Changelog
 
+**0.2.1**
+- Clearer tooltip for the Armorer's **Mending the Fallen**: your men's gear is never lost when they fall, and broken shields can be picked up and mended
+
 **0.2.0: the perk rework**
 - **The Steward is now the Marshal.** Saves keep working; nothing is lost.
 - **Every perk works.** All the perks that had no effect yet now do what they say.

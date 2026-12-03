@@ -11,7 +11,7 @@
 		{ ID = "hammer_and_anvil", Name = "Hammer and Anvil", Flavor = "The ring of the hammer never stops while the company rests.", Needs = [], IsBase = true,
 			Description = "Repairs are 33% faster." },
 		{ ID = "mending_the_fallen", Name = "Mending the Fallen", Flavor = "Torn mail, split shields, dented helms. Nothing is beyond saving.", Needs = ["hammer_and_anvil"],
-			Description = "Repairs your men's armor, helmets and shields even when they are broken, or were lost with a man who fell." },
+			Description = "Your men's gear is never lost: when a man falls, his armor, helmet, shield and weapon are always left behind, and a shield broken in battle can be picked up and mended afterwards." },
 		{ ID = "spare_parts", Name = "Spare Parts", Flavor = "Every rivet saved is a rivet you won't have to buy.", Needs = ["hammer_and_anvil"],
 			Description = "Repairs use 20% fewer tools." },
 		{ ID = "field_salvage", Name = "Field Salvage", Flavor = "What the enemy wore yesterday patches your armor today.", Needs = [],
