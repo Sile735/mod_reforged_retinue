@@ -24,6 +24,9 @@
 	},
 	// Every time a follower is replaced, hiring costs this much more from then on
 	SwapCostIncrease = 400,
+	// After one follower is swapped for another, the next swap must wait this many hours (hiring into a free slot
+	// and dismissing are not affected)
+	SwapCooldownHours = 24,
 
 	// Each cart upgrade at the camp (cart, wagon, big wagon) adds this many stash slots (base game: 27).
 	// Taken over from the mod Better Cart and Quartermaster, which this mod replaces.

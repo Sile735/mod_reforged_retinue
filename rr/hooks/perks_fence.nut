@@ -139,36 +139,54 @@ foreach (file in ::IO.enumerateFiles("scripts/crafting/blueprints/"))
 });
 
 // ----- Mobile Shop: the taxidermist anywhere -----
-// The Fence's screen gets a Taxidermist button (ui/mods/rr/follower_screen.js); these build its list and craft,
-// exactly as the taxidermist in a town does (town_taxidermist_dialog_module).
+// The Fence's screen gets a Taxidermist button (ui/mods/rr/follower_screen.js). It opens the game's own Taxidermist
+// screen (the town screen's taxidermist page, no town needed): the camp is hidden, and leaving the Taxidermist
+// returns to the camp, on the Fence's screen.
 ::RR.MobileShop <- {
 	function isAvailable()
 	{
 		return ::Const.DLC.Unhold && ::RR.hasPerk("follower.rr_fence", "mobile_shop");
 	}
 
-	function getData()
-	{
-		return {
-			Blueprints = ::World.Crafting.getQualifiedBlueprintsForUI(),
-			Money = ::World.Assets.getMoney()
-		};
-	}
-
-	function craft( _blueprintID )
+	function open()
 	{
 		if (!this.isAvailable())
-			return this.getData();
-		local blueprint = ::World.Crafting.getBlueprint(_blueprintID);
-		if (blueprint == null || !blueprint.isCraftable() || ::World.Assets.getMoney() < blueprint.getCost())
-			return this.getData();
+			return;
+		local state = ::World.State;
+		local townScreen = state.getTownScreen();
+		local module = townScreen.getTaxidermistDialogModule();
 
-		blueprint.craft();
-		::World.Assets.addMoney(-blueprint.getCost());
-		if (blueprint.getSounds().len() != 0)
-			::Sound.play(blueprint.getSounds()[::Math.rand(0, blueprint.getSounds().len() - 1)], 1.0);
-		::World.Statistics.getFlags().increment("ItemsCrafted");
-		::World.Ambitions.updateUI();
-		return this.getData();
+		::Tooltip.hide();
+		state.m.CampfireScreen.hide();
+		townScreen.setTown(null);
+		townScreen.m.LastActiveModule = module;
+		::logInfo("Reforged Retinue: opening the Fence's Taxidermist");
+		townScreen.m.JSHandle.asyncCall("rr_showTaxidermistOnly", module.queryBlueprints());
+
+		// Leave (or Escape) on the Taxidermist steps back here: hide the town screen, show the camp again
+		state.m.MenuStack.push(function ()
+		{
+			// Close the Taxidermist page too, or the next town would open on it instead of its main page
+			::logInfo("Reforged Retinue: leaving the Fence's Taxidermist, back to the camp");
+			this.m.WorldTownScreen.m.JSHandle.asyncCall("rr_hideTaxidermistOnly", null);
+			this.m.WorldTownScreen.clear();
+			this.m.WorldTownScreen.hide();
+			this.m.CampfireScreen.show();
+			this.updateTopbarAssets();
+		}, function ()
+		{
+			return !this.m.WorldTownScreen.isAnimating();
+		});
 	}
 };
+
+// The game won't open a town while another screen is still waiting to be closed (its menu stack has steps left).
+// When that happens it says nothing; this writes it to the log, so a town screen that fails to open can be traced.
+::RR.HooksMod.hook("scripts/states/world_state", function(q) {
+	q.showTownScreen = @(__original) { function showTownScreen()
+	{
+		if (this.m.MenuStack.hasBacksteps())
+			::logWarning("Reforged Retinue: the town screen was not opened, " + this.m.MenuStack.m.Stack.len() + " screen(s) still waiting to close");
+		return __original();
+	}}.showTownScreen;
+});

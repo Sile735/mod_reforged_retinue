@@ -6,6 +6,10 @@
 		local follower = ::World.Retinue.getRRFollower(_followerID);
 		if (follower != null && !follower.isDiscovered())
 			return { Result = ::Const.UI.Error.RosterEntryNotFound, Assets = null };
+		// Swapping one follower for another waits out the swap cooldown (the follower screen shows the hours left)
+		local current = ::World.Retinue.m.Slots[this.m.CurrentSlot];
+		if (current != null && current.getID() != _followerID && ::RR.getSwapCooldownHours() > 0)
+			return { Result = ::Const.UI.Error.RosterEntryNotFound, Assets = null };
 		return __original(_followerID);
 	}}.onHireFollower;
 });

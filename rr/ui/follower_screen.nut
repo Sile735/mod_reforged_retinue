@@ -66,7 +66,9 @@
 		Steps = steps,
 		Chapters = chapters,
 		// The Fence's Mobile Shop: a Taxidermist button on its screen (rr/hooks/perks_fence.nut)
-		MobileShop = _f.getID() == "follower.rr_fence" && ::RR.MobileShop.isAvailable()
+		MobileShop = _f.getID() == "follower.rr_fence" && ::RR.MobileShop.isAvailable(),
+		// Hours before this follower can be swapped for another (0 = now)
+		SwapCooldown = ::RR.getSwapCooldownHours()
 	};
 }
 
@@ -118,17 +120,10 @@
 		this.onModuleClosed();
 	}
 
-	// Mobile Shop: the taxidermist's list, and crafting one item (returns the refreshed list)
+	// Mobile Shop: the game's Taxidermist screen (rr/hooks/perks_fence.nut)
 	q.rr_onMobileShop <- function()
 	{
-		return ::RR.MobileShop.getData();
-	}
-
-	q.rr_onMobileCraft <- function( _blueprintID )
-	{
-		local ret = ::RR.MobileShop.craft(_blueprintID);
-		::World.State.updateTopbarAssets();
-		return ret;
+		::RR.MobileShop.open();
 	}
 
 	q.rr_onBack <- function()

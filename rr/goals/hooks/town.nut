@@ -12,6 +12,27 @@ local snapshot = function( _stash )
 	return ret;
 };
 
+// No goal progress from trading items back and forth in one town: an item bought here and sold back here, or sold
+// here and bought back here, changes hands at the same price, so it counts for nothing. The game's own sold/bought
+// flags can't be trusted for this (other mods change them), so the items are remembered here, for the town visit.
+::RR.ShopRoundTrips <- {
+	Town = null,
+	Bought = {},	// instance ID -> true: bought in this town
+	Sold = {},		// instance ID -> true: sold in this town
+
+	function update()
+	{
+		local town = ::World.State.getCurrentTown();
+		local id = town != null ? town.getID() : null;
+		if (id != this.Town)
+		{
+			this.Town = id;
+			this.Bought = {};
+			this.Sold = {};
+		}
+	}
+};
+
 ::RR.HooksMod.hook("scripts/ui/screens/world/modules/world_town_screen/town_shop_dialog_module", function(q) {
 	// Buying and selling: compare the stash and the money before and after the swap
 	q.onSwapItem = @(__original) { function onSwapItem( _data )
@@ -22,6 +43,8 @@ local snapshot = function( _stash )
 		local after = snapshot(::World.Assets.getStash());
 		local crowns = ::World.Assets.getMoney() - moneyBefore;
 		local goals = ::RR.Goals;
+		local trips = ::RR.ShopRoundTrips;
+		trips.update();
 
 		// Bought: new in the stash, money went down
 		if (crowns < 0)
@@ -31,6 +54,9 @@ local snapshot = function( _stash )
 			{
 				if (id in before)
 					continue;
+				trips.Bought[id] <- true;
+				if (id in trips.Sold)
+					continue;	// bought back what was sold here
 				if (item.getID() == "supplies.armor_parts")
 				{
 					goals.progress("tools_bought", -crowns);
@@ -46,11 +72,19 @@ local snapshot = function( _stash )
 		else if (crowns > 0)
 		{
 			local tradeGoods = 0;
+			local resold = false;
 			foreach (id, item in before)
 			{
-				if (!(id in after) && item.isItemType(::Const.Items.ItemType.TradeGood))
+				if (id in after)
+					continue;
+				trips.Sold[id] <- true;
+				if (id in trips.Bought)
+					resold = true;	// sold back what was bought here
+				else if (item.isItemType(::Const.Items.ItemType.TradeGood))
 					tradeGoods++;
 			}
+			if (resold)
+				return ret;
 			// One item changes hands per swap, so the crowns belong to either trade goods or loot
 			if (tradeGoods > 0)
 			{

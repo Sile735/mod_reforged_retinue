@@ -24,6 +24,7 @@ You still have **5 retinue slots**, so one follower is always left out.
 - Every follower starts **unknown**. You meet them in **taverns**: buy your men a round, and once the place is lively enough the **Look for Followers** button opens. Searching may turn up someone willing to join.
 - You can search **once a day**. Your chances grow with your renown and with every search, and shrink with every follower already found.
 - Once found, a follower is hired at your **camp** (Retinue). Prices: Warden and Pathfinder 1,500, Marshal and Armorer 1,250, Herald 1,000, Fence 750, plus 400 for every follower you have replaced so far.
+- After swapping one follower for another, you must wait **24 hours** before the next swap. Hiring into a free slot is never delayed.
 - Retinue slots open at **250 / 600 / 1,200 / 1,800 / 2,400** renown.
 - Every follower in a slot draws **20 crowns a day** and eats like one of your men.
 - A follower you dismiss keeps everything it has learned and comes back where it left off.
@@ -40,7 +41,7 @@ Click a follower in your camp to open its screen: the perk tree, the story so fa
 Some perks add something new to the game:
 - **Loose Tongues** (Herald): when a paid tavern rumor names a place, **Grease a Palm** to have it marked on your map.
 - **Freed Captives** (Marshal): a cleared camp may hold a prisoner who joins for a quarter of his price.
-- **Mobile Shop** (Fence): craft at the taxidermist from the Fence's screen, wherever you are (needs the Beasts & Exploration DLC).
+- **Mobile Shop** (Fence): open the Taxidermist from the Fence's screen, wherever you are (needs the Beasts & Exploration DLC).
 - **Camp Kitchen** (Warden): while camped, grain is baked into bread and strange meat is salted into **Cured Meat**.
 - **Net Mender** (Armorer): reinforced nets come back after the fight. If you use the mod *Reusable Reinforced Nets*, that mod does this for everyone instead.
 - **Eye for Talent** (Marshal): a tryout in town shows the recruit's talents. If another mod already shows them, its display is kept.
@@ -77,6 +78,11 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 ---
 
 ## Changelog
+
+**0.2.4**
+- Swapping one follower for another now has a 24-hour cooldown; hiring into a free slot is never delayed
+- Mobile Shop (Fence) now opens the game's own Taxidermist screen; leaving it brings you back to camp
+- Buying and selling the same item back and forth in one town no longer counts towards any goal
 
 **0.2.3**
 - Fixed: retinue news (a finished goal step or a new tier) could crash, and some news was lost, when several came at once while you were in a town, e.g. the Marshal's wage goals on payday

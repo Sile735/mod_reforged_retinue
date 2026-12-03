@@ -9,8 +9,19 @@
 	TavernSearches = 0,		// times the company looked for followers in a tavern; each makes the next search likelier
 	LastSearchDay = -1,		// day of the last search (one search a day)
 	LastCrierDay = -1,		// day the Herald's Town Crier last paid out (once a day)
-	CampHours = 0			// hours camped in a row, for the Warden's 2-hour camp work (Bandage Kits, Camp Kitchen)
+	CampHours = 0,			// hours camped in a row, for the Warden's 2-hour camp work (Bandage Kits, Camp Kitchen)
+	LastSwapTime = -1.0		// game time (virtual seconds) of the last swap of one follower for another
 };
+
+// Hours left before followers can be swapped again (0 when free to swap)
+::RR.getSwapCooldownHours <- function()
+{
+	if (::RR.State.LastSwapTime < 0)
+		return 0;
+	local hour = ::World.getTime().SecondsPerDay / 24.0;
+	local left = ::RR.State.LastSwapTime + ::RR.Const.SwapCooldownHours * hour - ::Time.getVirtualTimeF();
+	return left <= 0 ? 0 : ::Math.ceil(left / hour);
+}
 
 // The follower's price (::RR.Const.HirePrices), plus SwapCostIncrease for every follower replaced so far
 ::RR.getHireCost <- function( _follower )
@@ -25,6 +36,7 @@
 	::RR.State.LastSearchDay = -1;
 	::RR.State.LastCrierDay = -1;
 	::RR.State.CampHours = 0;
+	::RR.State.LastSwapTime = -1.0;
 	::RR.State.CrisesDefeated = ::World.Statistics.getFlags().getAsInt("GreaterEvilsDefeated");
 	foreach (follower in ::World.Retinue.getRRFollowers())
 		follower.resetState();
@@ -44,6 +56,7 @@
 		TavernSearches = ::RR.State.TavernSearches,
 		LastSearchDay = ::RR.State.LastSearchDay,
 		LastCrierDay = ::RR.State.LastCrierDay,
+		LastSwapTime = ::RR.State.LastSwapTime,
 		Followers = followers
 	});
 }
@@ -65,6 +78,8 @@
 		::RR.State.LastSearchDay = saved.LastSearchDay;
 	if ("LastCrierDay" in saved)
 		::RR.State.LastCrierDay = saved.LastCrierDay;
+	if ("LastSwapTime" in saved)
+		::RR.State.LastSwapTime = saved.LastSwapTime;
 	foreach (follower in ::World.Retinue.getRRFollowers())
 	{
 		if (follower.getID() in saved.Followers)

@@ -59,12 +59,18 @@ WorldCampfireScreen.prototype.rrShowFollowerInner = function (_data)
 	}, '', 1);
 	var swap = $('<div class="rr-footer-button is-middle"/>');
 	bar.append(swap);
-	swap.createTextButton('Swap Follower', function ()
+	var swapButton = swap.createTextButton('Swap Follower', function ()
 	{
 		var slot = self.mRRData.Slot;
 		self.rrCloseFollower();
 		SQ.call(self.mSQHandle, 'rr_onSwap', slot);
 	}, '', 1);
+	// After a swap, the next one waits (::RR.Const.SwapCooldownHours): the button counts down the hours
+	if (_data.SwapCooldown > 0)
+	{
+		swapButton.enableButton(false);
+		swapButton.changeButtonText('Swap in ' + _data.SwapCooldown + (_data.SwapCooldown === 1 ? ' hour' : ' hours'));
+	}
 	var close = $('<div class="rr-footer-button is-right"/>');
 	bar.append(close);
 	close.createTextButton('Close', function ()
@@ -292,79 +298,39 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 		footer.append(shop);
 		shop.createTextButton('Taxidermist', function ()
 		{
-			SQ.call(self.mSQHandle, 'rr_onMobileShop', null, function (_shop) { self.rrShowShop(_shop); });
+			SQ.call(self.mSQHandle, 'rr_onMobileShop');
 		}, '', 1);
 	}
 };
 
-// ----- Mobile Shop: the taxidermist's recipes over the follower screen -----
-WorldCampfireScreen.prototype.rrShowShop = function (_shop)
+// ----- Mobile Shop: the game's own Taxidermist screen, opened from the camp -----
+// The backend (rr/hooks/perks_fence.nut) hides the camp and calls this on the town screen: it fades in straight on
+// the Taxidermist page, without a town. Leaving the Taxidermist steps back to the camp.
+WorldTownScreen.prototype.rr_showTaxidermistOnly = function (_data)
 {
-	try
-	{
-		this.rrShowShopInner(_shop);
-	}
-	catch (e)
-	{
-		this.rrReportError('rrShowShop', e);
-	}
+	this.mContainer.velocity('finish', true);
+	this.mContainer.css({ opacity: 1 }).removeClass('display-none').addClass('display-block');
+	this.mActiveModule = null;
+	this.showTaxidermistDialog(_data);
+	this.notifyBackendOnShown();
 };
 
-WorldCampfireScreen.prototype.rrShowShopInner = function (_shop)
+// Leaving the Taxidermist opened from the camp: the page is closed at once, and the town's main page is put back
+// where a town expects it, so the next town shows its own main page
+WorldTownScreen.prototype.rr_hideTaxidermistOnly = function ()
 {
-	var self = this;
-	if (this.mRRDialog === null || this.mRRDialog === undefined)
-		return;
-	var content = this.mRRDialog.findDialogContentContainer();
-	content.find('.rr-shop').remove();
-
-	var panel = $('<div class="rr-shop"/>');
-	content.append(panel);
-	var head = $('<div class="rr-shop-head"/>');
-	panel.append(head);
-	head.append($('<div class="rr-shop-title title-font-big font-bold font-color-title">Taxidermist</div>'));
-	head.append($('<div class="rr-shop-sub text-font-small font-color-description">Your Fence knows a trapper&#39;s tricks: trophies become wares wherever you make camp.</div>'));
-	var closeButton = $('<div class="rr-shop-close"/>');
-	head.append(closeButton);
-	closeButton.createTextButton('Done', function () { panel.remove(); }, '', 1);
-
-	var list = $('<div class="rr-shop-list"/>');
-	panel.append(list);
-	if (_shop.Blueprints.length === 0)
-		list.append($('<div class="rr-shop-empty text-font-normal font-color-description">You carry no trophies the Fence can work with.</div>'));
-
-	for (var i = 0; i < _shop.Blueprints.length; ++i)
-	{
-		(function (bp)
-		{
-			var row = $('<div class="rr-shop-row' + (bp.IsCraftable ? '' : ' is-missing') + '"/>');
-			var icon = $('<img class="rr-shop-icon" src="' + Path.ITEMS + bp.ImagePath + '"/>');
-			icon.bindTooltip({ contentType: 'ui-item', itemId: bp.ID, itemOwner: 'craft' });
-			row.append(icon);
-			var text = $('<div class="rr-shop-text"/>');
-			text.append($('<div class="rr-shop-name text-font-normal font-color-title">' + bp.Name + '</div>'));
-			var parts = $('<div class="rr-shop-parts"/>');
-			for (var n = 0; n < bp.Ingredients.length; ++n)
-			{
-				var ing = bp.Ingredients[n];
-				var part = $('<img class="rr-shop-part' + (ing.IsMissing ? ' is-missing' : '') + '" src="' + Path.ITEMS + ing.ImagePath + '"/>');
-				part.bindTooltip({ contentType: 'ui-item', itemId: ing.InstanceID, entityId: bp.ID, itemOwner: 'blueprint' });
-				parts.append(part);
-			}
-			text.append(parts);
-			row.append(text);
-			var affordable = _shop.Money >= bp.Cost;
-			row.append($('<div class="rr-shop-cost text-font-normal ' + (affordable ? 'font-color-description' : 'font-color-assets-negative-value') + '">' + Helper.numberWithCommas(bp.Cost) + ' crowns</div>'));
-			if (bp.IsCraftable && affordable)
-			{
-				var craft = $('<div class="rr-shop-craft"/>');
-				row.append(craft);
-				craft.createTextButton('Craft', function ()
-				{
-					SQ.call(self.mSQHandle, 'rr_onMobileCraft', bp.ID, function (_newShop) { self.rrShowShop(_newShop); });
-				}, '', 1);
-			}
-			list.append(row);
-		})(_shop.Blueprints[i]);
-	}
+	var module = this.mTaxidermistDialogModule;
+	module.mContainer.velocity('finish', true);
+	module.mContainer.removeClass('display-block').addClass('display-none');
+	module.mIsVisible = false;
+	module.notifyBackendModuleHidden();
+	// Opening the Taxidermist slid the town's main page off-screen. A town opened later only fades that page back in
+	// (it never slides it back, as the game always does when you return from a building), so it would stay
+	// off-screen and the town window would seem not to open. Put it back in place, hidden, ready for the next town.
+	var main = this.mMainDialogModule.mContainer;
+	main.velocity('finish', true);
+	main.velocity({ translateX: 0 }, { duration: 0 });
+	main.removeClass('display-block').addClass('display-none');
+	this.mMainDialogModule.mIsVisible = false;
+	this.mActiveModule = null;
 };

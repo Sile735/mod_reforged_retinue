@@ -13,6 +13,7 @@
 		::RR.State.LastSearchDay = -1;
 		::RR.State.LastCrierDay = -1;
 		::RR.State.CampHours = 0;
+		::RR.State.LastSwapTime = -1.0;
 		::RR.Tavern.Visit = { SettlementID = -1, Rounds = 0, Needed = 0, IsOpen = false };
 		::RR.News.clear();
 
@@ -106,6 +107,9 @@
 		local previous = this.m.Slots[_slot];
 		if (previous != null && (_follower == null || previous.getID() != _follower.getID()))
 			::RR.State.Swaps++;
+		// One follower swapped for another starts the swap cooldown (::RR.Const.SwapCooldownHours)
+		if (previous != null && _follower != null && previous.getID() != _follower.getID())
+			::RR.State.LastSwapTime = ::Time.getVirtualTimeF();
 
 		if (::RR.isOurFollower(_follower))
 			_follower.onHired();
