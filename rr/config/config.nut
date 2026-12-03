@@ -15,14 +15,14 @@
 	// Hiring price of each follower, by how much it does for the company: the Warden (life-saving, experience)
 	// and the Pathfinder (speed) are worth the most, the Fence the least
 	HirePrices = {
-		["follower.rr_warden"] = 1500,
-		["follower.rr_pathfinder"] = 1500,
-		["follower.rr_steward"] = 1250,
-		["follower.rr_armorer"] = 1250,
-		["follower.rr_herald"] = 1000,
-		["follower.rr_fence"] = 750
+		["follower.rr_warden"] = 3000,
+		["follower.rr_pathfinder"] = 3000,
+		["follower.rr_steward"] = 2500,
+		["follower.rr_armorer"] = 2500,
+		["follower.rr_herald"] = 2000,
+		["follower.rr_fence"] = 1500
 	},
-	// Every time a follower is replaced, hiring costs this much more from then on
+	// Once a follower has been replaced, hiring costs this much more from then on (only once, it doesn't stack)
 	SwapCostIncrease = 400,
 	// After one follower is swapped for another, the next swap must wait this many hours (hiring into a free slot
 	// and dismissing are not affected)

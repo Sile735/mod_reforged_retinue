@@ -4,7 +4,7 @@
 // this mod still loads without it: the slots then hold unknown follower IDs, which the base game simply skips.
 
 ::RR.State <- {
-	Swaps = 0,				// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
+	Swaps = 0,				// how often a follower was replaced; once any was, hiring costs SwapCostIncrease more
 	CrisesDefeated = 0,		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
 	TavernSearches = 0,		// times the company looked for followers in a tavern; each makes the next search likelier
 	LastSearchDay = -1,		// day of the last search (one search a day)
@@ -23,10 +23,11 @@
 	return left <= 0 ? 0 : ::Math.ceil(left / hour);
 }
 
-// The follower's price (::RR.Const.HirePrices), plus SwapCostIncrease for every follower replaced so far
+// The follower's price (::RR.Const.HirePrices), plus SwapCostIncrease once any follower has been replaced
+// (it doesn't stack: one replacement or ten, the surcharge is the same)
 ::RR.getHireCost <- function( _follower )
 {
-	return ::RR.Const.HirePrices[_follower.getID()] + ::RR.State.Swaps * ::RR.Const.SwapCostIncrease;
+	return ::RR.Const.HirePrices[_follower.getID()] + (::RR.State.Swaps > 0 ? ::RR.Const.SwapCostIncrease : 0);
 }
 
 ::RR.resetState <- function()

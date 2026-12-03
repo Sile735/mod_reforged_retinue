@@ -23,7 +23,7 @@ You still have **5 retinue slots**, so one follower is always left out.
 
 - Every follower starts **unknown**. You meet them in **taverns**: buy your men a round, and once the place is lively enough the **Look for Followers** button opens. Searching may turn up someone willing to join.
 - You can search **once a day**. Your chances grow with your renown and with every search, and shrink with every follower already found.
-- Once found, a follower is hired at your **camp** (Retinue). Prices: Warden and Pathfinder 1,500, Marshal and Armorer 1,250, Herald 1,000, Fence 750, plus 400 for every follower you have replaced so far.
+- Once found, a follower is hired at your **camp** (Retinue). Prices: Warden and Pathfinder 3,000, Marshal and Armorer 2,500, Herald 2,000, Fence 1,500, plus 400 once you have replaced a follower (it doesn't add up).
 - After swapping one follower for another, you must wait **24 hours** before the next swap. Hiring into a free slot is never delayed.
 - Retinue slots open at **250 / 600 / 1,200 / 1,800 / 2,400** renown.
 - Every follower in a slot draws a daily wage and eats: Pathfinder and Fence 22 crowns, Warden 20, Armorer and Marshal 19, Herald 18; food from 1.5 (Pathfinder, Herald) to 3 (Armorer) a day. Hover a follower or look at the hiring screen to see it.
@@ -78,6 +78,10 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 ---
 
 ## Changelog
+
+**0.2.7**
+- Hiring prices doubled: Warden and Pathfinder 3,000, Marshal and Armorer 2,500, Herald 2,000, Fence 1,500
+- The replacement surcharge no longer stacks: +400 once you have replaced a follower, however many times you swap
 
 **0.2.6**
 - A follower's wage and food now show in the name section of its camp tooltip, and in the Costs row of the hiring screen (Up Front, Wage, Food)
