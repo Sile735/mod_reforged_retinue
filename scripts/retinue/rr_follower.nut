@@ -333,10 +333,10 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		::RR.PerkEffects[this.m.ID](this, ::World.Assets);
 	}
 
-	// Daily wage (flat, see ::RR.Const.DailyWage). Called only for followers in a slot.
+	// Daily wage (flat, see ::RR.Const.Upkeep). Called only for followers in a slot.
 	function onNewDay()
 	{
-		local wage = ::Math.min(::RR.Const.DailyWage, ::Math.max(0, ::World.Assets.getMoney()));
+		local wage = ::Math.min(::RR.getUpkeep(this.m.ID).Wage, ::Math.max(0, ::World.Assets.getMoney()));
 		::World.Assets.addMoney(-wage);
 	}
 
@@ -352,6 +352,9 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 				continue;
 			ret.push({ id = 10 + i, type = "text", icon = "ui/icons/special.png", text = effect });
 		}
+		local upkeep = ::RR.getUpkeepTexts(this.m.ID);
+		ret.push({ id = 4, type = "text", icon = "ui/icons/asset_daily_money.png", text = upkeep[0] });
+		ret.push({ id = 5, type = "text", icon = "ui/icons/asset_food.png", text = upkeep[1] });
 		ret.push({ id = 3, type = "hint", icon = "ui/icons/mouse_left_button.png", text = "Open Hiring Screen to replace" });
 		return ret;
 	}

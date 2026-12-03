@@ -26,7 +26,7 @@
 			CanLearn = _f.canLearn(perk.ID),
 			X = place.X,
 			Y = place.Y,
-			Icon = "ui/icons/" + place.Icon + ".png"
+			Icon = place.Icon.find("/") != null ? place.Icon : "ui/icons/" + place.Icon + ".png"	// a full path for any other picture
 		});
 	}
 

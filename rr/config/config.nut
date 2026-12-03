@@ -36,7 +36,36 @@
 	// fast. Always false here; the testing add-on (testing/) turns it on.
 	PlaytestGoals = false,
 
-	// Upkeep of each follower in a slot: a flat wage (does not rise with tier) and food like a brother
-	DailyWage = 20,
-	DailyFood = 2
+	// Upkeep of each follower in a slot: a daily wage (flat, does not rise with tier) and food (a brother eats 2).
+	// The Pathfinder and the Fence ask more; the others a little less. (user 2026-12-03)
+	Upkeep = {
+		["follower.rr_pathfinder"] = { Wage = 22, Food = 1.5 },
+		["follower.rr_fence"] = { Wage = 22, Food = 2.0 },
+		["follower.rr_warden"] = { Wage = 20, Food = 2.5 },
+		["follower.rr_armorer"] = { Wage = 19, Food = 3.0 },
+		["follower.rr_steward"] = { Wage = 19, Food = 2.5 },
+		["follower.rr_herald"] = { Wage = 18, Food = 1.5 }
+	}
 };
+
+// Upkeep of one follower: { Wage, Food }
+::RR.getUpkeep <- function( _id )
+{
+	return _id in ::RR.Const.Upkeep ? ::RR.Const.Upkeep[_id] : { Wage = 20, Food = 2.0 };
+}
+
+// The two lines that show a follower's upkeep: in tooltips (game color tags) or on the hiring screen (_html, which
+// shows its lines as plain HTML)
+::RR.getUpkeepTexts <- function( _id, _html = false )
+{
+	local upkeep = ::RR.getUpkeep(_id);
+	local color = function( _v )
+	{
+		return _html ? "<span style=\"color:" + ::Const.UI.Color.NegativeValue + "\">" + _v + "</span>"
+			: "[color=" + ::Const.UI.Color.NegativeValue + "]" + _v + "[/color]";
+	};
+	return [
+		"Wage: " + color(upkeep.Wage) + " crowns a day",
+		"Eats " + color(upkeep.Food) + " food a day"
+	];
+}

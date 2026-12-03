@@ -250,13 +250,24 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 				if (perk.CanLearn)
 					html += '<div class="rr-tip-act text-font-small">Click to learn (1 perk point)</div>';
 				else if (!perk.Owned && self.mRRData.FreePoints <= 0)
-					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Finish a step of goals to earn one.</div>';
+					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Finish a goal to earn one.</div>';
 				tip.html(html);
 				// Show the tip beside the perk, on whichever side has room
 				var left = perk.X < 420 ? perk.X + 40 : perk.X - 330;
 				var top = Math.min(perk.Y - 20, 430);
 				tip.css({ left: RRFollowerScreen.toRem(left), top: RRFollowerScreen.toRem(top) });
 				tip.removeClass('display-none');
+				// Keep the whole tip inside the window: a long one near the bottom is moved up until it fits
+				var dialog = field.closest('.ui-control.dialog');
+				var bottom = $(window).height();
+				if (dialog.length > 0)
+					bottom = Math.min(bottom, dialog.offset().top + dialog.outerHeight());
+				var over = tip.offset().top + tip.outerHeight() - (bottom - 8);
+				if (over > 0)
+				{
+					var topPx = Math.max(tip.position().top - over, -field.offset().top + (dialog.length > 0 ? dialog.offset().top + 8 : 8));
+					tip.css({ top: topPx + 'px' });
+				}
 			});
 			node.mouseleave(function ()
 			{

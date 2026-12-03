@@ -19,7 +19,7 @@
 	["follower.rr_steward"] = {
 		word_of_mouth = { X = 260, Y = 230, Icon = "asset_brothers" },
 		recruiting_drive = { X = 380, Y = 150, Icon = "plus" },
-		signing_bonus = { X = 330, Y = 360, Icon = "mood_01" },
+		signing_bonus = { X = 330, Y = 360, Icon = "mood_07" },
 		good_eye = { X = 90, Y = 140, Icon = "hitchance" },
 		eye_for_talent = { X = 240, Y = 60, Icon = "talent_3" },
 		tight_purse = { X = 90, Y = 300, Icon = "asset_daily_money" },
@@ -38,7 +38,7 @@
 		ammo_wagon = { X = 180, Y = 420, Icon = "asset_ammo" },
 		arrow_gathering = { X = 470, Y = 420, Icon = "ammo" },
 		fair_appraisal = { X = 620, Y = 520, Icon = "money" },
-		net_mender = { X = 620, Y = 330, Icon = "ranged_skill" }
+		net_mender = { X = 620, Y = 330, Icon = "ui/items/tools/throwing_net_02_70x70.png" }
 	},
 	["follower.rr_herald"] = {
 		songs_of_valor = { X = 260, Y = 230, Icon = "asset_business_reputation" },

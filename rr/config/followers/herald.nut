@@ -13,7 +13,7 @@
 		{ ID = "famed_company", Name = "Famed Company", Flavor = "Children play at being your men in the streets.", Needs = ["songs_of_valor"],
 			Description = "The company earns a further 10% more renown, 15% in total." },
 		{ ID = "town_crier", Name = "Town Crier", Flavor = "Hear ye! The famed company rides into town!", Needs = ["songs_of_valor"],
-			Description = "Contracts pay 5% more. Once a day, the first settlement you enter showers the company with 20 to 40 crowns: double in towns, triple in cities." },
+			Description = "Contracts pay 10% more. Once a day, the first settlement you enter showers the company with 20 to 40 crowns: double in towns, triple in cities." },
 		{ ID = "battle_songs", Name = "Battle Songs", Flavor = "A verse before the charge steadies the heart.", Needs = ["famed_company"],
 			Description = "Each man has a 10% chance to start a battle Confident." },
 		{ ID = "loose_tongues", Name = "Loose Tongues", Flavor = "Ale loosens lips, and the Herald is always buying.", Needs = [],

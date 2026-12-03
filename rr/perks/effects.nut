@@ -53,7 +53,7 @@
 	if (_f.hasPerk("mending_the_fallen")) _assets.m.IsBlacksmithed = true;
 	if (_f.hasPerk("field_salvage")) _assets.m.IsRecoveringArmor = true;
 	if (_f.hasPerk("arrow_gathering")) _assets.m.IsRecoveringAmmo = true;
-	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.8;
+	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.9;
 	// salvagers_eye, fair_appraisal, net_mender: rr/hooks/perks_armorer.nut
 	// Twice the base game's Quartermaster, as in Better Cart and Quartermaster (integrated into this mod)
 	if (_f.hasPerk("packed_stores"))
@@ -73,7 +73,7 @@
 	if (renown > 0) _assets.m.BusinessReputationRate *= 1.0 + renown;
 
 	if (_f.hasPerk("loose_tongues")) _assets.m.IsNonFlavorRumorsOnly = true;
-	if (_f.hasPerk("town_crier")) _assets.m.ContractPaymentMult *= 1.05;
+	if (_f.hasPerk("town_crier")) _assets.m.ContractPaymentMult *= 1.10;
 	if (_f.hasPerk("diplomat"))
 	{
 		_assets.m.RelationDecayGoodMult = 0.85;

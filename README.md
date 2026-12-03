@@ -26,7 +26,7 @@ You still have **5 retinue slots**, so one follower is always left out.
 - Once found, a follower is hired at your **camp** (Retinue). Prices: Warden and Pathfinder 1,500, Marshal and Armorer 1,250, Herald 1,000, Fence 750, plus 400 for every follower you have replaced so far.
 - After swapping one follower for another, you must wait **24 hours** before the next swap. Hiring into a free slot is never delayed.
 - Retinue slots open at **250 / 600 / 1,200 / 1,800 / 2,400** renown.
-- Every follower in a slot draws **20 crowns a day** and eats like one of your men.
+- Every follower in a slot draws a daily wage and eats: Pathfinder and Fence 22 crowns, Warden 20, Armorer and Marshal 19, Herald 18; food from 1.5 (Pathfinder, Herald) to 3 (Armorer) a day. Hover a follower or look at the hiring screen to see it.
 - A follower you dismiss keeps everything it has learned and comes back where it left off.
 
 ## Growing: goals, perk points, tiers
@@ -78,6 +78,14 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 ---
 
 ## Changelog
+
+**0.2.5**
+- Followers now have their own wages (18-22 crowns a day) and food (1.5-3 a day), shown when you hover a follower in camp and on the hiring screen
+- Town Crier: contracts pay 10% more (was 5%)
+- Spare Parts: repairs use 10% fewer tools (was 20%)
+- Field Salvage: description fixed, it recovers tools only
+- Perk tooltips near the bottom of the screen are no longer cut off; shorter "no perk points" line
+- New icons for Signing Bonus and Net Mender
 
 **0.2.4**
 - Swapping one follower for another now has a 24-hour cooldown; hiring into a free slot is never delayed

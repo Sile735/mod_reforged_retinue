@@ -27,6 +27,9 @@
 				continue;
 			entry.Name = "<span class=\"rr-hire-name\"><span class=\"rr-hire-person\">" + follower.getOrigin().Name + "</span>"
 				+ " - <span class=\"rr-hire-role\">" + follower.getName() + "</span></span>";
+			// Wage and food, under the follower's abilities
+			entry.Effects = clone entry.Effects;
+			entry.Effects.extend(::RR.getUpkeepTexts(entry.ID, true));
 		}
 		return ret;
 	}}.getFollowersForUI;
