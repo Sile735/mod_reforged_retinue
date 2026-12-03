@@ -6,29 +6,31 @@
 	Description = "Speaks for the company: to employers, to noble houses, and to every tavern that will listen.",
 	Merges = ["follower.agent", "follower.negotiator", "follower.minstrel"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "songs_of_valor", Name = "Songs of Valor", Needs = [], IsBase = true,
+		{ ID = "songs_of_valor", Name = "Songs of Valor", Flavor = "Every battle is a story, and the Herald tells it well.", Needs = [], IsBase = true,
 			Description = "The company earns 5% more renown." },
-		{ ID = "famed_company", Name = "Famed Company", Needs = ["songs_of_valor"],
+		{ ID = "famed_company", Name = "Famed Company", Flavor = "Children play at being your men in the streets.", Needs = ["songs_of_valor"],
 			Description = "The company earns a further 10% more renown, 15% in total." },
-		{ ID = "town_crier", Name = "Town Crier", Needs = ["songs_of_valor"],
-			Description = "Contracts pay 5% more." },
-		{ ID = "sung_deeds", Name = "Sung Deeds", Needs = ["famed_company"],
-			Description = "Renown lost from failed contracts and retreats is halved." },
-		{ ID = "loose_tongues", Name = "Loose Tongues", Needs = [],
-			Description = "Tavern rumors are more likely to be useful." },
-		{ ID = "informants", Name = "Informants", Needs = ["loose_tongues"],
+		{ ID = "town_crier", Name = "Town Crier", Flavor = "Hear ye! The famed company rides into town!", Needs = ["songs_of_valor"],
+			Description = "Contracts pay 5% more. Once a day, the first settlement you enter showers the company with 20 to 40 crowns: double in towns, triple in cities." },
+		{ ID = "battle_songs", Name = "Battle Songs", Flavor = "A verse before the charge steadies the heart.", Needs = ["famed_company"],
+			Description = "Each man has a 10% chance to start a battle Confident." },
+		{ ID = "loose_tongues", Name = "Loose Tongues", Flavor = "Ale loosens lips, and the Herald is always buying.", Needs = [],
+			Description = "Tavern rumors are more often useful. When a rumor names a place, you can grease a palm for the same price, and the place is marked on your map." },
+		{ ID = "informants", Name = "Informants", Flavor = "A word from every town, and you know before the lords do.", Needs = ["loose_tongues"],
 			Description = "Settlement tooltips show available contracts and situations, wherever you are." },
-		{ ID = "silver_tongue", Name = "Silver Tongue", Needs = [],
-			Description = "More rounds of contract negotiation, with no hit to relations." },
-		{ ID = "diplomat", Name = "Diplomat", Needs = ["silver_tongue"],
+		{ ID = "dangerous_work", Name = "Dangerous Work", Flavor = "Fortune favors the brave, and so do the rich.", Needs = [],
+			Description = "Harder contracts, with better pay, are offered more often." },
+		{ ID = "right_of_way", Name = "Right of Way", Flavor = "Make way! The road belongs to those under the company's banner.", Needs = ["dangerous_work"],
+			Description = "The Herald rides ahead and clears the road: caravans you escort travel twice as fast." },
+		{ ID = "diplomat", Name = "Diplomat", Flavor = "Hard words soften with time and the right gifts.", Needs = [],
 			Description = "Good relations decay slower and bad relations recover faster." },
-		{ ID = "letters_of_introduction", Name = "Letters of Introduction", Needs = ["silver_tongue"],
-			Description = "Factions you meet for the first time start with better relations." },
+		{ ID = "courier", Name = "Courier", Flavor = "A sealed letter opens any door in the house's lands.", Needs = ["diplomat"],
+			Description = "Contracts for a noble house can be turned in at any settlement of that house." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	Steps = [
 		[
 			{ ID = "visit_settlements", Text = "Visit 12 settlements", Max = 12 },
@@ -57,6 +59,9 @@
 		],
 		[
 			{ ID = "win_crisis", Text = "Win a late-game crisis", Max = 1 },
+		],
+		[
+			{ ID = "contracts_3skull", Text = "Complete 5 contracts of three skulls or more", Max = 5 },
 		],
 	],
 

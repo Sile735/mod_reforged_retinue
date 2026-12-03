@@ -11,6 +11,8 @@
 		::RR.State.CrisesDefeated = 0;
 		::RR.State.TavernSearches = 0;
 		::RR.State.LastSearchDay = -1;
+		::RR.State.LastCrierDay = -1;
+		::RR.State.CampHours = 0;
 		::RR.Tavern.Visit = { SettlementID = -1, Rounds = 0, Needed = 0, IsOpen = false };
 		::RR.News.clear();
 

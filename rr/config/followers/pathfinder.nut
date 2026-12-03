@@ -6,29 +6,31 @@
 	Description = "A guide who knows the land: how to cross it quickly, how to see what moves on it, and where the forgotten places lie.",
 	Merges = ["follower.scout", "follower.lookout", "follower.cartographer"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "trailblazer", Name = "Trailblazer", Needs = [], IsBase = true,
-			Description = "The company travels 5% faster on any terrain." },
-		{ ID = "forced_march", Name = "Forced March", Needs = ["trailblazer"],
+		{ ID = "trailblazer", Name = "Trailblazer", Flavor = "Where there is no path, make one. Then walk it twice.", Needs = [], IsBase = true,
+			Description = "The company travels 5% faster on any terrain, and a faint shadow on the world map shows how far it can see." },
+		{ ID = "forced_march", Name = "Forced March", Flavor = "Sore feet heal. Late contracts don't.", Needs = ["trailblazer"],
 			Description = "The company travels a further 15% faster on any terrain, 20% in total." },
-		{ ID = "old_roads", Name = "Old Roads", Needs = ["forced_march", "sure_footed"],
+		{ ID = "old_roads", Name = "Old Roads", Flavor = "The old empire's roads are cracked and overgrown, but they still go somewhere.", Needs = ["forced_march", "sure_footed"],
 			Description = "The company travels a further 5% faster on any terrain, 25% in total." },
-		{ ID = "sure_footed", Name = "Sure-Footed", Needs = [],
+		{ ID = "sure_footed", Name = "Sure-Footed", Flavor = "Every bog has a dry way through, if you know where to step.", Needs = [],
 			Description = "No sickness or accidents from the terrain you cross." },
-		{ ID = "keen_eyes", Name = "Keen Eyes", Needs = [],
+		{ ID = "keen_eyes", Name = "Keen Eyes", Flavor = "Smoke on the horizon, birds scattering from the trees. Nothing hides for long.", Needs = [],
 			Description = "Your sight radius on the world map is 25% larger." },
-		{ ID = "owl_watch", Name = "Owl Watch", Needs = ["keen_eyes"],
+		{ ID = "owl_watch", Name = "Owl Watch", Flavor = "The dark is only dark to those who never learned to look.", Needs = ["keen_eyes"],
 			Description = "Night shrinks your sight radius only half as much." },
-		{ ID = "tracker", Name = "Tracker", Needs = ["keen_eyes"],
+		{ ID = "tracker", Name = "Tracker", Flavor = "Bent grass, a dropped strap, the depth of a heel. The ground keeps every secret.", Needs = ["keen_eyes"],
 			Description = "Footprints reveal more: who left them and how many there were." },
-		{ ID = "surveyor", Name = "Surveyor", Needs = [],
+		{ ID = "surveyor", Name = "Surveyor", Flavor = "Lords pay well for a good map, and better for one that shows what's in the hills.", Needs = [],
 			Description = "Every location you discover on your own pays 100 to 400 crowns, more the farther it lies from towns. Legendary locations pay double." },
-		{ ID = "treasure_hunter", Name = "Treasure Hunter", Needs = ["surveyor"],
+		{ ID = "treasure_hunter", Name = "Treasure Hunter", Flavor = "Glints in the dark, shapes in the barrow. Someone's fortune is waiting to change hands.", Needs = ["surveyor"],
 			Description = "The tooltip of a location in sight shows whether a named item waits inside." },
+		{ ID = "cartographer", Name = "Cartographer", Flavor = "Ink, vellum and a steady hand. The blank places grow smaller every day.", Needs = ["surveyor"],
+			Description = "Locations are spotted from farther away." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	// After = this goal only starts counting once the named goal is done ("10 MORE"). Counting: rr/goals/.
 	Steps = [
 		[
@@ -59,6 +61,9 @@
 		[
 			{ ID = "discover_legendary", Text = "Discover 2 other legendary locations", Max = 2 },
 			{ ID = "clear_legendary", Text = "Clear 1 legendary location", Max = 1 },
+		],
+		[
+			{ ID = "discover_total", Text = "Discover 50 locations on your own in total", Max = 50 },
 		],
 	],
 

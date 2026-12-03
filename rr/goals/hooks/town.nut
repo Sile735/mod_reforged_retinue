@@ -116,7 +116,7 @@ local snapshot = function( _stash )
 	}}.getDrinkResult;
 });
 
-// Hiring: "Hire 6 men"; men hired while the Steward serves are marked for its level goals
+// Hiring: "Hire 6 men"; men hired while the Marshal (follower.rr_steward) serves are marked for its level goals
 ::RR.HooksMod.hook("scripts/ui/screens/world/modules/world_town_screen/town_hire_dialog_module", function(q) {
 	q.onHireRosterEntry = @(__original) { function onHireRosterEntry( _entityID )
 	{

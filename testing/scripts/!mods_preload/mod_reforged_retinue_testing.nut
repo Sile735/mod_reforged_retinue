@@ -3,10 +3,11 @@
 //  - every "Look for Followers" search finds someone (the drinks and the one-search-a-day rule still apply)
 //  - hiring costs 90% less
 //  - all five retinue slots are open from day one, at 0 renown
+//  - every goal needs only 1 ("Win 30 battles" is done after one win), so a campaign runs through all tiers quickly
 ::RRTesting <- {
 	ID = "mod_reforged_retinue_testing",
 	Name = "Reforged Retinue (Testing)",
-	Version = "0.1.7"
+	Version = "0.2.0"
 };
 
 ::RRTesting.HooksMod <- ::Hooks.register(::RRTesting.ID, ::RRTesting.Version, ::RRTesting.Name);
@@ -25,6 +26,7 @@
 	};
 
 	::RR.Const.SlotRenown = [0, 0, 0, 0, 0];
+	::RR.Const.PlaytestGoals = true;
 
-	::logInfo("Reforged Retinue (Testing): 100% follower searches, hiring -90%, all slots open");
+	::logInfo("Reforged Retinue (Testing): 100% follower searches, hiring -90%, all slots open, every goal needs 1");
 });

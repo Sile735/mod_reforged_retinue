@@ -46,3 +46,37 @@ WorldCampfireScreenHireDialogModule.prototype.updateDetailsPanel = function (_el
 	rrHireUpdateDetailsPanel.call(this, _element);
 	rrHireFitName(this.mDetailsPanel.CharacterName);
 };
+
+// ----- The Marshal's Eye for Talent: talents on the town's hire screen after a tryout -----
+// The backend sends RR_Talents (rr/hooks/perks_marshal.nut) only with the perk and after a tryout. If another mod
+// already shows talents (it sends Talents), that mod's display is kept and nothing is added.
+var rrTalentIcons = [Asset.ICON_HEALTH, Asset.ICON_BRAVERY, Asset.ICON_FATIGUE, Asset.ICON_INITIATIVE,
+	Asset.ICON_MELEE_SKILL, Asset.ICON_RANGE_SKILL, Asset.ICON_MELEE_DEFENCE, Asset.ICON_RANGE_DEFENCE];
+
+var rrTownHireUpdateDetailsPanel = WorldTownScreenHireDialogModule.prototype.updateDetailsPanel;
+WorldTownScreenHireDialogModule.prototype.updateDetailsPanel = function (_element)
+{
+	rrTownHireUpdateDetailsPanel.call(this, _element);
+	try
+	{
+		if (_element === null || _element === undefined || _element.length === 0)
+			return;
+		var data = _element.data('entry');
+		if (!data || !data.IsTryoutDone || !data.RR_Talents || data.Talents !== undefined)
+			return;
+
+		var container = this.mDetailsPanel.CharacterTraitsContainer;
+		for (var i = 0; i < data.RR_Talents.length; ++i)
+		{
+			var talent = data.RR_Talents[i];
+			var entry = $('<span class="rr-talent"/>');
+			entry.append($('<img class="rr-talent-attribute" src="' + Path.GFX + rrTalentIcons[talent.Attribute] + '"/>'));
+			entry.append($('<img class="rr-talent-stars" src="' + Path.GFX + 'ui/icons/talent_' + talent.Stars + '.png"/>'));
+			container.append(entry);
+		}
+	}
+	catch (e)
+	{
+		console.error('Reforged Retinue (Eye for Talent): ' + e);
+	}
+};

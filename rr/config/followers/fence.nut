@@ -6,29 +6,31 @@
 	Description = "Buys low, sells high and asks no questions: trade goods, crafted wares and whatever falls off a caravan.",
 	Merges = ["follower.alchemist", "follower.trader", "follower.brigand"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "market_contacts", Name = "Market Contacts", Needs = [], IsBase = true,
+		{ ID = "market_contacts", Name = "Market Contacts", Flavor = "Everyone has a cousin who has a cousin with goods to sell.", Needs = [], IsBase = true,
 			Description = "One more trade good is for sale at every location that produces it." },
-		{ ID = "bulk_deals", Name = "Bulk Deals", Needs = ["market_contacts"],
+		{ ID = "bulk_deals", Name = "Bulk Deals", Flavor = "Take the whole crate and the price is easier to talk about.", Needs = ["market_contacts"],
 			Description = "One more trade good is for sale at every location that produces it, two in total." },
-		{ ID = "smugglers_routes", Name = "Smuggler's Routes", Needs = ["market_contacts"],
+		{ ID = "smugglers_routes", Name = "Smuggler's Routes", Flavor = "Tolls are for honest merchants.", Needs = ["market_contacts"],
 			Description = "Trade goods cost 10% less to buy." },
-		{ ID = "haggler", Name = "Haggler", Needs = [],
+		{ ID = "haggler", Name = "Haggler", Flavor = "Never accept the first offer. Or the second.", Needs = [],
 			Description = "Everything you sell fetches 5% more." },
-		{ ID = "thrifty_hands", Name = "Thrifty Hands", Needs = [],
+		{ ID = "thrifty_hands", Name = "Thrifty Hands", Flavor = "Waste nothing. The scraps add up.", Needs = [],
 			Description = "25% chance that crafting does not use up a component." },
-		{ ID = "snake_oil", Name = "Snake Oil", Needs = ["thrifty_hands"],
+		{ ID = "snake_oil", Name = "Snake Oil", Flavor = "Cures what ails you, or at least helps you forget it.", Needs = ["thrifty_hands"],
 			Description = "Unlocks the Snake Oil recipe at the taxidermist." },
-		{ ID = "caravan_watch", Name = "Caravan Watch", Needs = [],
+		{ ID = "caravan_watch", Name = "Caravan Watch", Flavor = "Paid eyes along the roads. Every cart and wagon gets counted.", Needs = [],
 			Description = "Some caravans stay visible on the map at all times." },
-		{ ID = "no_questions_asked", Name = "No Questions Asked", Needs = ["caravan_watch"],
-			Description = "Loot taken from enemies sells for 10% more." },
-		{ ID = "quiet_word", Name = "Quiet Word", Needs = ["no_questions_asked"],
-			Description = "Raiding caravans costs only half the usual relations with their owners." },
+		{ ID = "efficient_harvesting", Name = "Efficient Harvesting", Flavor = "Every beast is worth something if you know where to cut.", Needs = [],
+			Description = "Beasts leave their trophies behind more often." },
+		{ ID = "strong_stomachs", Name = "Strong Stomachs", Flavor = "One more swig won't hurt. Probably.", Needs = ["snake_oil"],
+			Description = "Potions sit better: half the sicknesses from drinking them pass, the rest are shorter, anatomist potions make men sick for half as long, and addiction comes slower." },
+		{ ID = "mobile_shop", Name = "Mobile Shop", Flavor = "Hooks, knives and a stained apron, always packed and ready.", Needs = ["efficient_harvesting"],
+			Description = "Craft at the taxidermist anywhere on the map, from the Fence's screen." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	Steps = [
 		[
 			{ ID = "sell_trade_goods", Text = "Sell 10 trade goods", Max = 10 },
@@ -54,6 +56,9 @@
 		],
 		[
 			{ ID = "sell_trade_goods_value", Text = "Sell 10,000 crowns of trade goods", Max = 10000 },
+		],
+		[
+			{ ID = "beast_trophies", Text = "Collect 30 beast trophies from battles", Max = 30 },
 		],
 	],
 

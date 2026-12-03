@@ -35,3 +35,30 @@
 	line-height: 1.6rem;
 	text-align: center;
 }
+
+/* The Herald's Loose Tongues: "Question More" on the left of the footer */
+.l-tavern-dialog-container .rr-tavern-question-button
+{
+	position: absolute;
+	left: 2.0rem;
+	top: 0;
+	bottom: 0;
+	width: 17.5rem;
+	height: 4.3rem;
+	margin: auto 0;
+	line-height: 3.0rem;
+}
+
+.l-tavern-dialog-container .rr-tavern-question-result
+{
+	margin-top: 1.0rem;
+}
+
+/* The crown icon beside the price on the "Grease a Palm" button */
+.l-tavern-dialog-container .rr-tavern-price-icon
+{
+	width: 1.6rem;
+	height: 1.6rem;
+	margin: 0 0.2rem 0 0.4rem;
+	vertical-align: middle;
+}

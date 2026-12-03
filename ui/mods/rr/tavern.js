@@ -22,6 +22,15 @@ WorldTownScreenTavernDialogModule.prototype.createDIV = function (_parentDiv)
 	footer.append(hintBox);
 	this.mRRSearchHint = $('<div class="rr-tavern-search-hint-text text-font-small font-bottom-shadow font-color-description"/>');
 	hintBox.append(this.mRRSearchHint);
+
+	// The Herald's Loose Tongues: "Grease a Palm" on the left of the footer, shown only while it can be used
+	var questionLayout = $('<div class="rr-tavern-question-button display-none"/>');
+	footer.append(questionLayout);
+	this.mRRQuestionLayout = questionLayout;
+	this.mRRQuestionButton = questionLayout.createTextButton('Grease a Palm', function ()
+	{
+		self.rrQuestionMore();
+	}, '', 1);
 };
 
 var rrTavernUpdateButtons = WorldTownScreenTavernDialogModule.prototype.updateButtons;
@@ -35,6 +44,37 @@ WorldTownScreenTavernDialogModule.prototype.updateButtons = function (_data)
 		this.mRRSearchButton.enableButton(_data.RRCanSearch === true);
 	if ('RRHint' in _data && _data.RRHint !== null)
 		this.mRRSearchHint.html(_data.RRHint);
+
+	if (this.mRRQuestionButton !== undefined && 'RRCanQuestion' in _data)
+	{
+		if (_data.RRCanQuestion === true)
+		{
+			this.mRRQuestionLayout.removeClass('display-none').addClass('display-block');
+			this.mRRQuestionButton.enableButton(_data.RRQuestionPrice <= this.mAssets.getValues().Money);
+			// The price sits in the label, with the game's crown icon
+			this.mRRQuestionButton.changeButtonText('Grease a Palm <img class="rr-tavern-price-icon" src="' + Path.GFX + 'ui/tooltips/money.png"/>' + _data.RRQuestionPrice);
+			this.mRRQuestionButton.bindTooltip({ contentType: 'msu-generic', modId: 'mod_reforged_retinue', elementId: 'Tavern.QuestionMore' });
+		}
+		else
+		{
+			this.mRRQuestionLayout.removeClass('display-block').addClass('display-none');
+		}
+	}
+};
+
+WorldTownScreenTavernDialogModule.prototype.rrQuestionMore = function ()
+{
+	var self = this;
+	SQ.call(this.mSQHandle, 'rr_onQuestionMore', null, function (_data)
+	{
+		if (_data === null || _data === undefined)
+			return;
+		if ('Assets' in _data && _data.Assets !== null)
+			self.mAssets.loadFromData(_data.Assets);
+		if (_data.Text !== null)
+			self.mLeftDetailsPanel.Result.append($('<div class="rr-tavern-question-result text-font-medium font-bottom-shadow font-color-positive-value"/>').text(_data.Text));
+		self.updateButtons(_data);
+	});
 };
 
 WorldTownScreenTavernDialogModule.prototype.rrLookForFollowers = function ()

@@ -6,29 +6,31 @@
 	Description = "Keeps the men fed, patched up and drilled, and in a mood to keep fighting.",
 	Merges = ["follower.cook", "follower.surgeon", "follower.drill_sergeant"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "hearty_meals", Name = "Hearty Meals", Needs = [], IsBase = true,
+		{ ID = "hearty_meals", Name = "Hearty Meals", Flavor = "A full belly fights better than an empty one.", Needs = [], IsBase = true,
 			Description = "Provisions last 2 days longer." },
-		{ ID = "field_rations", Name = "Field Rations", Needs = ["hearty_meals"],
+		{ ID = "field_rations", Name = "Field Rations", Flavor = "Boil the water, salt the meat, and never eat what the ratcatcher brings.", Needs = ["hearty_meals"],
 			Description = "Fewer sickness and food-poisoning events." },
-		{ ID = "field_dressing", Name = "Field Dressing", Needs = [],
+		{ ID = "field_dressing", Name = "Field Dressing", Flavor = "Clean the wound, bind it tight, and pray it doesn't fester.", Needs = [],
 			Description = "Hitpoints heal 33% faster." },
-		{ ID = "bandage_kits", Name = "Bandage Kits", Needs = ["field_dressing"],
-			Description = "Treating injuries uses 25% fewer medical supplies." },
-		{ ID = "chirurgeon", Name = "Chirurgeon", Needs = ["field_dressing"],
+		{ ID = "bandage_kits", Name = "Bandage Kits", Flavor = "Linen, needle and thread, and a steady hand by the fire.", Needs = ["field_dressing"],
+			Description = "Treating injuries uses 25% fewer medical supplies. While camped, one injury is treated every 2 hours." },
+		{ ID = "chirurgeon", Name = "Chirurgeon", Flavor = "Hold him down. This will hurt, but it's the only way.", Needs = ["field_dressing"],
 			Description = "Injuries heal a day sooner." },
-		{ ID = "not_today", Name = "Not Today", Needs = ["chirurgeon"],
+		{ ID = "not_today", Name = "Not Today", Flavor = "Death came, and the Warden turned it away.", Needs = ["chirurgeon"],
 			Description = "Men without a permanent injury are sure to survive an otherwise fatal blow." },
-		{ ID = "drillmaster", Name = "Drillmaster", Needs = [],
+		{ ID = "drillmaster", Name = "Drillmaster", Flavor = "Again! Until you can do it in your sleep!", Needs = [],
 			Description = "Your men gain 40% more experience at level 1, 4% less at each further level." },
-		{ ID = "idle_hands", Name = "Idle Hands", Needs = [],
+		{ ID = "idle_hands", Name = "Idle Hands", Flavor = "Sharpen your blade, mend your boots. There's always work for those who wait.", Needs = [],
 			Description = "Men in reserve never lose mood from sitting out battles." },
-		{ ID = "grief_counsel", Name = "Grief Counsel", Needs = ["idle_hands"],
+		{ ID = "grief_counsel", Name = "Grief Counsel", Flavor = "Raise a cup to the fallen, then march on.", Needs = ["idle_hands"],
 			Description = "Mood lost when a brother dies is halved." },
+		{ ID = "camp_kitchen", Name = "Camp Kitchen", Flavor = "Smoke rises from the cookfire, and the smell of salted meat fills the camp.", Needs = ["hearty_meals"],
+			Description = "While camped, every 2 hours a stack of grain is baked into bread and a stack of strange meat is salted into cured meat." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	Steps = [
 		[
 			{ ID = "buy_food_kinds", Text = "Buy 10 different kinds of food", Max = 10 },
@@ -57,6 +59,9 @@
 		[
 			{ ID = "level_11_twelve", Text = "Reach level 11 with 12 men", Max = 12 },
 			{ ID = "win_battles_100", Text = "Win 100 battles", Max = 100 },
+		],
+		[
+			{ ID = "camp_hours", Text = "Spend 20 hours camping", Max = 20 },
 		],
 	],
 

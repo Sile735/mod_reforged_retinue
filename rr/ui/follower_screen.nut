@@ -17,6 +17,7 @@
 		perks.push({
 			ID = perk.ID,
 			Name = perk.Name,
+			Flavor = "Flavor" in perk ? perk.Flavor : "",
 			Description = perk.Description,
 			Needs = perk.Needs,
 			NeedsNames = needs,
@@ -63,7 +64,9 @@
 		NextTier = next,
 		Perks = perks,
 		Steps = steps,
-		Chapters = chapters
+		Chapters = chapters,
+		// The Fence's Mobile Shop: a Taxidermist button on its screen (rr/hooks/perks_fence.nut)
+		MobileShop = _f.getID() == "follower.rr_fence" && ::RR.MobileShop.isAvailable()
 	};
 }
 
@@ -113,6 +116,19 @@
 	{
 		this.m.LastActiveModule = null;
 		this.onModuleClosed();
+	}
+
+	// Mobile Shop: the taxidermist's list, and crafting one item (returns the refreshed list)
+	q.rr_onMobileShop <- function()
+	{
+		return ::RR.MobileShop.getData();
+	}
+
+	q.rr_onMobileCraft <- function( _blueprintID )
+	{
+		local ret = ::RR.MobileShop.craft(_blueprintID);
+		::World.State.updateTopbarAssets();
+		return ret;
 	}
 
 	q.rr_onBack <- function()

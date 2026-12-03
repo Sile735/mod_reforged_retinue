@@ -235,6 +235,8 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 			node.mouseenter(function ()
 			{
 				var html = '<div class="rr-tip-title title-font-normal font-bold font-color-title">' + perk.Name + '</div>';
+				if (perk.Flavor)
+					html += '<div class="rr-tip-flavor text-font-small">' + perk.Flavor + '</div>';
 				html += '<div class="rr-tip-state text-font-small">' + (perk.IsBase ? 'Base ability, always learned' : (perk.Owned ? 'Learned' : 'Not learned')) + '</div>';
 				html += '<div class="rr-tip-text text-font-normal font-color-description">' + perk.Description + '</div>';
 				if (perk.NeedsNames.length > 0)
@@ -280,4 +282,89 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	field.append($('<div class="rr-next text-font-small">' + nextText + '</div>'));
 
 	field.append(tip);
+
+	// The Fence's Mobile Shop: a Taxidermist button in the footer while the perk is learned
+	var footer = this.mRRDialog.findDialogFooterContainer().find('.rr-button-bar');
+	footer.find('.rr-footer-button.is-shop').remove();
+	if (_data.MobileShop)
+	{
+		var shop = $('<div class="rr-footer-button is-shop"/>');
+		footer.append(shop);
+		shop.createTextButton('Taxidermist', function ()
+		{
+			SQ.call(self.mSQHandle, 'rr_onMobileShop', null, function (_shop) { self.rrShowShop(_shop); });
+		}, '', 1);
+	}
+};
+
+// ----- Mobile Shop: the taxidermist's recipes over the follower screen -----
+WorldCampfireScreen.prototype.rrShowShop = function (_shop)
+{
+	try
+	{
+		this.rrShowShopInner(_shop);
+	}
+	catch (e)
+	{
+		this.rrReportError('rrShowShop', e);
+	}
+};
+
+WorldCampfireScreen.prototype.rrShowShopInner = function (_shop)
+{
+	var self = this;
+	if (this.mRRDialog === null || this.mRRDialog === undefined)
+		return;
+	var content = this.mRRDialog.findDialogContentContainer();
+	content.find('.rr-shop').remove();
+
+	var panel = $('<div class="rr-shop"/>');
+	content.append(panel);
+	var head = $('<div class="rr-shop-head"/>');
+	panel.append(head);
+	head.append($('<div class="rr-shop-title title-font-big font-bold font-color-title">Taxidermist</div>'));
+	head.append($('<div class="rr-shop-sub text-font-small font-color-description">Your Fence knows a trapper&#39;s tricks: trophies become wares wherever you make camp.</div>'));
+	var closeButton = $('<div class="rr-shop-close"/>');
+	head.append(closeButton);
+	closeButton.createTextButton('Done', function () { panel.remove(); }, '', 1);
+
+	var list = $('<div class="rr-shop-list"/>');
+	panel.append(list);
+	if (_shop.Blueprints.length === 0)
+		list.append($('<div class="rr-shop-empty text-font-normal font-color-description">You carry no trophies the Fence can work with.</div>'));
+
+	for (var i = 0; i < _shop.Blueprints.length; ++i)
+	{
+		(function (bp)
+		{
+			var row = $('<div class="rr-shop-row' + (bp.IsCraftable ? '' : ' is-missing') + '"/>');
+			var icon = $('<img class="rr-shop-icon" src="' + Path.ITEMS + bp.ImagePath + '"/>');
+			icon.bindTooltip({ contentType: 'ui-item', itemId: bp.ID, itemOwner: 'craft' });
+			row.append(icon);
+			var text = $('<div class="rr-shop-text"/>');
+			text.append($('<div class="rr-shop-name text-font-normal font-color-title">' + bp.Name + '</div>'));
+			var parts = $('<div class="rr-shop-parts"/>');
+			for (var n = 0; n < bp.Ingredients.length; ++n)
+			{
+				var ing = bp.Ingredients[n];
+				var part = $('<img class="rr-shop-part' + (ing.IsMissing ? ' is-missing' : '') + '" src="' + Path.ITEMS + ing.ImagePath + '"/>');
+				part.bindTooltip({ contentType: 'ui-item', itemId: ing.InstanceID, entityId: bp.ID, itemOwner: 'blueprint' });
+				parts.append(part);
+			}
+			text.append(parts);
+			row.append(text);
+			var affordable = _shop.Money >= bp.Cost;
+			row.append($('<div class="rr-shop-cost text-font-normal ' + (affordable ? 'font-color-description' : 'font-color-assets-negative-value') + '">' + Helper.numberWithCommas(bp.Cost) + ' crowns</div>'));
+			if (bp.IsCraftable && affordable)
+			{
+				var craft = $('<div class="rr-shop-craft"/>');
+				row.append(craft);
+				craft.createTextButton('Craft', function ()
+				{
+					SQ.call(self.mSQHandle, 'rr_onMobileCraft', bp.ID, function (_newShop) { self.rrShowShop(_newShop); });
+				}, '', 1);
+			}
+			list.append(row);
+		})(_shop.Blueprints[i]);
+	}
 };

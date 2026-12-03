@@ -585,3 +585,128 @@
 	line-height: 2.0rem;
 	color: #7fc46b;
 }
+
+/* ----- The Fence's Mobile Shop ----- */
+
+.rr-follower-dialog .rr-footer-button.is-shop
+{
+	left: 40.0rem;
+}
+
+.rr-shop
+{
+	position: absolute;
+	left: 2.0rem;
+	top: 2.0rem;
+	right: 2.0rem;
+	bottom: 2.0rem;
+	background-color: rgba(10, 8, 6, 0.95);
+	border: 0.1rem solid #5a4a32;
+	z-index: 50;
+}
+
+.rr-shop-head
+{
+	position: relative;
+	height: 7.0rem;
+	padding: 1.0rem 2.0rem;
+	border-bottom: 0.1rem solid #5a4a32;
+}
+
+.rr-shop-sub
+{
+	margin-top: 0.4rem;
+}
+
+.rr-shop-close
+{
+	position: absolute;
+	right: 1.5rem;
+	top: 1.5rem;
+	width: 14.0rem;
+	height: 4.3rem;
+}
+
+.rr-shop-list
+{
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 9.0rem;
+	bottom: 0;
+	overflow-y: auto;
+	padding: 0 1.5rem;
+}
+
+.rr-shop-empty
+{
+	padding: 2.0rem;
+}
+
+.rr-shop-row
+{
+	position: relative;
+	height: 7.0rem;
+	border-bottom: 0.1rem solid rgba(90, 74, 50, 0.5);
+}
+
+.rr-shop-row.is-missing
+{
+	opacity: 0.6;
+}
+
+.rr-shop-icon
+{
+	position: absolute;
+	left: 0.5rem;
+	top: 0.3rem;
+	width: 6.4rem;
+	height: 6.4rem;
+}
+
+.rr-shop-text
+{
+	position: absolute;
+	left: 8.0rem;
+	top: 0.6rem;
+	right: 34.0rem;
+}
+
+.rr-shop-part
+{
+	width: 3.2rem;
+	height: 3.2rem;
+	margin-right: 0.2rem;
+}
+
+.rr-shop-part.is-missing
+{
+	opacity: 0.3;
+}
+
+.rr-shop-cost
+{
+	position: absolute;
+	right: 17.0rem;
+	top: 2.4rem;
+	width: 15.0rem;
+	text-align: right;
+}
+
+.rr-shop-craft
+{
+	position: absolute;
+	right: 0.5rem;
+	top: 1.4rem;
+	width: 14.0rem;
+	height: 4.3rem;
+}
+
+/* A perk's flavor line, small and in italics under its name in the tooltip */
+.rr-tip-flavor
+{
+	font-style: italic;
+	color: #a8946c;
+	line-height: 1.6rem;
+	margin: 0.2rem 0 0.4rem 0;
+}

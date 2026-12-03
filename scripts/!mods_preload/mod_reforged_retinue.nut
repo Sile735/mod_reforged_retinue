@@ -1,5 +1,5 @@
 // Reforged Retinue - preload / registration
-// Replaces the 18 base-game followers with 6 merged followers (Pathfinder, Steward, Armorer, Herald, Fence, Warden).
+// Replaces the 18 base-game followers with 6 merged followers (Pathfinder, Marshal, Armorer, Herald, Fence, Warden).
 // Each follower has 9 perks (a base ability + 8 to learn), earns perk points by finishing goals, rises through
 // five tiers (Apprentice to Legendary) and has a story that unfolds as it does.
 // Design: see the README.
@@ -7,7 +7,7 @@
 ::RR <- {
 	ID = "mod_reforged_retinue",
 	Name = "Reforged Retinue",
-	Version = "0.1.7",	// keep in sync with the GitHub release tag
+	Version = "0.2.0",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_retinue"
 };
 

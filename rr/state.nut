@@ -7,7 +7,9 @@
 	Swaps = 0,				// how often a follower was replaced; each time makes hiring cost SwapCostIncrease more
 	CrisesDefeated = 0,		// crises ended so far (Statistics flag GreaterEvilsDefeated), for "Win a late-game crisis"
 	TavernSearches = 0,		// times the company looked for followers in a tavern; each makes the next search likelier
-	LastSearchDay = -1		// day of the last search (one search a day)
+	LastSearchDay = -1,		// day of the last search (one search a day)
+	LastCrierDay = -1,		// day the Herald's Town Crier last paid out (once a day)
+	CampHours = 0			// hours camped in a row, for the Warden's 2-hour camp work (Bandage Kits, Camp Kitchen)
 };
 
 // The follower's price (::RR.Const.HirePrices), plus SwapCostIncrease for every follower replaced so far
@@ -21,6 +23,8 @@
 	::RR.State.Swaps = 0;
 	::RR.State.TavernSearches = 0;
 	::RR.State.LastSearchDay = -1;
+	::RR.State.LastCrierDay = -1;
+	::RR.State.CampHours = 0;
 	::RR.State.CrisesDefeated = ::World.Statistics.getFlags().getAsInt("GreaterEvilsDefeated");
 	foreach (follower in ::World.Retinue.getRRFollowers())
 		follower.resetState();
@@ -39,6 +43,7 @@
 		CrisesDefeated = ::RR.State.CrisesDefeated,
 		TavernSearches = ::RR.State.TavernSearches,
 		LastSearchDay = ::RR.State.LastSearchDay,
+		LastCrierDay = ::RR.State.LastCrierDay,
 		Followers = followers
 	});
 }
@@ -58,6 +63,8 @@
 		::RR.State.TavernSearches = saved.TavernSearches;
 	if ("LastSearchDay" in saved)
 		::RR.State.LastSearchDay = saved.LastSearchDay;
+	if ("LastCrierDay" in saved)
+		::RR.State.LastCrierDay = saved.LastCrierDay;
 	foreach (follower in ::World.Retinue.getRRFollowers())
 	{
 		if (follower.getID() in saved.Followers)
@@ -112,7 +119,4 @@
 	}
 }
 
-// A recruit joined the company (town hire screen). Signing Bonus (phase 4) acts here.
-::RR.onRecruitHired <- function( _bro )
-{
-}
+// ::RR.onRecruitHired (a recruit joined the company): rr/hooks/perks_marshal.nut

@@ -9,3 +9,14 @@
 {
 	color: #9ccc84;
 }
+
+/* The Marshal's Eye for Talent: attribute icon and talent stars in the town's hire screen */
+.rr-talent {
+	display: inline-block;
+	white-space: nowrap;
+	margin-right: 0.6rem;
+}
+.rr-talent-stars {
+	width: 3.6rem;
+	height: 1.8rem;
+}

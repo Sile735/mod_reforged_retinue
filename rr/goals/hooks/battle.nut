@@ -51,12 +51,14 @@
 		__original();
 	}}.onInit;
 
-	// Battle start: "Enter a battle with every man at Confident morale"
+	// Battle start: the Herald's Battle Songs, then "Enter a battle with every man at Confident morale"
 	q.init = @(__original) { function init()
 	{
 		__original();
 		if (this.isScenarioMode())
 			return;
+
+		::RR.applyBattleSongs();
 
 		local men = ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player);
 		if (men.len() == 0)
@@ -69,14 +71,14 @@
 		::RR.Goals.reach("confident_start", 1);
 	}}.init;
 
-	// Loot after a won battle: armor and helmets from fallen enemies, trade goods
+	// Loot after a won battle: armor and helmets from fallen enemies, trade goods, beast trophies
 	q.gatherLoot = @(__original) { function gatherLoot()
 	{
 		__original();
 		if (this.isScenarioMode())
 			return;
 
-		local armor = 0, goods = 0;
+		local armor = 0, goods = 0, trophies = 0;
 		foreach (item in this.m.CombatResultLoot.getItems())
 		{
 			if (item == null)
@@ -85,9 +87,13 @@
 				armor++;
 			if (item.isItemType(::Const.Items.ItemType.TradeGood))
 				goods++;
+			// Beast trophies are the crafting ingredients of the taxidermist (pelts, glands, teeth...)
+			if (item.isItemType(::Const.Items.ItemType.Crafting))
+				trophies++;
 		}
 		::RR.Goals.progress("armor_looted", armor);
 		::RR.Goals.progress("loot_trade_goods", goods);
+		::RR.Goals.progress("beast_trophies", trophies);
 	}}.gatherLoot;
 });
 
@@ -100,7 +106,7 @@
 		__original(_killer, _skill, _tile, _fatalityType);
 	}}.onDeath;
 
-	// Levels reached: "Raise 4 men to level 6", "Reach level 11 with 4 men", Steward's hires
+	// Levels reached: "Raise 4 men to level 6", "Reach level 11 with 4 men", the Marshal's hires
 	q.updateLevel = @(__original) { function updateLevel()
 	{
 		local before = this.m.Level;

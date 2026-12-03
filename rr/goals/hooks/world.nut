@@ -12,6 +12,7 @@
 		local goals = ::RR.Goals;
 		local type = goals.getFactionType(this.getFaction());
 		goals.progress("discover_any");
+		goals.progress("discover_total");
 		if (goals.isGreenskin(type))
 		{
 			goals.progress("discover_greenskin");
@@ -62,6 +63,7 @@
 		local done = contract != null && !_isCancelled;
 		local type = done ? contract.getType() : "";
 		local factionID = done ? contract.getFaction() : 0;
+		local threeSkulls = done && contract.getDifficultyMult() > 1.1;	// the game shows three skulls above 1.1
 
 		__original(_isCancelled);
 
@@ -79,6 +81,8 @@
 			goals.progress("slave_uprisings");
 		if (type == "contract.escort_caravan")
 			goals.progress("escort_caravans");
+		if (threeSkulls)
+			goals.progress("contracts_3skull");
 	}}.finishActiveContract;
 });
 

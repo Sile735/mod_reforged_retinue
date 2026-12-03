@@ -7,6 +7,9 @@
 			return _data;
 		_data.RRCanSearch <- ::RR.Tavern.canSearch(this.m.Tavern);
 		_data.RRHint <- ::RR.Tavern.getHint(this.m.Tavern);
+		// The Herald's Loose Tongues: "Grease a Palm" about the place the last rumor named (rr/hooks/perks_herald.nut)
+		_data.RRCanQuestion <- this.m.Tavern.rr_canQuestion();
+		_data.RRQuestionPrice <- this.m.Tavern.rr_getQuestionPrice();
 		return _data;
 	}
 
@@ -28,6 +31,12 @@
 			::RR.Tavern.onRoundBought(this.m.Tavern);
 		return this.rr_addState(ret);
 	}}.onDrink;
+
+	q.rr_onQuestionMore <- function()
+	{
+		local text = this.m.Tavern.rr_question();
+		return this.rr_addState({ Text = text, Assets = this.m.Parent.queryAssetsInformation() });
+	}
 
 	q.rr_onLookForFollowers <- function()
 	{

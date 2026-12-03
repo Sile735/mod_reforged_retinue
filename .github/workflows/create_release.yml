@@ -2,7 +2,7 @@
 # Runs when a release is published (tag = version, e.g. 0.6.0) or manually from the Actions tab.
 #  - mod_reforged_retinue-<tag>.zip: the mod
 #  - mod_reforged_retinue-<tag>-testing.zip: the mod plus the testing add-on from testing/ (followers always found,
-#    hiring 90% cheaper, all slots open at 0 renown). Install one of the two, never both.
+#    hiring 90% cheaper, all slots open at 0 renown, every goal needs 1). Install one of the two, never both.
 name: Create Release Zip
 
 on:

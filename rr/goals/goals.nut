@@ -68,6 +68,12 @@
 		return _type == ::Const.FactionType.Undead || _type == ::Const.FactionType.Zombies;
 	}
 
+	// Reforged's Barrowkin (Draugr barrows, crypts and fanes) have a faction of their own
+	function isBarrowkin( _type )
+	{
+		return "RF_Draugr" in ::Const.FactionType && _type == ::Const.FactionType.RF_Draugr;
+	}
+
 	// The eight landscapes of "Win battles in every landscape", by world terrain type
 	Landscapes = null,
 	function getLandscape( _terrainType )
@@ -114,7 +120,7 @@
 	if (landscape != null)
 		this.remember("landscapes", landscape, ["landscapes_half", "landscapes_all"]);
 
-	local beasts = false, nobles = 0, caravans = 0;
+	local beasts = false, nobles = 0, caravans = 0, camps = 0;
 	foreach (party in _info.Defeated)
 	{
 		if (party.FactionType == ::Const.FactionType.Beasts)
@@ -128,12 +134,18 @@
 		{
 			if (party.IsLegendary)
 				this.progress("clear_legendary");
+			else
+				camps++;
 			if (party.FactionType == ::Const.FactionType.Bandits)
 				this.progress("clear_brigand_camps");
 			if (this.isUndead(party.FactionType))
 				this.progress("clear_undead");
 			if (this.isGreenskin(party.FactionType))
 				this.progress("clear_greenskin");
+			if (party.FactionType == ::Const.FactionType.Barbarians || party.FactionType == ::Const.FactionType.OrientalBandits)
+				this.progress("clear_barbarian_nomad");
+			if (this.isBarrowkin(party.FactionType))
+				this.progress("clear_barrowkin");
 		}
 	}
 	if (beasts)
@@ -141,6 +153,7 @@
 		this.progress("beast_wins");
 		this.progress("beast_wins_total");
 	}
+	::RR.FreedCaptives.onCampsCleared(camps);
 	this.progress("raid_caravans", caravans);
 	this.progress("defeat_noble_armies", nobles);
 

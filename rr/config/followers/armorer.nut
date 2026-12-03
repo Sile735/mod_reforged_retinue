@@ -6,29 +6,31 @@
 	Description = "Mends what battle breaks, salvages what the enemy leaves behind and keeps the wagons stocked.",
 	Merges = ["follower.blacksmith", "follower.scavenger", "follower.quartermaster"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "hammer_and_anvil", Name = "Hammer and Anvil", Needs = [], IsBase = true,
+		{ ID = "hammer_and_anvil", Name = "Hammer and Anvil", Flavor = "The ring of the hammer never stops while the company rests.", Needs = [], IsBase = true,
 			Description = "Repairs are 33% faster." },
-		{ ID = "mending_the_fallen", Name = "Mending the Fallen", Needs = ["hammer_and_anvil"],
+		{ ID = "mending_the_fallen", Name = "Mending the Fallen", Flavor = "Torn mail, split shields, dented helms. Nothing is beyond saving.", Needs = ["hammer_and_anvil"],
 			Description = "Repairs your men's armor, helmets and shields even when they are broken, or were lost with a man who fell." },
-		{ ID = "spare_parts", Name = "Spare Parts", Needs = ["hammer_and_anvil"],
+		{ ID = "spare_parts", Name = "Spare Parts", Flavor = "Every rivet saved is a rivet you won't have to buy.", Needs = ["hammer_and_anvil"],
 			Description = "Repairs use 20% fewer tools." },
-		{ ID = "field_salvage", Name = "Field Salvage", Needs = [],
+		{ ID = "field_salvage", Name = "Field Salvage", Flavor = "What the enemy wore yesterday patches your armor today.", Needs = [],
 			Description = "Recover tools and medical supplies from every armor you destroy in battle." },
-		{ ID = "salvagers_eye", Name = "Salvager's Eye", Needs = ["field_salvage"],
+		{ ID = "salvagers_eye", Name = "Salvager's Eye", Flavor = "Even ruined armor holds a good plate or two, for those who look.", Needs = ["field_salvage"],
 			Description = "Enemy armor and helmets are left behind more often after battle." },
-		{ ID = "arrow_gathering", Name = "Arrow Gathering", Needs = [],
+		{ ID = "arrow_gathering", Name = "Arrow Gathering", Flavor = "Pull them from the dead, straighten the shafts, sharpen the heads.", Needs = [],
 			Description = "Recover part of the ammunition used in battle." },
-		{ ID = "packed_stores", Name = "Packed Stores", Needs = [],
+		{ ID = "packed_stores", Name = "Packed Stores", Flavor = "Pack it tight, strap it down, and there's always room for more.", Needs = [],
 			Description = "Carry 100 more medical supplies and 100 more tools." },
-		{ ID = "ammo_wagon", Name = "Ammo Wagon", Needs = ["packed_stores"],
+		{ ID = "ammo_wagon", Name = "Ammo Wagon", Flavor = "Bolts, arrows, javelins, stacked to the canvas.", Needs = ["packed_stores"],
 			Description = "Carry 200 more ammunition." },
-		{ ID = "fair_appraisal", Name = "Fair Appraisal", Needs = [],
+		{ ID = "fair_appraisal", Name = "Fair Appraisal", Flavor = "A dent is just a dent, and the Armorer won't let a merchant forget it.", Needs = [],
 			Description = "Damaged items sell as if 20% more of them were intact, up to full value." },
+		{ ID = "net_mender", Name = "Net Mender", Flavor = "A good net is worth more than the beast it caught.", Needs = ["arrow_gathering"],
+			Description = "Reinforced nets come back: when an enemy caught in one dies, the net is left behind to be picked up." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	Steps = [
 		[
 			{ ID = "smith_repairs", Text = "Have 5 items repaired at a town's smith", Max = 5 },
@@ -58,6 +60,9 @@
 		[
 			{ ID = "own_heavy_armor", Text = "Own 5 body armors with 250 or more durability", Max = 5 },
 			{ ID = "armor_destroyed_25k", Text = "Destroy 25,000 points of enemy armor in total", Max = 25000 },
+		],
+		[
+			{ ID = "tools_repairing", Text = "Use 500 tools repairing gear", Max = 500 },
 		],
 	],
 

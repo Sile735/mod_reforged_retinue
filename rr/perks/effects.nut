@@ -19,8 +19,10 @@
 	if (_f.hasPerk("keen_eyes")) _assets.m.VisionRadiusMult = 1.25;
 	if (_f.hasPerk("tracker")) _assets.m.IsShowingExtendedFootprints = true;
 	// sure_footed and surveyor: rr/compat.nut (follower.scout, follower.cartographer)
+	// owl_watch, treasure_hunter, cartographer: rr/hooks/perks_pathfinder.nut
 }
 
+// The Marshal (internal ID follower.rr_steward)
 ::RR.PerkEffects["follower.rr_steward"] <- function( _f, _assets )
 {
 	// Extra recruits: 1, then 2-4 with Recruiting Drive (the old Recruiter gave 2-4)
@@ -42,6 +44,7 @@
 	if (_f.hasPerk("tight_purse")) _assets.m.DailyWageMult *= 0.85;
 	if (_f.hasPerk("big_game")) _assets.m.ChampionChanceAdditional = 3;
 	// loyal_coin and bounty_board: rr/compat.nut (follower.paymaster, follower.bounty_hunter)
+	// signing_bonus, eye_for_talent, freed_captives: rr/hooks/perks_marshal.nut
 }
 
 ::RR.PerkEffects["follower.rr_armorer"] <- function( _f, _assets )
@@ -50,6 +53,8 @@
 	if (_f.hasPerk("mending_the_fallen")) _assets.m.IsBlacksmithed = true;
 	if (_f.hasPerk("field_salvage")) _assets.m.IsRecoveringArmor = true;
 	if (_f.hasPerk("arrow_gathering")) _assets.m.IsRecoveringAmmo = true;
+	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.8;
+	// salvagers_eye, fair_appraisal, net_mender: rr/hooks/perks_armorer.nut
 	// Twice the base game's Quartermaster, as in Better Cart and Quartermaster (integrated into this mod)
 	if (_f.hasPerk("packed_stores"))
 	{
@@ -68,23 +73,26 @@
 	if (renown > 0) _assets.m.BusinessReputationRate *= 1.0 + renown;
 
 	if (_f.hasPerk("loose_tongues")) _assets.m.IsNonFlavorRumorsOnly = true;
-	if (_f.hasPerk("silver_tongue"))
-	{
-		_assets.m.NegotiationAnnoyanceMult = 0.5;
-		_assets.m.AdvancePaymentCap = 0.75;
-	}
+	if (_f.hasPerk("town_crier")) _assets.m.ContractPaymentMult *= 1.05;
 	if (_f.hasPerk("diplomat"))
 	{
 		_assets.m.RelationDecayGoodMult = 0.85;
 		_assets.m.RelationDecayBadMult = 1.15;
 	}
 	// informants: rr/compat.nut (follower.agent)
+	// town_crier (daily crowns), battle_songs, loose_tongues (map marks), dangerous_work, right_of_way, courier:
+	// rr/hooks/perks_herald.nut
 }
 
 ::RR.PerkEffects["follower.rr_fence"] <- function( _f, _assets )
 {
 	if (_f.hasPerk("caravan_watch")) _assets.m.IsBrigand = true;
-	// market_contacts and thrifty_hands: rr/compat.nut (follower.trader, follower.alchemist)
+	if (_f.hasPerk("smugglers_routes")) _assets.m.BuyPriceTradeMult *= 0.9;
+	if (_f.hasPerk("haggler")) _assets.m.SellPriceMult *= 1.05;
+	// Beasts roll their trophies a second time (the base game's Beast Hunters origin has 50)
+	if (_f.hasPerk("efficient_harvesting")) _assets.m.ExtraLootChance += 33;
+	// market_contacts, thrifty_hands, snake_oil: rr/compat.nut (follower.trader, follower.alchemist)
+	// bulk_deals, strong_stomachs, mobile_shop: rr/hooks/perks_fence.nut
 }
 
 ::RR.PerkEffects["follower.rr_warden"] <- function( _f, _assets )
@@ -94,4 +102,5 @@
 	if (_f.hasPerk("not_today")) _assets.m.IsSurvivalGuaranteed = true;
 	if (_f.hasPerk("idle_hands")) _assets.m.IsDisciplined = true;
 	// field_rations, chirurgeon and drillmaster: rr/compat.nut (follower.cook, follower.surgeon, follower.drill_sergeant)
+	// field_rations (sickness), bandage_kits, grief_counsel, camp_kitchen: rr/hooks/perks_warden.nut
 }

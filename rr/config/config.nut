@@ -1,12 +1,12 @@
 // Numbers and names shared by the whole mod. Follower data (perks, goals, stories) lives in rr/config/followers/.
 
-// Filled by rr/config/followers/*.nut, one entry per follower (Pathfinder, Steward, Armorer, Herald, Fence, Warden)
+// Filled by rr/config/followers/*.nut, one entry per follower (Pathfinder, Marshal, Armorer, Herald, Fence, Warden)
 ::RR.Followers <- {};
 
 ::RR.Const <- {
 	// Tiers rise with perk points EARNED (finished goal steps), whether the points are spent or not
 	TierNames = ["Apprentice", "Journeyman", "Expert", "Master", "Legendary"],
-	TierPoints = [0, 2, 4, 6, 8],
+	TierPoints = [0, 2, 4, 6, 9],
 
 	// Retinue slots: renown needed to open each slot.
 	// The first slot opens where Reforged opens it (250), the second at 600, then every 600 up to 2400
@@ -29,8 +29,8 @@
 	// Taken over from the mod Better Cart and Quartermaster, which this mod replaces.
 	CartUpgradeSlots = 45,
 
-	// TEMPORARY playtest switch: every goal needs only 1 (one location, one battle, one crown...), so followers
-	// level up fast. Set to false before a release.
+	// Playtest switch: every goal needs only 1 (one location, one battle, one crown...), so followers level up
+	// fast. Always false here; the testing add-on (testing/) turns it on.
 	PlaytestGoals = false,
 
 	// Upkeep of each follower in a slot: a flat wage (does not rise with tier) and food like a brother

@@ -1,34 +1,36 @@
-// The Steward: merges the base game's Recruiter, Paymaster, Bounty Hunter.
+// The Marshal (internal ID follower.rr_steward, kept so saves keep working): merges the base game's Recruiter, Paymaster, Bounty Hunter.
 // Perks, goal steps and the three origins (the campaign seed picks one). See the README for the rules.
 ::RR.Followers.Steward <- {
 	ID = "follower.rr_steward",
-	Name = "The Steward",
-	Description = "Keeps the company's books and its ranks full: who to hire, what to pay them, and which heads carry a price.",
+	Name = "The Marshal",
+	Description = "Musters the men, keeps their pay honest and hunts the heads that carry a price.",
 	Merges = ["follower.recruiter", "follower.paymaster", "follower.bounty_hunter"],
 
-	// IsBase = the base ability, always learned. Needs = perks that must be learned first.
+	// IsBase = the base ability, always learned. Needs = perks that must be learned first. Flavor = the italic line under the name.
 	Perks = [
-		{ ID = "word_of_mouth", Name = "Word of Mouth", Needs = [], IsBase = true,
+		{ ID = "word_of_mouth", Name = "Word of Mouth", Flavor = "Every tavern hears about the company that pays on time.", Needs = [], IsBase = true,
 			Description = "One more recruit is available in every settlement." },
-		{ ID = "recruiting_drive", Name = "Recruiting Drive", Needs = ["word_of_mouth"],
+		{ ID = "recruiting_drive", Name = "Recruiting Drive", Flavor = "Drums in the square, coin on the table, and a line of farm boys by noon.", Needs = ["word_of_mouth"],
 			Description = "One to three more recruits are available in every settlement, two to four in total." },
-		{ ID = "signing_bonus", Name = "Signing Bonus", Needs = ["word_of_mouth"],
+		{ ID = "signing_bonus", Name = "Signing Bonus", Flavor = "A few crowns in hand makes a man forget what he left behind.", Needs = ["word_of_mouth"],
 			Description = "New recruits join in a good mood." },
-		{ ID = "good_eye", Name = "Good Eye", Needs = [],
+		{ ID = "good_eye", Name = "Good Eye", Flavor = "A firm handshake tells you more than a long story.", Needs = [],
 			Description = "Hiring costs 10% less and tryouts 50% less." },
-		{ ID = "eye_for_talent", Name = "Eye for Talent", Needs = ["good_eye"],
+		{ ID = "eye_for_talent", Name = "Eye for Talent", Flavor = "Watch how a man holds a borrowed sword, and you'll know what he'll become.", Needs = ["good_eye"],
 			Description = "A tryout also reveals a recruit's talents." },
-		{ ID = "tight_purse", Name = "Tight Purse", Needs = [],
+		{ ID = "tight_purse", Name = "Tight Purse", Flavor = "Every crown is counted twice, and the men know better than to ask for a third count.", Needs = [],
 			Description = "Daily wages are 15% lower." },
-		{ ID = "loyal_coin", Name = "Loyal Coin", Needs = ["tight_purse"],
+		{ ID = "loyal_coin", Name = "Loyal Coin", Flavor = "Paid in full, paid on time. Few men walk away from that.", Needs = ["tight_purse"],
 			Description = "Men are half as likely to desert and never demand more pay in events." },
-		{ ID = "bounty_board", Name = "Bounty Board", Needs = [],
+		{ ID = "bounty_board", Name = "Bounty Board", Flavor = "Every famous head has a price. The Marshal knows them all.", Needs = [],
 			Description = "Every champion slain pays a bounty in crowns." },
-		{ ID = "big_game", Name = "Big Game", Needs = ["bounty_board"],
+		{ ID = "big_game", Name = "Big Game", Flavor = "Let it be known the company is looking. The proud ones always come.", Needs = ["bounty_board"],
 			Description = "Champions appear much more often." },
+		{ ID = "freed_captives", Name = "Freed Captives", Flavor = "Cut the ropes, open the cage, and a debt is born.", Needs = ["bounty_board"],
+			Description = "Clearing a camp sometimes frees a prisoner who offers to join the company for a small price." },
 	],
 
-	// 8 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
+	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.
 	Steps = [
 		[
 			{ ID = "hire_men", Text = "Hire 6 men", Max = 6 },
@@ -43,19 +45,23 @@
 			{ ID = "clear_brigand_camps", Text = "Clear 5 locations belonging to brigands", Max = 5 },
 		],
 		[
-			{ ID = "raise_hires", Text = "Raise 3 men hired while the Steward serves to level 5", Max = 3 },
+			{ ID = "raise_hires", Text = "Raise 3 men hired while the Marshal serves to level 5", Max = 3 },
 			{ ID = "roster_16", Text = "Have 16 men in the company", Max = 16 },
 		],
 		[
 			{ ID = "clear_undead", Text = "Clear 10 locations belonging to the undead", Max = 10 },
+			{ ID = "clear_barrowkin", Text = "Clear 5 Barrowkin locations", Max = 5 },
 		],
 		[
 			{ ID = "clear_greenskin", Text = "Clear 10 locations belonging to orcs and goblins", Max = 10 },
 			{ ID = "slay_champions_more", Text = "Slay 5 more champions", Max = 5, After = "slay_champions" },
 		],
 		[
-			{ ID = "hire_level_11", Text = "A man hired while the Steward serves reaches level 11", Max = 1 },
+			{ ID = "hire_level_11", Text = "A man hired while the Marshal serves reaches level 11", Max = 1 },
 			{ ID = "pay_wages_total", Text = "Pay 10,000 crowns in wages in total", Max = 10000 },
+		],
+		[
+			{ ID = "clear_barbarian_nomad", Text = "Clear 10 locations belonging to barbarians or nomads", Max = 10 },
 		],
 	],
 

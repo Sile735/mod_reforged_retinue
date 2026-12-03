@@ -1,3 +1,4 @@
 <brush name="gfx/rr_world.png" version="17">
 	<sprite id="rr_vision_ring" img="world\rr_vision_ring.png" />
+	<sprite id="rr_rumor" img="world\rr_rumor.png" />
 </brush>
