@@ -85,6 +85,19 @@ this.rr_freed_captive_event <- this.inherit("scripts/events/event", {
 		]);
 	}
 
+	// The captive stands on the left (his own portrait, which Reforged lets you hover); the Marshal on the right
+	function getUICharacterImage( _index = 0 )
+	{
+		if (_index == 1)
+		{
+			local marshal = ::World.Retinue.getRRFollower("follower.rr_steward");
+			if (marshal != null)
+				return { Image = marshal.getImage() + ".png", IsProcedural = false };
+			return null;
+		}
+		return this.event.getUICharacterImage(_index);
+	}
+
 	function onUpdateScore()
 	{
 	}

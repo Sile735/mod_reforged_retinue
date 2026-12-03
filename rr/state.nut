@@ -79,13 +79,14 @@
 // A follower finished a goal step and earned a perk point: a short note, or the next story chapter on a tier-up
 ::RR.onStepFinished <- function( _follower, _stepIndex, _isTierUp )
 {
-	::RR.News.push({ Follower = _follower, Step = _stepIndex, IsTierUp = _isTierUp, IsIntro = false });
+	// The tier is kept with the news, so two tier-ups waiting together each tell their own chapter
+	::RR.News.push({ Follower = _follower, Step = _stepIndex, IsTierUp = _isTierUp, IsIntro = false, Tier = _follower.getTier() });
 }
 
 // A follower is hired for the first time: the opening chapter of its story
 ::RR.onFirstHire <- function( _follower )
 {
-	::RR.News.push({ Follower = _follower, Step = -1, IsTierUp = false, IsIntro = true });
+	::RR.News.push({ Follower = _follower, Step = -1, IsTierUp = false, IsIntro = true, Tier = 0 });
 }
 
 // "Discover 5 locations on your own and win 5 battles against beasts"

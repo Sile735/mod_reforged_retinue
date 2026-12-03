@@ -78,6 +78,11 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 
 ## Changelog
 
+**0.2.3**
+- Fixed: retinue news (a finished goal step or a new tier) could crash, and some news was lost, when several came at once while you were in a town, e.g. the Marshal's wage goals on payday
+- Two tier-ups waiting together now each tell their own story chapter
+- Events about a follower now show that follower's portrait: retinue news on the left, the Marshal facing the captive in *Freed Captive*
+
 **0.2.2**
 - Fixed: with the Pathfinder's **Treasure Hunter**, camps within sight showed no tooltip at all
 - Fixed: a place marked through **Grease a Palm** (Herald) kept its rumor marker even after you had seen it
