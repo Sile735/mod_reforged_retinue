@@ -24,25 +24,18 @@
 	q.getTooltip = @(__original) { function getTooltip()
 	{
 		local ret = __original();
-		if (this.isAlliedWithPlayer() || this.isHiddenToPlayer() || !::RR.hasPerk("follower.rr_pathfinder", "treasure_hunter"))
-			return ret;
-
-		local player = ::World.State.getPlayer();
-		if (player == null || ::RR.getDistance(this, player) > player.getVisionRadius())
-			return ret;
-
-		local treasure = false;
-		foreach (item in this.getLoot().getItems())
+		// The hint must never cost the player the whole tooltip: any error is logged and the tooltip shown without it
+		try
 		{
-			if (item != null && (item.isItemType(::Const.Items.ItemType.Named) || item.isItemType(::Const.Items.ItemType.Legendary)))
-				treasure = true;
+			local hint = ::RR.getTreasureHint(this);
+			if (hint != null)
+				ret.push(hint);
 		}
-		ret.push({
-			id = 30,
-			type = "hint",
-			icon = "ui/icons/bag.png",
-			text = treasure ? "Your Pathfinder spies a glint inside: something of rare make waits here." : "Your Pathfinder sees nothing here worth the risk but coin and scraps."
-		});
+		catch (e)
+		{
+			::logError("Reforged Retinue (Treasure Hunter) on " + this.getName() + ": " + e);
+			::MSU.Log.printStackTrace();
+		}
 		return ret;
 	}}.getTooltip;
 
@@ -56,11 +49,39 @@
 	}}.onUpdate;
 });
 
+// Treasure Hunter's tooltip line for a location, or null when it doesn't apply
+::RR.getTreasureHint <- function( _location )
+{
+	if (_location.isAlliedWithPlayer() || _location.isHiddenToPlayer() || !::RR.hasPerk("follower.rr_pathfinder", "treasure_hunter"))
+		return null;
+
+	local player = ::World.State.getPlayer();
+	if (player == null || ::RR.getDistance(_location, player) > player.getVisionRadius())
+		return null;
+
+	local loot = _location.getLoot();
+	if (loot == null)
+		return null;
+	local treasure = false;
+	foreach (item in loot.getItems())
+	{
+		if (item != null && (item.isItemType(::Const.Items.ItemType.Named) || item.isItemType(::Const.Items.ItemType.Legendary)))
+			treasure = true;
+	}
+	return {
+		id = 30,
+		type = "hint",
+		icon = "ui/icons/bag.png",
+		text = treasure ? "Your Pathfinder spies a glint inside: something of rare make waits here." : "Your Pathfinder sees nothing here worth the risk but coin and scraps."
+	};
+}
+
 // Map distance between two world entities (the units of the vision radius)
 ::RR.getDistance <- function( _a, _b )
 {
 	local a = _a.getPos(), b = _b.getPos();
-	return ::Math.sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y));
+	// The game's Math has no sqrt; pow(x, 0.5) is the same
+	return ::Math.pow((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y), 0.5);
 }
 
 // Cartographer also raises the visibility of the locations around the company twice a second, for locations the game

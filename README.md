@@ -78,6 +78,10 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 
 ## Changelog
 
+**0.2.2**
+- Fixed: with the Pathfinder's **Treasure Hunter**, camps within sight showed no tooltip at all
+- Fixed: a place marked through **Grease a Palm** (Herald) kept its rumor marker even after you had seen it
+
 **0.2.1**
 - Clearer tooltip for the Armorer's **Mending the Fallen**: your men's gear is never lost when they fall, and broken shields can be picked up and mended
 
