@@ -344,7 +344,10 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 	{
 		local ret = [
 			{ id = 1, type = "title", text = this.getName() },
-			{ id = 2, type = "description", text = this.getOrigin().Name + ", " + this.getOrigin().Title + ". " + this.getTierName() + "." }
+			{ id = 2, type = "description", text = this.getOrigin().Name + ", " + this.getOrigin().Title + ". " + this.getTierName() + "."
+				// Upkeep on the next line of the name section: "Paid [coin]20, eats [food]2.5 daily" (food icon sized in css)
+				+ "\nPaid [img]gfx/ui/tooltips/money.png[/img]" + ::RR.getUpkeep(this.m.ID).Wage
+				+ ", eats [img]gfx/ui/icons/asset_food.png[/img]" + ::RR.getUpkeep(this.m.ID).Food + " daily" }
 		];
 		foreach (i, effect in this.getEffects())
 		{
@@ -352,9 +355,6 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 				continue;
 			ret.push({ id = 10 + i, type = "text", icon = "ui/icons/special.png", text = effect });
 		}
-		local upkeep = ::RR.getUpkeepTexts(this.m.ID);
-		ret.push({ id = 4, type = "text", icon = "ui/icons/asset_daily_money.png", text = upkeep[0] });
-		ret.push({ id = 5, type = "text", icon = "ui/icons/asset_food.png", text = upkeep[1] });
 		ret.push({ id = 3, type = "hint", icon = "ui/icons/mouse_left_button.png", text = "Open Hiring Screen to replace" });
 		return ret;
 	}

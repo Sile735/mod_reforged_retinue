@@ -50,7 +50,7 @@
 		dangerous_work = { X = 180, Y = 420, Icon = "difficulty_hard" },
 		right_of_way = { X = 330, Y = 520, Icon = "action_points" },
 		loose_tongues = { X = 470, Y = 420, Icon = "papers" },
-		informants = { X = 620, Y = 520, Icon = "icon_contract_swords" }
+		informants = { X = 620, Y = 520, Icon = "scroll_01" }
 	},
 	["follower.rr_fence"] = {
 		market_contacts = { X = 260, Y = 230, Icon = "bag" },

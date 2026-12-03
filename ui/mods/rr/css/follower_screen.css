@@ -602,3 +602,10 @@
 	line-height: 1.6rem;
 	margin: 0.2rem 0 0.4rem 0;
 }
+
+/* The food icon inside a follower tooltip's upkeep line ("eats [food] 3 daily"): small, like the coin before the wage */
+.tooltip-module :not(.label) > img[src$="ui/icons/asset_food.png"]
+{
+	height: 1.8rem;
+	vertical-align: middle;
+}

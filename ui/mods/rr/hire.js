@@ -45,6 +45,48 @@ WorldCampfireScreenHireDialogModule.prototype.updateDetailsPanel = function (_el
 {
 	rrHireUpdateDetailsPanel.call(this, _element);
 	rrHireFitName(this.mDetailsPanel.CharacterName);
+	rrHireShowUpkeep(this, _element);
+};
+
+// Wage and food a day, in the Costs row after the up-front price, in the same style:
+// Up Front [crowns] 150      Wage [daily crowns] 20      Food [food] 2.5
+// The row becomes three groups (name, icon, value) spread evenly across the panel (css/hire.css).
+var rrHireShowUpkeep = function (_module, _element)
+{
+	var costs = _module.mDetailsPanel.InitialMoneyCostsText;
+	if (costs === null || costs === undefined)
+		return;
+	var row = costs.closest('.row.is-initial-costs');
+	row.find('.rr-upkeep').remove();
+	var data = (_element !== null && _element !== undefined) ? _element.data('entry') : null;
+	if (data === null || data === undefined || data.RR_Wage === undefined)
+	{
+		row.removeClass('rr-costs-row');
+		return;
+	}
+
+	// The game's own "Up Front" name and price become the first group (once)
+	if (row.children('.rr-cost-group').length === 0)
+	{
+		var first = $('<div class="rr-cost-group"/>');
+		first.append(row.children('.costs-label'));
+		first.append(row.children('.l-costs-container'));
+		row.append(first);
+	}
+	row.addClass('rr-costs-row');
+
+	var add = function (_name, _icon, _value)
+	{
+		var group = $('<div class="rr-cost-group rr-upkeep"/>');
+		group.append($('<div class="costs-label title-font-normal font-bold font-bottom-shadow font-color-title">' + _name + '</div>'));
+		var box = $('<div class="l-costs-container"/>');
+		box.append($('<img src="' + Path.GFX + _icon + '"/>'));
+		box.append($('<div class="label text-font-normal font-bottom-shadow font-color-description">' + _value + '</div>'));
+		group.append(box);
+		row.append(group);
+	};
+	add('Wage', 'ui/icons/asset_daily_money.png', data.RR_Wage);
+	add('Food', 'ui/icons/asset_food.png', data.RR_Food);
 };
 
 // ----- The Marshal's Eye for Talent: talents on the town's hire screen after a tryout -----

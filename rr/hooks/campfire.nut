@@ -27,9 +27,10 @@
 				continue;
 			entry.Name = "<span class=\"rr-hire-name\"><span class=\"rr-hire-person\">" + follower.getOrigin().Name + "</span>"
 				+ " - <span class=\"rr-hire-role\">" + follower.getName() + "</span></span>";
-			// Wage and food, under the follower's abilities
-			entry.Effects = clone entry.Effects;
-			entry.Effects.extend(::RR.getUpkeepTexts(entry.ID, true));
+			// Wage and food, shown in the Costs row next to the price (ui/mods/rr/hire.js)
+			local upkeep = ::RR.getUpkeep(entry.ID);
+			entry.RR_Wage <- upkeep.Wage;
+			entry.RR_Food <- upkeep.Food;
 		}
 		return ret;
 	}}.getFollowersForUI;

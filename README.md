@@ -79,6 +79,11 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 
 ## Changelog
 
+**0.2.6**
+- A follower's wage and food now show in the name section of its camp tooltip, and in the Costs row of the hiring screen (Up Front, Wage, Food)
+- Fixed: perk tooltips at the bottom of the follower screen were still cut off
+- Lighter icon for Informants
+
 **0.2.5**
 - Followers now have their own wages (18-22 crowns a day) and food (1.5-3 a day), shown when you hover a follower in camp and on the hiring screen
 - Town Crier: contracts pay 10% more (was 5%)

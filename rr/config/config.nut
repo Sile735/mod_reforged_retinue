@@ -54,18 +54,4 @@
 	return _id in ::RR.Const.Upkeep ? ::RR.Const.Upkeep[_id] : { Wage = 20, Food = 2.0 };
 }
 
-// The two lines that show a follower's upkeep: in tooltips (game color tags) or on the hiring screen (_html, which
-// shows its lines as plain HTML)
-::RR.getUpkeepTexts <- function( _id, _html = false )
-{
-	local upkeep = ::RR.getUpkeep(_id);
-	local color = function( _v )
-	{
-		return _html ? "<span style=\"color:" + ::Const.UI.Color.NegativeValue + "\">" + _v + "</span>"
-			: "[color=" + ::Const.UI.Color.NegativeValue + "]" + _v + "[/color]";
-	};
-	return [
-		"Wage: " + color(upkeep.Wage) + " crowns a day",
-		"Eats " + color(upkeep.Food) + " food a day"
-	];
-}
+

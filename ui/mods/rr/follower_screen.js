@@ -257,17 +257,18 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 				var top = Math.min(perk.Y - 20, 430);
 				tip.css({ left: RRFollowerScreen.toRem(left), top: RRFollowerScreen.toRem(top) });
 				tip.removeClass('display-none');
-				// Keep the whole tip inside the window: a long one near the bottom is moved up until it fits
-				var dialog = field.closest('.ui-control.dialog');
-				var bottom = $(window).height();
-				if (dialog.length > 0)
-					bottom = Math.min(bottom, dialog.offset().top + dialog.outerHeight());
-				var over = tip.offset().top + tip.outerHeight() - (bottom - 8);
-				if (over > 0)
-				{
-					var topPx = Math.max(tip.position().top - over, -field.offset().top + (dialog.length > 0 ? dialog.offset().top + 8 : 8));
-					tip.css({ top: topPx + 'px' });
-				}
+				// Keep the whole tip visible: the perk field cuts off anything past its edges, and the window's bottom
+				// border may cover its lower part. A tip that would run past either is moved up until it fits.
+				var fieldTop = field.offset().top;
+				var bottom = fieldTop + field.innerHeight();
+				var footer = field.closest('.ui-control.dialog').find('.footer');
+				if (footer.length > 0 && footer.offset().top > fieldTop)
+					bottom = Math.min(bottom, footer.offset().top);
+				var margin = 8;
+				var maxTop = bottom - fieldTop - tip.outerHeight() - margin;
+				var topPx = tip.position().top;
+				if (topPx > maxTop)
+					tip.css({ top: Math.max(margin, maxTop) + 'px' });
 			});
 			node.mouseleave(function ()
 			{

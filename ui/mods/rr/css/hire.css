@@ -20,3 +20,61 @@
 	width: 3.6rem;
 	height: 1.8rem;
 }
+
+/* The camp hire screen's Costs row with wage and food: three groups (name, icon, value), spread evenly */
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row
+{
+	left: 2.0rem;
+	right: 2.0rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row .rr-cost-group
+{
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	height: 4.0rem;
+}
+
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row .rr-cost-group .costs-label
+{
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0 0.8rem 0 0;
+	line-height: 3.2rem;
+	white-space: nowrap;
+}
+
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row .rr-cost-group .l-costs-container
+{
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+}
+
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row .rr-cost-group .l-costs-container img
+{
+	position: static;
+	margin: 0 0.5rem 0 0;
+	width: 2.8rem;
+	height: 2.8rem;
+}
+
+.world-campfire-screen > .l-hire-dialog-container .content .details-container .row.is-costs-container > .row.is-initial-costs.rr-costs-row .rr-cost-group .l-costs-container .label
+{
+	position: static;
+	width: auto;
+	height: auto;
+	margin: 0;
+	line-height: 3.0rem;
+	white-space: nowrap;
+}
