@@ -79,6 +79,9 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 
 ## Changelog
 
+**0.2.9**
+- Fixed: the Medic perk's Bandage (Okrane's personal mod) counts toward the "Use 25 bandages in battle" goal again
+
 **0.2.8**
 - The replacement surcharge is +500 (was +400), still only once
 

@@ -247,8 +247,9 @@ local countAmmo = function( _owner )
 	}}.consumeAmmo;
 });
 
-// Bandages used in battle. Okrane's Medic perk (mod_okrane_personal) grants this same skill, so its uses count too.
-::RR.BandageSkills <- ["actives.bandage_ally"];
+// Bandages used in battle: carried bandages, and the Medic perk's own Bandage (mod_okrane_personal 0.6.3+, a separate
+// skill that uses up no bandages, once per turn)
+::RR.BandageSkills <- ["actives.bandage_ally", "actives.rf_medic_bandage"];
 ::RR.HooksMod.hook("scripts/skills/skill", function(q) {
 	q.use = @(__original) { function use( _targetTile, _forFree = false )
 	{
