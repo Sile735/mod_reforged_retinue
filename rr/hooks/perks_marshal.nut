@@ -34,9 +34,60 @@
 ::RR.FreedCaptives <- {
 	Chance = 20,		// % per camp cleared
 	PriceMult = 0.25,	// of the man's usual hiring price
-	Pending = false
-	// The captive's background is any the game can hire (::Const.CharacterBackgrounds), see rr_freed_captive_event
+	Pending = false,
+	Checked = false		// a captive this origin can recruit was found for the pending event
 };
+
+// Creates the captive in the temporary roster: a background the game can hire (::Const.CharacterBackgrounds) that
+// the campaign's origin also allows. The origin gets its say as in a town's hiring roster (settlement.updateRoster):
+// onUpdateDraftList may add backgrounds (Cultists), onUpdateHiringRoster removes the men it won't take
+// (Peasant Militia: lowborn only; also modded origins). Returns null when the origin allows none.
+::RR.FreedCaptives.createCaptive <- function()
+{
+	local roster = ::World.getTemporaryRoster();
+	local origin = ::World.Assets.getOrigin();
+	local backgrounds = clone ::Const.CharacterBackgrounds;
+	origin.onUpdateDraftList(backgrounds);
+	for (local i = backgrounds.len() - 1; i > 0; i--)
+	{
+		local j = ::Math.rand(0, i);
+		local b = backgrounds[i];
+		backgrounds[i] = backgrounds[j];
+		backgrounds[j] = b;
+	}
+
+	// Each background is tried once, in random order, until the origin keeps the man
+	foreach (background in backgrounds)
+	{
+		roster.clear();
+		local dude = roster.create("scripts/entity/tactical/player");
+		dude.setStartValuesEx([background]);
+		origin.onUpdateHiringRoster(roster);
+		foreach (bro in roster.getAll())
+		{
+			if (bro.getID() == dude.getID())
+				return dude;
+		}
+	}
+	roster.clear();
+	return null;
+}
+
+// The event only fires when the origin can recruit some captive at all (checked once per pending event)
+::RR.FreedCaptives.isPossible <- function()
+{
+	if (!this.Pending)
+		return false;
+	if (this.Checked)
+		return true;
+	local found = this.createCaptive() != null;
+	::World.getTemporaryRoster().clear();
+	if (found)
+		this.Checked = true;
+	else
+		this.Pending = false;
+	return found;
+}
 
 // Called after a won battle on the world map with the camps that were cleared (rr/goals/goals.nut)
 ::RR.FreedCaptives.onCampsCleared <- function( _count )
@@ -49,7 +100,10 @@
 	for (local i = 0; i < _count && !this.Pending; i++)
 	{
 		if (::Math.rand(1, 100) <= this.Chance)
+		{
 			this.Pending = true;
+			this.Checked = false;
+		}
 	}
 }
 

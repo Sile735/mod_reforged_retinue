@@ -40,7 +40,7 @@ Click a follower in your camp to open its screen: the perk tree, the story so fa
 
 Some perks add something new to the game:
 - **Loose Tongues** (Herald): when a paid tavern rumor names a place, **Grease a Palm** to have it marked on your map.
-- **Freed Captives** (Marshal): a cleared camp may hold a prisoner who joins for a quarter of his price.
+- **Freed Captives** (Marshal): a cleared camp may hold a prisoner who joins for a quarter of his price. He is always someone your origin could hire (Peasant Militia: lowborn only).
 - **Mobile Shop** (Fence): open the Taxidermist from the Fence's screen, wherever you are (needs the Beasts & Exploration DLC).
 - **Camp Kitchen** (Warden): while camped, grain is baked into bread and strange meat is salted into **Cured Meat**.
 - **Net Mender** (Armorer): reinforced nets come back after the fight. If you use the mod *Reusable Reinforced Nets*, that mod does this for everyone instead.
@@ -80,6 +80,7 @@ Each release also has a **`-testing`** zip for trying the followers out quickly:
 ## Changelog
 
 **0.2.9**
+- Freed Captives: the captive is always someone your origin could hire (Peasant Militia: lowborn only, also modded origins)
 - Fixed: the Medic perk's Bandage (Okrane's personal mod) counts toward the "Use 25 bandages in battle" goal again
 
 **0.2.8**

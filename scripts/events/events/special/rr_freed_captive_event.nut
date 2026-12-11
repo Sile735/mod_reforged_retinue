@@ -52,15 +52,22 @@ this.rr_freed_captive_event <- this.inherit("scripts/events/event", {
 
 	function isValid()
 	{
-		return ::RR.FreedCaptives.Pending;
+		return ::RR.FreedCaptives.isPossible();
 	}
 
 	function onPrepare()
 	{
 		::RR.FreedCaptives.Pending = false;
-		local backgrounds = ::Const.CharacterBackgrounds;
-		this.m.Dude = ::World.getTemporaryRoster().create("scripts/entity/tactical/player");
-		this.m.Dude.setStartValuesEx([backgrounds[::Math.rand(0, backgrounds.len() - 1)]]);
+		::RR.FreedCaptives.Checked = false;
+		// Only a background the campaign's origin can recruit (Peasant Militia: lowborn only); isValid made sure one exists
+		this.m.Dude = ::RR.FreedCaptives.createCaptive();
+		if (this.m.Dude == null)
+		{
+			::logWarning("Reforged Retinue: no captive the origin can recruit, using any background");
+			local backgrounds = ::Const.CharacterBackgrounds;
+			this.m.Dude = ::World.getTemporaryRoster().create("scripts/entity/tactical/player");
+			this.m.Dude.setStartValuesEx([backgrounds[::Math.rand(0, backgrounds.len() - 1)]]);
+		}
 		this.m.Dude.getBackground().m.RawDescription = "%name% was a captive in a camp your company cleared. Your Marshal paid what was owed for the man, and he swore to fight for the company in return.";
 		this.m.Dude.getBackground().buildDescription(true);
 		this.m.Dude.worsenMood(0.5, "Was held captive");
