@@ -48,6 +48,100 @@ Some perks add something new to the game:
 
 While **the Pathfinder** rides with you (his Trailblazer perk), a faint shadow on the world map marks how far your company can see. It shrinks at night and grows on hills and mountains. If you use the mod *Vision Radius*, that mod shows it instead.
 
+## Perks
+
+Every follower's 10 perks. The base ability is known from the start; the others cost 1 perk point each, and some need another perk first.
+
+#### The Pathfinder
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Trailblazer** | Base ability, always known | The company travels 5% faster on any terrain, and a faint shadow on the world map shows how far it can see. |
+| **Forced March** | Trailblazer | The company travels a further 15% faster on any terrain, 20% in total. |
+| **Old Roads** | Forced March and Sure-Footed | The company travels a further 5% faster on any terrain, 25% in total. |
+| **Sure-Footed** | None | No sickness or accidents from the terrain you cross. |
+| **Keen Eyes** | None | Your sight radius on the world map is 25% larger. |
+| **Owl Watch** | Keen Eyes | Night shrinks your sight radius only half as much. |
+| **Tracker** | Keen Eyes | Footprints reveal more: who left them and how many there were. |
+| **Surveyor** | None | Every location you discover on your own pays 100 to 400 crowns, more the farther it lies from towns. Legendary locations pay double. |
+| **Treasure Hunter** | Surveyor | The tooltip of a location in sight shows whether a named item waits inside. |
+| **Cartographer** | Surveyor | Locations are spotted from farther away. |
+
+#### The Marshal
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Word of Mouth** | Base ability, always known | One more recruit is available in every settlement. |
+| **Recruiting Drive** | Word of Mouth | One to three more recruits are available in every settlement, two to four in total. |
+| **Signing Bonus** | Word of Mouth | New recruits join in a good mood. |
+| **Good Eye** | None | Hiring costs 10% less and tryouts 50% less. |
+| **Eye for Talent** | Good Eye | A tryout also reveals a recruit's talents. |
+| **Tight Purse** | None | Daily wages are 15% lower. |
+| **Loyal Coin** | Tight Purse | Men are half as likely to desert and never demand more pay in events. |
+| **Bounty Board** | None | Every champion slain pays a bounty in crowns. |
+| **Big Game** | Bounty Board | Champions appear much more often. |
+| **Freed Captives** | Bounty Board | Clearing a camp sometimes frees a prisoner who offers to join the company for a small price. |
+
+#### The Armorer
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Hammer and Anvil** | Base ability, always known | Repairs are 33% faster. |
+| **Mending the Fallen** | Hammer and Anvil | Your men's gear is never lost: when a man falls, his armor, helmet, shield and weapon are always left behind, and a shield broken in battle can be picked up and mended afterwards. |
+| **Spare Parts** | Hammer and Anvil | Repairs use 10% fewer tools. |
+| **Field Salvage** | None | Recover tools from every armor you destroy in battle. |
+| **Salvager's Eye** | Field Salvage | Enemy armor and helmets are left behind more often after battle. |
+| **Arrow Gathering** | None | Recover part of the ammunition used in battle. |
+| **Packed Stores** | None | Carry 100 more medical supplies and 100 more tools. |
+| **Ammo Wagon** | Packed Stores | Carry 200 more ammunition. |
+| **Fair Appraisal** | None | Damaged items sell as if 20% more of them were intact, up to full value. |
+| **Net Mender** | Arrow Gathering | Reinforced nets come back: when an enemy caught in one dies, the net is left behind to be picked up. |
+
+#### The Herald
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Songs of Valor** | Base ability, always known | The company earns 5% more renown. |
+| **Famed Company** | Songs of Valor | The company earns a further 10% more renown, 15% in total. |
+| **Town Crier** | Songs of Valor | Contracts pay 10% more. Once a day, the first settlement you enter showers the company with 20 to 40 crowns: double in towns, triple in cities. |
+| **Battle Songs** | Famed Company | Each man has a 10% chance to start a battle Confident. |
+| **Loose Tongues** | None | Tavern rumors are more often useful. When a rumor names a place, you can grease a palm for the same price, and the place is marked on your map. |
+| **Informants** | Loose Tongues | Settlement tooltips show available contracts and situations, wherever you are. |
+| **Dangerous Work** | None | Harder contracts, with better pay, are offered more often. |
+| **Right of Way** | Dangerous Work | The Herald rides ahead and clears the road: caravans you escort travel twice as fast. |
+| **Diplomat** | None | Good relations decay slower and bad relations recover faster. |
+| **Courier** | Diplomat | Contracts for a noble house can be turned in at any settlement of that house. |
+
+#### The Fence
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Market Contacts** | Base ability, always known | One more trade good is for sale at every location that produces it. |
+| **Bulk Deals** | Market Contacts | One more trade good is for sale at every location that produces it, two in total. |
+| **Smuggler's Routes** | Market Contacts | Trade goods cost 10% less to buy. |
+| **Haggler** | None | Everything you sell fetches 5% more. |
+| **Thrifty Hands** | None | 25% chance that crafting does not use up a component. |
+| **Snake Oil** | Thrifty Hands | Unlocks the Snake Oil recipe at the taxidermist. |
+| **Caravan Watch** | None | Some caravans stay visible on the map at all times. |
+| **Efficient Harvesting** | None | Beasts leave their trophies behind more often. |
+| **Strong Stomachs** | Snake Oil | Potions sit better: half the sicknesses from drinking them pass, the rest are shorter, anatomist potions make men sick for half as long, and addiction comes slower. |
+| **Mobile Shop** | Efficient Harvesting | Craft at the taxidermist anywhere on the map, from the Fence's screen. |
+
+#### The Warden
+
+| Perk | Needs | Effect |
+|---|---|---|
+| **Hearty Meals** | Base ability, always known | Provisions last 2 days longer. |
+| **Field Rations** | Hearty Meals | Fewer sickness and food-poisoning events. |
+| **Field Dressing** | None | Hitpoints heal 33% faster. |
+| **Bandage Kits** | Field Dressing | Treating injuries uses 25% fewer medical supplies. While camped, one injury is treated every 2 hours. |
+| **Chirurgeon** | Field Dressing | Injuries heal a day sooner. |
+| **Not Today** | Chirurgeon | Men without a permanent injury are sure to survive an otherwise fatal blow. |
+| **Drillmaster** | None | Your men gain 40% more experience at level 1, 4% less at each further level. |
+| **Idle Hands** | None | Men in reserve never lose mood from sitting out battles. |
+| **Grief Counsel** | Idle Hands | Mood lost when a brother dies is halved. |
+| **Camp Kitchen** | Hearty Meals | While camped, every 2 hours a stack of grain is baked into bread and a stack of strange meat is salted into cured meat. |
+
 ## Camp
 
 - Each cart upgrade (Cart, Wagon, Big Wagon) adds **45** stash slots instead of 27. This replaces the mod *Better Cart and Quartermaster*.
@@ -73,11 +167,15 @@ The mod can be added to an existing campaign: followers already in your retinue 
 
 ### Testing version
 
-Each release also has a **`-testing`** zip for trying the followers out quickly: every **Look for Followers** finds someone, hiring costs **90% less**, **all five slots are open from day one**, and **every goal needs only 1** (one win completes "Win 30 battles"), so a campaign runs through every tier quickly. Buying a round and the one-search-a-day rule still apply. Install **either** the normal zip **or** the testing zip, never both.
+Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>.zip`) for trying the followers out quickly: every **Look for Followers** finds someone, hiring costs **90% less**, **all five slots are open from day one**, and **every goal needs only 1** (one win completes "Win 30 battles"), so a campaign runs through every tier quickly. Buying a round and the one-search-a-day rule still apply. Install **either** the normal zip **or** the testing zip, never both.
 
 ---
 
 ## Changelog
+
+**0.2.10**
+- The in-game update button (MSU) downloads the normal zip again, not the testing one. The testing zip is now named `mod_reforged_retinue_testing-<version>.zip`
+- README: the full perk list of every follower
 
 **0.2.9**
 - Freed Captives: the captive is always someone your origin could hire (Peasant Militia: lowborn only, also modded origins)

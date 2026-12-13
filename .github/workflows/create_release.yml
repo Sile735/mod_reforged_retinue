@@ -1,7 +1,7 @@
 # Builds the mod zips and attaches them to a GitHub release.
 # Runs when a release is published (tag = version, e.g. 0.6.0) or manually from the Actions tab.
 #  - mod_reforged_retinue-<tag>.zip: the mod
-#  - mod_reforged_retinue-<tag>-testing.zip: the mod plus the testing add-on from testing/ (followers always found,
+#  - mod_reforged_retinue_testing-<tag>.zip: the mod plus the testing add-on from testing/ (followers always found,
 #    hiring 90% cheaper, all slots open at 0 renown, every goal needs 1). Install one of the two, never both.
 name: Create Release Zip
 
@@ -24,14 +24,16 @@ jobs:
           # The zip root must contain scripts/ etc. directly, exactly as in the game's data folder.
           # Development-only files are left out: git files, the BBBuilder cache, the testing add-on, the brush sources.
           zip -r "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" . -x '*.git*' '.bbbuilder/*' '.editorconfig' '*.sublime-*' 'testing/*' 'unpacked_brushes/*'
-          # Testing build: the same zip plus the contents of testing/ at the zip root
-          cp "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" "mod_reforged_retinue-${{ github.event.release.tag_name }}-testing.zip"
-          (cd testing && zip -r "../mod_reforged_retinue-${{ github.event.release.tag_name }}-testing.zip" .)
+          # Testing build: the same zip plus the contents of testing/ at the zip root.
+          # Named "mod_reforged_retinue_testing-<tag>" so it sorts AFTER the normal zip: GitHub lists release assets by
+          # name, and MSU's in-game updater downloads the first one (assets[0]).
+          cp "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip" "mod_reforged_retinue_testing-${{ github.event.release.tag_name }}.zip"
+          (cd testing && zip -r "../mod_reforged_retinue_testing-${{ github.event.release.tag_name }}.zip" .)
 
       - name: Upload to Release
         uses: ncipollo/release-action@v1.12.0
         with:
-          artifacts: "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip,mod_reforged_retinue-${{ github.event.release.tag_name }}-testing.zip"
+          artifacts: "mod_reforged_retinue-${{ github.event.release.tag_name }}.zip,mod_reforged_retinue_testing-${{ github.event.release.tag_name }}.zip"
           token: ${{ secrets.GITHUB_TOKEN }}
           allowUpdates: true
           # Only attach the zips: without these, updating the release replaces its notes and title with empty ones
