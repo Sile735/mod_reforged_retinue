@@ -19,7 +19,7 @@
 	["follower.rr_steward"] = {
 		word_of_mouth = { X = 260, Y = 230, Icon = "asset_brothers" },
 		recruiting_drive = { X = 380, Y = 150, Icon = "plus" },
-		signing_bonus = { X = 330, Y = 360, Icon = "mood_07" },
+		word_gets_around = { X = 330, Y = 360, Icon = "melee_skill" },
 		good_eye = { X = 90, Y = 140, Icon = "hitchance" },
 		eye_for_talent = { X = 240, Y = 60, Icon = "talent_3" },
 		tight_purse = { X = 90, Y = 300, Icon = "asset_daily_money" },

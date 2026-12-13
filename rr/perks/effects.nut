@@ -44,7 +44,7 @@
 	if (_f.hasPerk("tight_purse")) _assets.m.DailyWageMult *= 0.85;
 	if (_f.hasPerk("big_game")) _assets.m.ChampionChanceAdditional = 3;
 	// loyal_coin and bounty_board: rr/compat.nut (follower.paymaster, follower.bounty_hunter)
-	// signing_bonus, eye_for_talent, freed_captives: rr/hooks/perks_marshal.nut
+	// word_gets_around, eye_for_talent, freed_captives: rr/hooks/perks_marshal.nut
 }
 
 ::RR.PerkEffects["follower.rr_armorer"] <- function( _f, _assets )
@@ -53,7 +53,7 @@
 	if (_f.hasPerk("mending_the_fallen")) _assets.m.IsBlacksmithed = true;
 	if (_f.hasPerk("field_salvage")) _assets.m.IsRecoveringArmor = true;
 	if (_f.hasPerk("arrow_gathering")) _assets.m.IsRecoveringAmmo = true;
-	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.9;
+	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.8;
 	// salvagers_eye, fair_appraisal, net_mender: rr/hooks/perks_armorer.nut
 	// Twice the base game's Quartermaster, as in Better Cart and Quartermaster (integrated into this mod)
 	if (_f.hasPerk("packed_stores"))

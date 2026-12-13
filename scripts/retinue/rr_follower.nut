@@ -393,6 +393,8 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 		this.resetState();
 		foreach (id in _t.Owned)
 		{
+			if (id in ::RR.RenamedPerks)			// perks replaced in a later version carry over
+				id = ::RR.RenamedPerks[id];
 			if (this.getPerkDef(id) != null)		// perks removed in a later version are dropped
 				this.m.Owned[id] <- true;
 		}

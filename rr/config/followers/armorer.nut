@@ -13,7 +13,7 @@
 		{ ID = "mending_the_fallen", Name = "Mending the Fallen", Flavor = "Torn mail, split shields, dented helms. Nothing is beyond saving.", Needs = ["hammer_and_anvil"],
 			Description = "Your men's gear is never lost: when a man falls, his armor, helmet, shield and weapon are always left behind, and a shield broken in battle can be picked up and mended afterwards." },
 		{ ID = "spare_parts", Name = "Spare Parts", Flavor = "Every rivet saved is a rivet you won't have to buy.", Needs = ["hammer_and_anvil"],
-			Description = "Repairs use 10% fewer tools." },
+			Description = "Repairs use 20% fewer tools." },
 		{ ID = "field_salvage", Name = "Field Salvage", Flavor = "What the enemy wore yesterday patches your armor today.", Needs = [],
 			Description = "Recover tools from every armor you destroy in battle." },
 		{ ID = "salvagers_eye", Name = "Salvager's Eye", Flavor = "Even ruined armor holds a good plate or two, for those who look.", Needs = ["field_salvage"],

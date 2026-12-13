@@ -168,7 +168,6 @@ local snapshot = function( _stash )
 			::RR.Goals.progress("hire_men");
 			if (stewardServes)
 				bro.getFlags().set("RR_StewardHire", true);
-			::RR.onRecruitHired(bro);
 		}
 		return ret;
 	}}.onHireRosterEntry;

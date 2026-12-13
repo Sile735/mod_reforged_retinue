@@ -73,7 +73,7 @@ Every follower's 10 perks. The base ability is known from the start; the others 
 |---|---|---|
 | **Word of Mouth** | Base ability, always known | One more recruit is available in every settlement. |
 | **Recruiting Drive** | Word of Mouth | One to three more recruits are available in every settlement, two to four in total. |
-| **Signing Bonus** | Word of Mouth | New recruits join in a good mood. |
+| **Word Gets Around** | Word of Mouth | Fighting men seek you out twice as often, and every town offers at least one. |
 | **Good Eye** | None | Hiring costs 10% less and tryouts 50% less. |
 | **Eye for Talent** | Good Eye | A tryout also reveals a recruit's talents. |
 | **Tight Purse** | None | Daily wages are 15% lower. |
@@ -88,7 +88,7 @@ Every follower's 10 perks. The base ability is known from the start; the others 
 |---|---|---|
 | **Hammer and Anvil** | Base ability, always known | Repairs are 33% faster. |
 | **Mending the Fallen** | Hammer and Anvil | Your men's gear is never lost: when a man falls, his armor, helmet, shield and weapon are always left behind, and a shield broken in battle can be picked up and mended afterwards. |
-| **Spare Parts** | Hammer and Anvil | Repairs use 10% fewer tools. |
+| **Spare Parts** | Hammer and Anvil | Repairs use 20% fewer tools. |
 | **Field Salvage** | None | Recover tools from every armor you destroy in battle. |
 | **Salvager's Eye** | Field Salvage | Enemy armor and helmets are left behind more often after battle. |
 | **Arrow Gathering** | None | Recover part of the ammunition used in battle. |
@@ -172,6 +172,10 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 ---
 
 ## Changelog
+
+**0.2.12**
+- Marshal: **Signing Bonus** is replaced by **Word Gets Around**: fighting men seek you out twice as often, and every town offers at least one. It respects your origin's recruit rules. Saves that had Signing Bonus get Word Gets Around
+- Armorer: Spare Parts saves 20% of tools again (was 10%)
 
 **0.2.11**
 - Goals are now called **Ambitions**

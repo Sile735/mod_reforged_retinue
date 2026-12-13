@@ -136,4 +136,3 @@
 	}
 }
 
-// ::RR.onRecruitHired (a recruit joined the company): rr/hooks/perks_marshal.nut
