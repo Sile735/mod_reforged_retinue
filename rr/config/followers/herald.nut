@@ -47,7 +47,8 @@
 		],
 		[
 			{ ID = "very_friendly", Text = "Reach Very Friendly with a noble house or city state", Max = 1 },
-			{ ID = "slave_uprisings", Text = "Quell 5 slave uprisings in the south", Max = 5 },
+			{ ID = "slave_uprisings", Text = "Quell a slave uprising in the south", Max = 1 },
+			{ ID = "arena_veterans", Text = "Have 3 Arena Veterans (12 arena wins each)", Max = 3 },
 		],
 		[
 			{ ID = "every_house", Text = "Complete a contract for every noble house", Max = 3 },

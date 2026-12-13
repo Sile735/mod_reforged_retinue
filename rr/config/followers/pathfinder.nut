@@ -51,8 +51,8 @@
 			{ ID = "beast_wins_total", Text = "Win 25 battles against beasts in total", Max = 25 },
 		],
 		[
-			{ ID = "discover_greenskin_more", Text = "Discover 10 more locations belonging to orcs and goblins", Max = 10, After = "discover_greenskin" },
-			{ ID = "landscapes_all", Text = "Win battles in every landscape", Max = 8 },
+			{ ID = "discover_barbarian", Text = "Discover 10 locations belonging to barbarians", Max = 10 },
+			{ ID = "discover_barrowkin", Text = "Discover 5 locations belonging to the Barrowkin", Max = 5 },
 		],
 		[
 			{ ID = "find_ship_wreck", Text = "Find the Curious Ship Wreck", Max = 1 },

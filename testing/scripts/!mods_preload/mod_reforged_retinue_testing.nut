@@ -7,7 +7,7 @@
 ::RRTesting <- {
 	ID = "mod_reforged_retinue_testing",
 	Name = "Reforged Retinue (Testing)",
-	Version = "0.2.10"
+	Version = "0.2.11"
 };
 
 ::RRTesting.HooksMod <- ::Hooks.register(::RRTesting.ID, ::RRTesting.Version, ::RRTesting.Name);
@@ -28,5 +28,5 @@
 	::RR.Const.SlotRenown = [0, 0, 0, 0, 0];
 	::RR.Const.PlaytestGoals = true;
 
-	::logInfo("Reforged Retinue (Testing): 100% follower searches, hiring -90%, all slots open, every goal needs 1");
+	::logInfo("Reforged Retinue (Testing): 100% follower searches, hiring -90%, all slots open, every ambition needs 1");
 });

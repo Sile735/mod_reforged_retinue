@@ -42,6 +42,9 @@ this.rr_follower_news_event <- this.inherit("scripts/events/event", {
 					this.List.push({ id = 10, icon = "ui/icons/special.png", text = follower.getOrigin().Name + " joins the company as an Apprentice " + follower.getName().slice(4) + "." });
 					return;
 				}
+				// The ambitions of the finished step, one line each, then the perk point they earned
+				foreach (i, goal in follower.getDef().Steps[news.Step])
+					this.List.push({ id = 20 + i, icon = "ui/icons/papers.png", text = "Ambition fulfilled: " + goal.Text });
 				this.List.push({ id = 10, icon = "ui/icons/special.png", text = "[color=" + ::Const.UI.Color.PositiveValue + "]+1[/color] perk point. Visit the retinue to spend it." });
 				if (news.IsTierUp)
 				{
@@ -82,7 +85,7 @@ this.rr_follower_news_event <- this.inherit("scripts/events/event", {
 		else
 		{
 			this.m.Title = follower.getName();
-			screen.Text = "[img]gfx/ui/events/event_15.png[/img]" + origin.Name + " has a task to report done: "
+			screen.Text = "[img]gfx/ui/events/event_15.png[/img]" + origin.Name + " has fulfilled " + ["an ambition", "an ambition", "two ambitions", "three ambitions"][::Math.min(3, follower.getDef().Steps[this.m.News.Step].len())] + ": "
 				+ ::RR.describeStep(follower, this.m.News.Step) + ".";
 		}
 	}

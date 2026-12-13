@@ -231,12 +231,15 @@
 	this.reach("own_heavy_armor", heavy);
 }
 
-// Men with a weapon mastery perk
+// Men with a weapon mastery perk; Arena Veterans (the base game's top arena trait, 12 arena wins)
 ::RR.Goals.checkRoster <- function()
 {
 	local masteries = 0;
+	local arenaVeterans = 0;
 	foreach (bro in ::World.getPlayerRoster().getAll())
 	{
+		if (bro.getSkills().hasSkill("trait.arena_veteran"))
+			arenaVeterans++;
 		foreach (skill in bro.getSkills().m.Skills)
 		{
 			if (!skill.isGarbage() && skill.getID().find("perk.mastery.") == 0)
@@ -247,4 +250,5 @@
 		}
 	}
 	this.reach("weapon_masteries", masteries);
+	this.reach("arena_veterans", arenaVeterans);
 }

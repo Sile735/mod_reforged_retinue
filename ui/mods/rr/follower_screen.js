@@ -165,7 +165,7 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	var doneSteps = 0;
 	for (var s = 0; s < _data.Steps.length; ++s)
 		if (_data.Steps[s].Done) doneSteps++;
-	goalsBox.append($('<div class="rr-box-title title-font-normal font-bold font-color-title">Goals <span class="rr-box-count text-font-small">' + doneSteps + ' of ' + _data.Steps.length + ' steps</span></div>'));
+	goalsBox.append($('<div class="rr-box-title title-font-normal font-bold font-color-title">Ambitions <span class="rr-box-count text-font-small">' + doneSteps + ' of ' + _data.Steps.length + ' steps</span></div>'));
 	var goalsListHolder = $('<div class="rr-list-holder"/>');
 	goalsBox.append(goalsListHolder);
 	var goalsList = goalsListHolder.createList(2.0, null, true).findListScrollContainer();
@@ -250,7 +250,7 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 				if (perk.CanLearn)
 					html += '<div class="rr-tip-act text-font-small">Click to learn (1 perk point)</div>';
 				else if (!perk.Owned && self.mRRData.FreePoints <= 0)
-					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Finish a goal to earn one.</div>';
+					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Fulfil ambitions to earn one.</div>';
 				tip.html(html);
 				// Show the tip beside the perk, on whichever side has room
 				var left = perk.X < 420 ? perk.X + 40 : perk.X - 330;

@@ -1,6 +1,6 @@
 # Reforged Retinue
 
-A **Battle Brothers** mod for **[Reforged](https://github.com/Battle-Modders/mod-reforged)** that replaces the 18 base-game followers with **6 followers who grow with your company**. Each one has a story, a perk tree and goals to work towards, from Apprentice to Legendary.
+A **Battle Brothers** mod for **[Reforged](https://github.com/Battle-Modders/mod-reforged)** that replaces the 18 base-game followers with **6 followers who grow with your company**. Each one has a story, a perk tree and ambitions to work towards, from Apprentice to Legendary.
 
 ---
 
@@ -29,14 +29,14 @@ You still have **5 retinue slots**, so one follower is always left out.
 - Every follower in a slot draws a daily wage and eats: Pathfinder and Fence 22 crowns, Warden 20, Armorer and Marshal 19, Herald 18; food from 1.5 (Pathfinder, Herald) to 3 (Armorer) a day. Hover a follower or look at the hiring screen to see it.
 - A follower you dismiss keeps everything it has learned and comes back where it left off.
 
-## Growing: goals, perk points, tiers
+## Growing: ambitions, perk points, tiers
 
 - Every follower has **10 perks**: a base ability it always has, and 9 to learn. Some perks need another one first.
-- Perks cost **perk points**. A follower earns them by finishing **goals**, grouped in 9 steps (for the Pathfinder: discover locations, win battles against beasts, find the Curious Ship Wreck, clear a legendary location...). Each finished step gives 1 perk point. Goals only count while the follower is in a slot.
+- Perks cost **perk points**. A follower earns them by fulfilling **ambitions**, grouped in 9 steps (for the Pathfinder: discover locations, win battles against beasts, find the Curious Ship Wreck, clear a legendary location...). Each finished step gives 1 perk point. Ambitions only count while the follower is in a slot.
 - Points earned raise the follower's **tier**: Apprentice, Journeyman (2 points), Expert (4), Master (6), Legendary (9).
 - Each follower has **three possible stories**; your campaign decides which one you get. A new chapter is told every time the follower reaches a new tier.
 
-Click a follower in your camp to open its screen: the perk tree, the story so far, the goals and your perk points.
+Click a follower in your camp to open its screen: the perk tree, the story so far, the ambitions and your perk points.
 
 Some perks add something new to the game:
 - **Loose Tongues** (Herald): when a paid tavern rumor names a place, **Grease a Palm** to have it marked on your map.
@@ -167,11 +167,17 @@ The mod can be added to an existing campaign: followers already in your retinue 
 
 ### Testing version
 
-Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>.zip`) for trying the followers out quickly: every **Look for Followers** finds someone, hiring costs **90% less**, **all five slots are open from day one**, and **every goal needs only 1** (one win completes "Win 30 battles"), so a campaign runs through every tier quickly. Buying a round and the one-search-a-day rule still apply. Install **either** the normal zip **or** the testing zip, never both.
+Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>.zip`) for trying the followers out quickly: every **Look for Followers** finds someone, hiring costs **90% less**, **all five slots are open from day one**, and **every ambition needs only 1** (one win completes "Win 30 battles"), so a campaign runs through every tier quickly. Buying a round and the one-search-a-day rule still apply. Install **either** the normal zip **or** the testing zip, never both.
 
 ---
 
 ## Changelog
+
+**0.2.11**
+- Goals are now called **Ambitions**
+- The retinue news for a perk point lists the ambitions that earned it, also when the follower reaches a new tier
+- Pathfinder, step 6: *Discover 10 locations belonging to barbarians* and *Discover 5 locations belonging to the Barrowkin* (were 10 more greenskin locations and battles in every landscape)
+- Herald, step 5: *Quell a slave uprising* (was 5), and new: *Have 3 Arena Veterans* (12 arena wins each)
 
 **0.2.10**
 - The in-game update button (MSU) downloads the normal zip again, not the testing one. The testing zip is now named `mod_reforged_retinue_testing-<version>.zip`

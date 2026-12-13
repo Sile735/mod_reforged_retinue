@@ -14,14 +14,15 @@
 		goals.progress("discover_any");
 		goals.progress("discover_total");
 		if (goals.isGreenskin(type))
-		{
 			goals.progress("discover_greenskin");
-			goals.progress("discover_greenskin_more");
-		}
 		if (goals.isUndead(type))
 			goals.progress("discover_undead");
 		if (type == ::Const.FactionType.OrientalBandits)
 			goals.progress("discover_nomad");
+		if (type == ::Const.FactionType.Barbarians)
+			goals.progress("discover_barbarian");
+		if (goals.isBarrowkin(type))
+			goals.progress("discover_barrowkin");
 
 		if (this.isLocationType(::Const.World.LocationType.Unique))
 		{
@@ -79,6 +80,8 @@
 		}
 		if (type == "contract.slave_uprising")
 			goals.progress("slave_uprisings");
+		if (type == "contract.arena" || type == "contract.arena_tournament")
+			goals.checkRoster();	// a man may have just become an Arena Veteran
 		if (type == "contract.escort_caravan")
 			goals.progress("escort_caravans");
 		if (threeSkulls)

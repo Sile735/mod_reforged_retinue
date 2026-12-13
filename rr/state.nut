@@ -113,7 +113,7 @@
 		parts.push(goal.Text.slice(0, 1).tolower() + goal.Text.slice(1));
 	local ret = parts[0];
 	for (local i = 1; i < parts.len(); i++)
-		ret += " and " + parts[i];
+		ret += (i == parts.len() - 1 ? " and " : ", ") + parts[i];
 	return ret;
 }
 
