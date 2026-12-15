@@ -119,7 +119,7 @@ Every follower's 10 perks. The base ability is known from the start; the others 
 | **Market Contacts** | Base ability, always known | One more trade good is for sale at every location that produces it. |
 | **Bulk Deals** | Market Contacts | One more trade good is for sale at every location that produces it, two in total. |
 | **Smuggler's Routes** | Market Contacts | Trade goods cost 10% less to buy. |
-| **Haggler** | None | Everything you sell fetches 5% more. |
+| **Haggler** | None | Everything you sell fetches 10% more. |
 | **Thrifty Hands** | None | 25% chance that crafting does not use up a component. |
 | **Snake Oil** | Thrifty Hands | Unlocks the Snake Oil recipe at the taxidermist. |
 | **Caravan Watch** | None | Some caravans stay visible on the map at all times. |
@@ -172,6 +172,9 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 ---
 
 ## Changelog
+
+**0.2.13**
+- Fence: Haggler now gives 10% more for everything you sell (was 5%)
 
 **0.2.12**
 - Marshal: **Signing Bonus** is replaced by **Word Gets Around**: fighting men seek you out twice as often, and every town offers at least one. It respects your origin's recruit rules. Saves that had Signing Bonus get Word Gets Around

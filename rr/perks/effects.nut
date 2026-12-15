@@ -88,7 +88,7 @@
 {
 	if (_f.hasPerk("caravan_watch")) _assets.m.IsBrigand = true;
 	if (_f.hasPerk("smugglers_routes")) _assets.m.BuyPriceTradeMult *= 0.9;
-	if (_f.hasPerk("haggler")) _assets.m.SellPriceMult *= 1.05;
+	if (_f.hasPerk("haggler")) _assets.m.SellPriceMult *= 1.1;
 	// Beasts roll their trophies a second time (the base game's Beast Hunters origin has 50)
 	if (_f.hasPerk("efficient_harvesting")) _assets.m.ExtraLootChance += 33;
 	// market_contacts, thrifty_hands, snake_oil: rr/compat.nut (follower.trader, follower.alchemist)

@@ -15,7 +15,7 @@
 		{ ID = "smugglers_routes", Name = "Smuggler's Routes", Flavor = "Tolls are for honest merchants.", Needs = ["market_contacts"],
 			Description = "Trade goods cost 10% less to buy." },
 		{ ID = "haggler", Name = "Haggler", Flavor = "Never accept the first offer. Or the second.", Needs = [],
-			Description = "Everything you sell fetches 5% more." },
+			Description = "Everything you sell fetches 10% more." },
 		{ ID = "thrifty_hands", Name = "Thrifty Hands", Flavor = "Waste nothing. The scraps add up.", Needs = [],
 			Description = "25% chance that crafting does not use up a component." },
 		{ ID = "snake_oil", Name = "Snake Oil", Flavor = "Cures what ails you, or at least helps you forget it.", Needs = ["thrifty_hands"],
