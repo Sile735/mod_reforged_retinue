@@ -179,6 +179,10 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 
 ## Changelog
 
+**0.2.14**
+- Pathfinder: places that Cartographer spots beyond your sight radius now show on the map instead of staying under the fog. Places already found this way appear when you load your save
+- Herald: the same for places revealed with Grease a Palm
+
 **0.2.13**
 - Fence: Haggler now gives 10% more for everything you sell (was 5%)
 

@@ -47,7 +47,40 @@
 		if (::RR.CartographerActive && this.m.IsAlive && !this.isLocationType(::Const.World.LocationType.Settlement))
 			this.setVisibility(this.m.VisibilityMult * ::Const.World.TerrainTypeVisibilityMult[this.getTile().Type] * ::RR.CartographerVisibility);
 	}}.onUpdate;
+
+	// ... and that can be beyond the company's sight radius, where the map is still covered: clear the fog there too
+	q.m.RR_IsUncovered <- false;
+	q.onDiscovered = @(__original) { function onDiscovered()
+	{
+		__original();
+		if (!::RR.CartographerActive)
+			return;
+		local player = ::World.State.getPlayer();
+		// Slightly less than the full radius, so a place on the very edge isn't left half covered
+		if (player != null && ::RR.getDistance(this, player) > player.getVisionRadius() * 0.9)
+			::RR.uncoverLocation(this);
+	}}.onDiscovered;
 });
+
+// Clears the fog around a location so that it shows on the map, as the base game does for the places its contracts
+// and events reveal. Towns and their surroundings are left alone: they count as discovered from the start.
+::RR.uncoverLocation <- function( _location )
+{
+	if (_location.isLocationType(::Const.World.LocationType.Settlement) || _location.isLocationType(::Const.World.LocationType.AttachedLocation))
+		return;
+	_location.m.RR_IsUncovered = true;
+	::World.uncoverFogOfWar(_location.getTile().Pos, 400.0);
+}
+
+// Discovered locations that are still under the fog (found before 0.2.14)
+::RR.uncoverDiscoveredLocations <- function()
+{
+	foreach (location in ::World.EntityManager.getLocations())
+	{
+		if (!location.m.RR_IsUncovered && location.isAlive() && location.isDiscovered() && !location.getTile().IsDiscovered)
+			::RR.uncoverLocation(location);
+	}
+}
 
 // Treasure Hunter's tooltip line for a location, or null when it doesn't apply
 ::RR.getTreasureHint <- function( _location )
@@ -88,9 +121,15 @@
 // doesn't update every frame
 ::RR.HooksMod.hook("scripts/entity/world/player_party", function(q) {
 	q.m.RR_CartographerNextCheck <- 0.0;
+	q.m.RR_FogNextCheck <- 0.0;
 	q.onUpdate = @(__original) { function onUpdate()
 	{
 		__original();
+		if (::Time.getRealTimeF() >= this.m.RR_FogNextCheck)
+		{
+			this.m.RR_FogNextCheck = ::Time.getRealTimeF() + 5.0;
+			::RR.uncoverDiscoveredLocations();
+		}
 		if (!::RR.CartographerActive)
 			return;
 		local now = ::Time.getRealTimeF();

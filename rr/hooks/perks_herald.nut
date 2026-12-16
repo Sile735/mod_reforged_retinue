@@ -79,6 +79,7 @@
 		this.m.RR_Questionable = null;
 		location.getFlags().set("RR_Rumored", true);
 		location.setDiscovered(true);
+		::RR.uncoverLocation(location);
 		::RR.updateRumorMark(location);
 		return "Location on the map revealed.";
 	}
