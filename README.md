@@ -19,6 +19,9 @@ Each follower takes over the jobs of three base-game followers.
 
 You still have **5 retinue slots**, so one follower is always left out.
 
+<img width="2044" height="1347" alt="image" src="https://github.com/user-attachments/assets/e0216a48-2cde-45e3-8f96-f72e48efcac0" />
+
+
 ## Finding and hiring followers
 
 - Every follower starts **unknown**. You meet them in **taverns**: buy your men a round, and once the place is lively enough the **Look for Followers** button opens. Searching may turn up someone willing to join.
