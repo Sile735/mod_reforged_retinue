@@ -41,6 +41,9 @@ You still have **5 retinue slots**, so one follower is always left out.
 
 Click a follower in your camp to open its screen: the perk tree, the story so far, the ambitions and your perk points.
 
+<img width="1550" height="1158" alt="image" src="https://github.com/user-attachments/assets/297df87b-9770-48dc-abfe-b995aa71f0a0" />
+
+
 Some perks add something new to the game:
 - **Loose Tongues** (Herald): when a paid tavern rumor names a place, **Grease a Palm** to have it marked on your map.
 - **Freed Captives** (Marshal): a cleared camp may hold a prisoner who joins for a quarter of his price. He is always someone your origin could hire (Peasant Militia: lowborn only).
