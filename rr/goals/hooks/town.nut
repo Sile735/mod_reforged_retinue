@@ -62,7 +62,8 @@ local snapshot = function( _stash )
 					goals.progress("tools_bought", -crowns);
 					goals.progress("tools_bought_total", -crowns);
 				}
-				if (isAlchemist && item.isItemType(::Const.Items.ItemType.Accessory))
+				// Potions are drinkables (Usable); antidotes and poisons are accessories
+				if (isAlchemist && (item.isItemType(::Const.Items.ItemType.Usable) || item.isItemType(::Const.Items.ItemType.Accessory)))
 					goals.progress("buy_potions");
 				if (item.isItemType(::Const.Items.ItemType.Food))
 					goals.remember("food_kinds", item.getID(), ["buy_food_kinds"]);
