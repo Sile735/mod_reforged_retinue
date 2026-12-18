@@ -42,6 +42,22 @@
 	}}.onCombatFinished;
 });
 
+// Some legendary locations start their battle from an event (Artifact Reliquary, Abandoned Village, Sunken Library, Icy
+// Cave). The game leaves those out of PartiesInCombat, so the hook above never sees them. A win is reported to the event
+// here. OnEnter is checked because the last location entered may be an old one when some other event starts a battle.
+::RR.HooksMod.hook("scripts/events/event_manager", function(q) {
+	q.onCombatVictory = @(__original) { function onCombatVictory( _combatID )
+	{
+		local event = this.m.VictoryScreen != null ? this.m.ActiveEvent : null;
+		__original(_combatID);
+		if (event == null)
+			return;
+		local location = ::World.State.getLastLocation();
+		if (location != null && location.isLocationType(::Const.World.LocationType.Unique) && location.m.OnEnter == event.getID())
+			::RR.Goals.progress("clear_legendary");
+	}}.onCombatVictory;
+});
+
 ::RR.HooksMod.hook("scripts/states/tactical_state", function(q) {
 	// A new battle: reset the counters
 	q.onInit = @(__original) { function onInit()

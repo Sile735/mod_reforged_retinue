@@ -213,11 +213,13 @@
 	foreach (bro in ::World.getPlayerRoster().getAll())
 		items.extend(bro.getItems().getAllItems());
 
-	local legendary = 0, named = 0, heavy = 0;
+	local legendary = 0, named = 0, heavy = 0, reliquary = false;
 	foreach (item in items)
 	{
 		if (item == null)
 			continue;
+		if (item.getID() == "weapon.miasma_flail")
+			reliquary = true;
 		// Legendary items count, except ammunition and the Fangshire helm every campaign starts with
 		if (item.isItemType(::Const.Items.ItemType.Legendary) && !item.isItemType(::Const.Items.ItemType.Ammo) && item.getID() != "armor.head.fangshire")
 			legendary++;
@@ -229,6 +231,9 @@
 	this.reach("own_legendary", legendary);
 	this.reach("own_named", named);
 	this.reach("own_heavy_armor", heavy);
+	// Cleared before 0.2.17, when these battles didn't count: the Miasma Flail is only won at the Artifact Reliquary
+	if (reliquary || ::World.Flags.get("IsLorekeeperDefeated"))
+		this.reach("clear_legendary", 1);
 }
 
 // Men with a weapon mastery perk; Arena Veterans (the base game's top arena trait, 12 arena wins)

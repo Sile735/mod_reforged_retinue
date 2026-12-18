@@ -179,6 +179,9 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 
 ## Changelog
 
+**0.2.17**
+- Pathfinder: "Clear 1 legendary location" now also counts the Artifact Reliquary, the Abandoned Village, the Sunken Library and the Icy Cave. Their battles start from an event and were missed before. If you already cleared the Reliquary (and still have its flail) or the Library, you get the credit within a day
+
 **0.2.16**
 - Marshal: with Eye for Talent, a recruit can be dismissed from the town's hire screen after his tryout
 
