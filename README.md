@@ -50,7 +50,7 @@ Some perks add something new to the game:
 - **Mobile Shop** (Fence): open the Taxidermist from the Fence's screen, wherever you are (needs the Beasts & Exploration DLC).
 - **Camp Kitchen** (Warden): while camped, grain is baked into bread and strange meat is salted into **Cured Meat**.
 - **Net Mender** (Armorer): reinforced nets come back after the fight. If you use the mod *Reusable Reinforced Nets*, that mod does this for everyone instead.
-- **Eye for Talent** (Marshal): a tryout in town shows the recruit's talents. If another mod already shows them, its display is kept.
+- **Eye for Talent** (Marshal): a tryout in town shows the recruit's talents, and you can dismiss him if you don't like what you see. If another mod already shows them, its display is kept.
 
 While **the Pathfinder** rides with you (his Trailblazer perk), a faint shadow on the world map marks how far your company can see. It shrinks at night and grows on hills and mountains. If you use the mod *Vision Radius*, that mod shows it instead.
 
@@ -178,6 +178,9 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 ---
 
 ## Changelog
+
+**0.2.16**
+- Marshal: with Eye for Talent, a recruit can be dismissed from the town's hire screen after his tryout
 
 **0.2.15**
 - Fence: "Buy 10 potions from alchemists" now counts every potion. Before, only antidotes and poisons counted

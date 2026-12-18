@@ -229,6 +229,32 @@
 	}}.convertEntityHireInformationToUIData;
 });
 
+// Eye for Talent: a recruit who has been tried out can also be sent away from the hire screen (the Dismiss button,
+// ui/mods/rr/hire.js). He leaves the town's recruits just as a hired one does, without joining and without any cost.
+::RR.HooksMod.hook("scripts/ui/screens/world/modules/world_town_screen/town_hire_dialog_module", function(q) {
+	q.onRRDismissRosterEntry <- { function onRRDismissRosterEntry( _entityID )
+	{
+		local entry = this.findEntityWithinRoster(_entityID);
+		if (entry == null || !entry.isTryoutDone() || !::RR.hasPerk("follower.rr_steward", "eye_for_talent"))
+		{
+			return {
+				Result = ::Const.UI.Error.RosterEntryNotFound,
+				Assets = null
+			};
+		}
+
+		local roster = ::World.getRoster(this.m.RosterID);
+		roster.remove(entry);
+		if (roster.getSize() == 0)
+			this.m.Parent.getMainDialogModule().reload();	// nobody left to hire: the town shows it, as after a hire
+
+		return {
+			Result = 0,
+			Assets = this.m.Parent.queryAssetsInformation()
+		};
+	}}.onRRDismissRosterEntry;
+});
+
 // ----- Freed Captives -----
 // Clearing a camp sometimes frees a prisoner who offers to join for a small price: the event
 // scripts/events/events/special/rr_freed_captive_event.nut fires right after the battle.

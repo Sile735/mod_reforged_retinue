@@ -122,3 +122,83 @@ WorldTownScreenHireDialogModule.prototype.updateDetailsPanel = function (_elemen
 		console.error('Reforged Retinue (Eye for Talent): ' + e);
 	}
 };
+
+// ----- Eye for Talent: send a recruit away after his tryout -----
+// A Dismiss button in the place of "Try out", which the game hides once the tryout is done. Shown on the same terms as
+// the talents above (RR_Talents is only sent with the perk and after a tryout).
+// It ignores clicks for a moment after it appears: it comes up right under the cursor that just clicked "Try out", and
+// the next recruit's comes up right after a dismissal, so a double click would send a man away by accident.
+var rrDismissDelay = 500;
+
+var rrTownHireCreateDIV = WorldTownScreenHireDialogModule.prototype.createDIV;
+WorldTownScreenHireDialogModule.prototype.createDIV = function (_parentDiv)
+{
+	rrTownHireCreateDIV.call(this, _parentDiv);
+	this.mRRDismissLayout = null;
+	this.mRRDismissShownAt = 0;
+	if (this.mDetailsPanel.DismissButton)
+		return;	// another mod already has one
+
+	var self = this;
+	var layout = $('<div class="l-tryout-button"/>');	// same place and size as "Try out"
+	this.mDetailsPanel.Container.find('.is-button-container').append(layout);
+	layout.createTextButton("Dismiss", function ()
+	{
+		if (self.mSelectedEntry === null || new Date().getTime() - self.mRRDismissShownAt < rrDismissDelay)
+			return;
+		self.rrDismissRosterEntry(self.mSelectedEntry.data('entry').ID);
+	}, '', 1);
+	layout.hide();
+	this.mRRDismissLayout = layout;
+};
+
+var rrTownHireDestroyDIV = WorldTownScreenHireDialogModule.prototype.destroyDIV;
+WorldTownScreenHireDialogModule.prototype.destroyDIV = function ()
+{
+	this.mRRDismissLayout = null;	// removed along with the panel
+	rrTownHireDestroyDIV.call(this);
+};
+
+var rrTownHireUpdateDetailsPanelDismiss = WorldTownScreenHireDialogModule.prototype.updateDetailsPanel;
+WorldTownScreenHireDialogModule.prototype.updateDetailsPanel = function (_element)
+{
+	rrTownHireUpdateDetailsPanelDismiss.call(this, _element);
+	if (!this.mRRDismissLayout)
+		return;
+	var data = (_element !== null && _element !== undefined && _element.length > 0) ? _element.data('entry') : null;
+	if (data && data.IsTryoutDone && data.RR_Talents)
+	{
+		this.mRRDismissShownAt = new Date().getTime();
+		this.mRRDismissLayout.show();
+	}
+	else
+	{
+		this.mRRDismissLayout.hide();
+	}
+};
+
+WorldTownScreenHireDialogModule.prototype.rrDismissRosterEntry = function (_entryID)
+{
+	var self = this;
+	SQ.call(this.mSQHandle, 'onRRDismissRosterEntry', _entryID, function (_data)
+	{
+		if (!_data || _data.Result !== 0)
+		{
+			console.error('Reforged Retinue (Eye for Talent): could not dismiss the recruit');
+			return;
+		}
+
+		// As after a hire: take him off the list (which selects the next man) and refresh the screen
+		for (var i = 0; i < self.mRoster.length; ++i)
+		{
+			if (self.mRoster[i].ID === _entryID)
+			{
+				self.removeRosterEntry({ item: self.mRoster[i], index: i });
+				break;
+			}
+		}
+		self.mParent.loadAssetData(_data.Assets);
+		self.updateListEntryValues();
+		self.updateDetailsPanel(self.mSelectedEntry);
+	});
+};
