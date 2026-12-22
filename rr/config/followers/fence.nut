@@ -52,7 +52,7 @@
 			{ ID = "loot_trade_goods", Text = "Loot 25 trade goods from battles", Max = 25 },
 		],
 		[
-			{ ID = "defeat_noble_armies", Text = "Defeat 4 noble house armies", Max = 4 },
+			{ ID = "defeat_noble_armies", Text = "Defeat 4 noble house or city state armies", Max = 4 },	// ID kept for saves; southern armies count since 0.2.18
 		],
 		[
 			{ ID = "sell_trade_goods_value", Text = "Sell 10,000 crowns of trade goods", Max = 10000 },

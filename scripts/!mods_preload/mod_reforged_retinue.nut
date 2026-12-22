@@ -7,7 +7,7 @@
 ::RR <- {
 	ID = "mod_reforged_retinue",
 	Name = "Reforged Retinue",
-	Version = "0.2.17",	// keep in sync with the GitHub release tag
+	Version = "0.2.18",	// keep in sync with the GitHub release tag
 	GitHubURL = "https://github.com/Sile735/mod_reforged_retinue"
 };
 

@@ -120,6 +120,7 @@
 	if (landscape != null)
 		this.remember("landscapes", landscape, ["landscapes_half", "landscapes_all"]);
 
+	// nobles: armies of a noble house or a southern city state (Fence goal "defeat_noble_armies")
 	local beasts = false, nobles = 0, caravans = 0, camps = 0;
 	foreach (party in _info.Defeated)
 	{
@@ -127,7 +128,7 @@
 			beasts = true;
 		if (party.IsCaravan)
 			caravans++;
-		else if (party.FactionType == ::Const.FactionType.NobleHouse && !party.IsLocation)
+		else if ((party.FactionType == ::Const.FactionType.NobleHouse || party.FactionType == ::Const.FactionType.OrientalCityState) && !party.IsLocation)
 			nobles++;
 
 		if (party.IsLocation)
