@@ -19,7 +19,7 @@ Each follower takes over the jobs of three base-game followers.
 
 You still have **5 retinue slots**, so one follower is always left out.
 
-<img width="2044" height="1347" alt="image" src="https://github.com/user-attachments/assets/e0216a48-2cde-45e3-8f96-f72e48efcac0" />
+<img width="2047" height="1350" alt="image" src="https://github.com/user-attachments/assets/ef83fa2f-ead6-452e-8410-fb41d3eebd15" />
 
 
 ## Finding and hiring followers
