@@ -356,6 +356,9 @@ this.rr_follower <- this.inherit("scripts/retinue/follower", {
 			ret.push({ id = 10 + i, type = "text", icon = "ui/icons/special.png", text = effect });
 		}
 		ret.push({ id = 3, type = "hint", icon = "ui/icons/mouse_left_button.png", text = "Open Hiring Screen to replace" });
+		// The Fence's Mobile Shop: right-click the seat for the Taxidermist (rr/ui/follower_screen.nut)
+		if (this.m.ID == "follower.rr_fence" && ::RR.MobileShop.isAvailable())
+			ret.push({ id = 4, type = "hint", icon = "ui/icons/mouse_right_button.png", text = "Open the Taxidermist" });
 		return ret;
 	}
 

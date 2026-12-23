@@ -11,8 +11,13 @@
 	foreach (perk in _f.getDef().Perks)
 	{
 		local needs = [];
+		local reachable = true;	// every required perk learned
 		foreach (id in perk.Needs)
+		{
 			needs.push(_f.getPerkDef(id).Name);
+			if (!_f.hasPerk(id))
+				reachable = false;
+		}
 		local place = perk.ID in layout ? layout[perk.ID] : { X = 50, Y = 50, Icon = "special" };
 		perks.push({
 			ID = perk.ID,
@@ -24,6 +29,7 @@
 			IsBase = "IsBase" in perk && perk.IsBase,
 			Owned = _f.hasPerk(perk.ID),
 			CanLearn = _f.canLearn(perk.ID),
+			Reachable = reachable,
 			X = place.X,
 			Y = place.Y,
 			Icon = place.Icon.find("/") != null ? place.Icon : "ui/icons/" + place.Icon + ".png"	// a full path for any other picture
@@ -95,6 +101,7 @@
 		local follower = ::World.Retinue.getRRFollower(_data[0]);
 		if (follower == null)
 			return null;
+		::Tooltip.hide();
 		follower.learnPerk(_data[1]);
 		::World.State.updateTopbarAssets();
 		return ::RR.UI.getFollowerData(follower, _data[2]);
@@ -126,8 +133,92 @@
 		::RR.MobileShop.open();
 	}
 
+	// The "Unlock Perk" box is open (ui/mods/rr/follower_screen.js): Escape closes the box, not the camp
+	q.m.RR_PopupOpen <- false;
+	q.rr_setPopupOpen <- function( _open )
+	{
+		this.m.RR_PopupOpen = _open;
+	}
+
+	// Right-click on a seat in the camp (ui/mods/rr/follower_screen.js): the Fence opens the Taxidermist
+	// while Mobile Shop is learned; other seats do nothing
+	q.rr_onSlotRightClicked <- function( _slot )
+	{
+		if (this.isAnimating())
+			return;
+		local follower = ::World.Retinue.m.Slots[_slot];
+		if (follower != null && follower.getID() == "follower.rr_fence" && ::RR.MobileShop.isAvailable())
+			::RR.MobileShop.open();
+	}
+
 	q.rr_onBack <- function()
 	{
 		this.showMainDialog();
+	}
+});
+
+// While the "Unlock Perk" box is open, Escape closes only the box (the camp's Escape would leave the camp)
+::RR.HooksMod.hook("scripts/states/world_state", function(q) {
+	q.helper_handleCampfireScreenKeyInput = @(__original) { function helper_handleCampfireScreenKeyInput( _key )
+	{
+		local camp = this.m.CampfireScreen;
+		if (camp != null && camp.m.RR_PopupOpen)
+		{
+			if (_key.getKey() == 41)	// Escape
+				camp.m.JSHandle.asyncCall("rrClosePerkPopup", null);
+			return;
+		}
+		return __original(_key);
+	}}.helper_handleCampfireScreenKeyInput;
+});
+
+// A perk's tooltip in the follower screen: the game's tooltip box, as on a brother's perks
+::RR.Mod.Tooltips.setTooltips({
+	Follower = {
+		Perk = ::MSU.Class.CustomTooltip(function( _data ) {
+			local follower = ::World.Retinue.getRRFollower(_data.followerId);
+			if (follower == null)
+				return null;
+			local perk = follower.getPerkDef(_data.perkId);
+			if (perk == null)
+				return null;
+
+			local ret = [{ id = 1, type = "title", text = perk.Name }];
+			if ("Flavor" in perk && perk.Flavor != "")
+				ret.push({ id = 2, type = "description", text = "[i]" + perk.Flavor + "[/i]" });
+			ret.push({ id = 3, type = "description", text = perk.Description });
+
+			local owned = follower.hasPerk(perk.ID);
+			if (owned)
+			{
+				local isBase = "IsBase" in perk && perk.IsBase;
+				ret.push({ id = 10, type = "text", icon = "ui/icons/special.png", text = isBase ? "Base ability, always learned" : "Learned" });
+				return ret;
+			}
+
+			// Requirements: the missing ones in red
+			if (perk.Needs.len() > 0)
+			{
+				local names = "";
+				local missing = false;
+				foreach (i, id in perk.Needs)
+				{
+					local name = follower.getPerkDef(id).Name;
+					if (!follower.hasPerk(id))
+					{
+						name = "[color=" + ::Const.UI.Color.NegativeValue + "]" + name + "[/color]";
+						missing = true;
+					}
+					names += (i > 0 ? ", " : "") + name;
+				}
+				ret.push({ id = 11, type = "text", icon = missing ? "ui/tooltips/warning.png" : "ui/icons/special.png", text = "Requires " + names });
+			}
+
+			if (follower.canLearn(perk.ID))
+				ret.push({ id = 12, type = "hint", icon = "ui/icons/mouse_left_button.png", text = "Learn (1 perk point)" });
+			else if (follower.getFreePoints() <= 0)
+				ret.push({ id = 12, type = "text", icon = "ui/tooltips/warning.png", text = "[color=" + ::Const.UI.Color.NegativeValue + "]No perk points. Fulfil ambitions to earn one.[/color]" });
+			return ret;
+		})
 	}
 });

@@ -311,13 +311,15 @@
 	text-decoration: line-through;
 }
 
+/* Goal bars: the Relations screen's reputation bar (its images come from vanilla controls.css, same size) */
 .rr-bar
 {
 	position: relative;
-	height: 1.8rem;
+	width: 30.5rem;
+	max-width: 100%;
+	height: 2.6rem;
 	margin-top: 0.3rem;
-	background-color: #0b0806;
-	border: 0.1rem solid #a8834b;
+	overflow: hidden;
 }
 
 .rr-bar-fill
@@ -325,20 +327,20 @@
 	position: absolute;
 	left: 0;
 	top: 0;
-	bottom: 0;
-	background-color: #4f8f3b;
+	height: 100%;
+	z-index: 1;
 }
 
 .rr-bar-text
 {
 	position: absolute;
 	left: 0;
-	right: 0;
 	top: 0;
-	bottom: 0;
-	line-height: 1.6rem;
+	width: 100%;
+	height: 100%;
+	z-index: 3;
+	line-height: 2.2rem;
 	text-align: center;
-	color: #ffffff;
 }
 
 /* ----- Perk field ----- */
@@ -361,6 +363,16 @@
 	top: 0;
 	height: 51.7rem;
 	opacity: 0.3;
+}
+
+/* The arrows' layer covers the field, under the perks (the script draws them after measuring the perk names) */
+.rr-arrow-layer
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
 }
 
 /* Lines between perks: solid bars rotated in place (the script sets their angle) */
@@ -417,6 +429,9 @@
 	opacity: 1.0;
 }
 
+/* A perk, drawn like a brother's perk: a round dark medallion with the picture in it, the game's gold perk frame
+   (ui/perks/selection_frame.png) once learned or on mouse-over when it can be learned, the picture in grey until
+   learned, and faded like an unreachable row while its requirements are missing. Kept at the large 7rem size. */
 .rr-node
 {
 	position: absolute;
@@ -424,38 +439,56 @@
 	height: 7.0rem;
 	margin-left: -3.5rem;
 	margin-top: -3.5rem;
-	border-radius: 50%;
-	border: 0.4rem solid #5c4529;
-	background-color: #120c08;
-}
-
-.rr-node.is-base
-{
-	border-width: 0.6rem;
-}
-
-.rr-node.is-owned
-{
-	border-color: #e9c77d;
-	background-color: #3a2a17;
-	box-shadow: 0 0 1.4rem #e9c77d;
-}
-
-.rr-node.is-available
-{
-	border-color: #c9a45c;
-	-webkit-animation: rr-pulse 1.8s ease-in-out infinite;
-	animation: rr-pulse 1.8s ease-in-out infinite;
-}
-
-.rr-node.is-available:hover
-{
-	border-color: #fff2c4;
 }
 
 .rr-node.is-locked
 {
-	opacity: 0.55;
+	opacity: 0.33;
+}
+
+.rr-node-back
+{
+	position: absolute;
+	left: 0.2rem;
+	top: 0.2rem;
+	width: 6.6rem;
+	height: 6.6rem;
+	border-radius: 50%;
+	/* The game's perk medallion: the bevelled grey rim every perk icon has, on a dark disc
+	   (gfx/ui/rr/rr_perk_back.png, the rim taken from the game's own perk icons) */
+	background-image: url("coui://gfx/ui/rr/rr_perk_back.png");
+	background-size: 6.6rem 6.6rem;
+	background-repeat: no-repeat;
+	box-shadow: 0 0 0.6rem #000000;
+}
+
+/* Learned: the bevel turns gold (the same medallion, its rim in gold), with the bright ring and a steady gold glow */
+.rr-node.is-owned .rr-node-back
+{
+	background-image: url("coui://gfx/ui/rr/rr_perk_back_gold.png");
+	box-shadow: 0 0 1.4rem #e9c77d;
+}
+
+/* Can be learned now (as before): the medallion pulses gold, the ring shows dimmed and lights up on mouse-over */
+.rr-node.is-available .rr-node-back
+{
+	-webkit-animation: rr-pulse 1.8s ease-in-out infinite;
+	animation: rr-pulse 1.8s ease-in-out infinite;
+}
+
+.rr-node.is-available .rr-node-ring
+{
+	opacity: 0.5;
+}
+
+.rr-node.is-available:hover .rr-node-ring
+{
+	opacity: 1.0;
+}
+
+.rr-node.is-available .rr-node-name
+{
+	color: #fff2c4;
 }
 
 @-webkit-keyframes rr-pulse
@@ -481,16 +514,33 @@
 	height: 3.6rem;
 	margin-left: -1.8rem;
 	margin-top: -1.8rem;
+	z-index: 1;
 }
 
+.rr-node-ring
+{
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 7.0rem;
+	height: 7.0rem;
+	z-index: 2;
+}
+
+/* The learned ring, brighter than the game's plain frame */
+.rr-node.is-owned .rr-node-ring
+{
+	-webkit-filter: brightness(1.6) saturate(1.2);
+}
+
+/* A perk's name, on one line; the script moves it around its perk so it stays clear of the arrows (rrPlaceNames) */
 .rr-node-name
 {
 	position: absolute;
-	left: -6.0rem;
-	right: -6.0rem;
+	left: 0;
 	top: 7.0rem;
+	white-space: nowrap;
 	line-height: 2.0rem;
-	text-align: center;
 	color: #dccaa4;
 	text-shadow: 0 0 0.3rem #000000;
 }
@@ -539,51 +589,85 @@
 	font-style: italic;
 }
 
-.rr-tip
+/* ----- "Unlock Perk": the box a brother's perk tree shows (sizes from the game's character_screen_perks_module.css) ----- */
+
+.ui-control.popup-dialog.rr-unlock-perk-popup
+{
+	width: 60.0rem;
+	height: 30.0rem;
+	background-image: url("coui://gfx/ui/skin/popup_background_600x300.png");
+	background-size: 60.0rem 30.0rem;
+	background-repeat: no-repeat;
+}
+
+.ui-control.popup-dialog .rr-unlock-perk-content
+{
+	top: -2.0rem;
+	width: 60.0rem;
+	height: 17.7rem;
+	padding: 0 0.6rem;
+	position: relative;
+	float: left;
+}
+
+.rr-unlock-perk-content .rr-unlock-left
+{
+	width: 8.0rem;
+	height: 7.0rem;
+	margin-top: 0.6rem;
+	position: relative;
+	float: left;
+}
+
+.rr-unlock-perk-content .rr-unlock-back
 {
 	position: absolute;
-	width: 34.0rem;
-	padding: 1.0rem 1.2rem;
-	background-color: rgba(20, 14, 9, 0.96);
-	border: 0.1rem solid #a8834b;
-	z-index: 10;
+	left: 0.7rem;
+	top: 0.2rem;
+	width: 6.6rem;
+	height: 6.6rem;
+	border-radius: 50%;
+	background-image: url("coui://gfx/ui/rr/rr_perk_back.png");
+	background-size: 6.6rem 6.6rem;
+	background-repeat: no-repeat;
 }
 
-.rr-tip-title
+.rr-unlock-perk-content .rr-unlock-icon
 {
-	line-height: 2.6rem;
+	position: absolute;
+	left: 2.2rem;
+	top: 1.7rem;
+	width: 3.6rem;
+	height: 3.6rem;
+	z-index: 1;
 }
 
-.rr-tip-state
+.rr-unlock-perk-content .rr-unlock-ring
 {
-	color: #8f7e5f;
-	font-style: italic;
-	line-height: 2.0rem;
+	position: absolute;
+	left: 0.5rem;
+	top: 0;
+	width: 7.0rem;
+	height: 7.0rem;
+	z-index: 2;
+}
+
+.rr-unlock-perk-content .rr-unlock-right
+{
+	position: relative;
+	overflow: hidden;
+	padding-right: 1.0rem;
+}
+
+.rr-unlock-perk-content .rr-unlock-name
+{
+	line-height: 4.4rem;
+}
+
+.rr-unlock-perk-content .rr-unlock-flavor
+{
+	color: #a8946c;
 	margin-bottom: 0.4rem;
-}
-
-.rr-tip-text
-{
-	line-height: 2.0rem;
-}
-
-.rr-tip-req
-{
-	margin-top: 0.4rem;
-	line-height: 2.0rem;
-	color: #8f7e5f;
-}
-
-.rr-tip-req.is-bad
-{
-	color: #c45b4b;
-}
-
-.rr-tip-act
-{
-	margin-top: 0.4rem;
-	line-height: 2.0rem;
-	color: #7fc46b;
 }
 
 /* ----- The Fence's Mobile Shop ----- */
@@ -592,15 +676,6 @@
 .rr-follower-dialog .rr-footer-button.is-shop
 {
 	left: -20.0rem;
-}
-
-/* A perk's flavor line, small and in italics under its name in the tooltip */
-.rr-tip-flavor
-{
-	font-style: italic;
-	color: #a8946c;
-	line-height: 1.6rem;
-	margin: 0.2rem 0 0.4rem 0;
 }
 
 /* The food icon inside a follower tooltip's upkeep line ("eats [food] 3 daily"): small, like the coin before the wage */

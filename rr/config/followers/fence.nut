@@ -27,7 +27,7 @@
 		{ ID = "strong_stomachs", Name = "Strong Stomachs", Flavor = "One more swig won't hurt. Probably.", Needs = ["snake_oil"],
 			Description = "Potions sit better: half the sicknesses from drinking them pass, the rest are shorter, anatomist potions make men sick for half as long, and addiction comes slower." },
 		{ ID = "mobile_shop", Name = "Mobile Shop", Flavor = "Hooks, knives and a stained apron, always packed and ready.", Needs = ["efficient_harvesting"],
-			Description = "Craft at the taxidermist anywhere on the map, from the Fence's screen." },
+			Description = "Craft at the taxidermist anywhere on the map: right-click the Fence in the camp, or use the button on the Fence's screen." },
 	],
 
 	// 9 steps of 1-2 goals; a step pays 1 perk point once all of its goals are done. Goals count in any order.

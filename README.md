@@ -47,7 +47,7 @@ Click a follower in your camp to open its screen: the perk tree, the story so fa
 Some perks add something new to the game:
 - **Loose Tongues** (Herald): when a paid tavern rumor names a place, **Grease a Palm** to have it marked on your map.
 - **Freed Captives** (Marshal): a cleared camp may hold a prisoner who joins for a quarter of his price. He is always someone your origin could hire (Peasant Militia: lowborn only).
-- **Mobile Shop** (Fence): open the Taxidermist from the Fence's screen, wherever you are (needs the Beasts & Exploration DLC).
+- **Mobile Shop** (Fence): open the Taxidermist wherever you are: right-click the Fence in the camp, or use the button on the Fence's screen (needs the Beasts & Exploration DLC).
 - **Camp Kitchen** (Warden): while camped, grain is baked into bread and strange meat is salted into **Cured Meat**.
 - **Net Mender** (Armorer): reinforced nets come back after the fight. If you use the mod *Reusable Reinforced Nets*, that mod does this for everyone instead.
 - **Eye for Talent** (Marshal): a tryout in town shows the recruit's talents, and you can dismiss him if you don't like what you see. If another mod already shows them, its display is kept.
@@ -131,7 +131,7 @@ Every follower's 10 perks. The base ability is known from the start; the others 
 | **Caravan Watch** | None | Some caravans stay visible on the map at all times. |
 | **Efficient Harvesting** | None | Beasts leave their trophies behind more often. |
 | **Strong Stomachs** | Snake Oil | Potions sit better: half the sicknesses from drinking them pass, the rest are shorter, anatomist potions make men sick for half as long, and addiction comes slower. |
-| **Mobile Shop** | Efficient Harvesting | Craft at the taxidermist anywhere on the map, from the Fence's screen. |
+| **Mobile Shop** | Efficient Harvesting | Craft at the taxidermist anywhere on the map: right-click the Fence in the camp, or use the button on the Fence's screen. |
 
 #### The Warden
 
@@ -178,6 +178,14 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 ---
 
 ## Changelog
+
+**0.2.19**
+- Follower screen: the perk tree looks and works more like a brother's. Perks sit on the game's bevelled perk medallion, grey until learned. A learned perk turns gold: gold bevel, golden inside, bright gold ring and glow. A perk you can learn now pulses gold and lights its ring when you point at it. Perks whose requirements are missing are faded
+- Follower screen: clicking a perk asks first, in the game's "Unlock Perk" box (OK / Cancel; Escape closes only the box). Perk tooltips use the game's own tooltip box
+- Follower screen: perk names move around their perk so they never sit on an arrow
+- Follower screen: the ambition progress bars look like the reputation bars of the Relations screen
+- Follower screen: a tier already passed reads "Complete" instead of "Reached"
+- Fence: with Mobile Shop, right-click the Fence in the camp to open the Taxidermist (the button on the Fence's screen still works)
 
 **0.2.18**
 - Fence: "Defeat 4 noble house armies" is now "Defeat 4 noble house or city state armies": armies of the southern city states count too
