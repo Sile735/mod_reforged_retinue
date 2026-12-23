@@ -183,18 +183,17 @@
 			if (perk == null)
 				return null;
 
+			// As before 0.2.19: the flavour line in a muted gold, then whether the perk is learned, then what it does
+			local owned = follower.hasPerk(perk.ID);
+			local isBase = "IsBase" in perk && perk.IsBase;
 			local ret = [{ id = 1, type = "title", text = perk.Name }];
 			if ("Flavor" in perk && perk.Flavor != "")
-				ret.push({ id = 2, type = "description", text = "[i]" + perk.Flavor + "[/i]" });
-			ret.push({ id = 3, type = "description", text = perk.Description });
+				ret.push({ id = 2, type = "description", text = "[color=#a8946c]" + perk.Flavor + "[/color]" });
+			ret.push({ id = 3, type = "description", text = "[color=#8f7e5f]" + (isBase ? "Base ability, always learned" : (owned ? "Learned" : "Not learned")) + "[/color]" });
+			ret.push({ id = 4, type = "description", text = perk.Description });
 
-			local owned = follower.hasPerk(perk.ID);
 			if (owned)
-			{
-				local isBase = "IsBase" in perk && perk.IsBase;
-				ret.push({ id = 10, type = "text", icon = "ui/icons/special.png", text = isBase ? "Base ability, always learned" : "Learned" });
 				return ret;
-			}
 
 			// Requirements: the missing ones in red
 			if (perk.Needs.len() > 0)

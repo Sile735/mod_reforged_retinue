@@ -179,6 +179,9 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 
 ## Changelog
 
+**0.2.20**
+- Perk tooltips: the flavour line, whether the perk is learned and what it does are set apart again, as before 0.2.19
+
 **0.2.19**
 - Follower screen: the perk tree looks and works more like a brother's. Perks sit on the game's bevelled perk medallion, grey until learned. A learned perk turns gold: gold bevel, golden inside, bright gold ring and glow. A perk you can learn now pulses gold and lights its ring when you point at it. Perks whose requirements are missing are faded
 - Follower screen: clicking a perk asks first, in the game's "Unlock Perk" box (OK / Cancel; Escape closes only the box). Perk tooltips use the game's own tooltip box
