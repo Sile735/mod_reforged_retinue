@@ -54,7 +54,7 @@
 	if (_f.hasPerk("field_salvage")) _assets.m.IsRecoveringArmor = true;
 	if (_f.hasPerk("arrow_gathering")) _assets.m.IsRecoveringAmmo = true;
 	if (_f.hasPerk("spare_parts")) _assets.m.ArmorPartsPerArmor *= 0.8;
-	// salvagers_eye, fair_appraisal, net_mender: rr/hooks/perks_armorer.nut
+	// hardened_steel, fair_appraisal, net_mender: rr/hooks/perks_armorer.nut
 	// Twice the base game's Quartermaster, as in Better Cart and Quartermaster (integrated into this mod)
 	if (_f.hasPerk("packed_stores"))
 	{

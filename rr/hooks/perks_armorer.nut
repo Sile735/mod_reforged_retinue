@@ -1,32 +1,20 @@
-// The Armorer's perks that need their own hooks: Salvager's Eye, Fair Appraisal, Net Mender.
+// The Armorer's perks that need their own hooks: Hardened Steel, Fair Appraisal, Net Mender.
 // (Repairs, salvage, stores and Spare Parts work through the asset manager: rr/perks/effects.nut.)
 
-// ----- Salvager's Eye: enemy armor and helmets are left behind more often -----
-// The base game drops an enemy's armor only while enough of it is intact (armor.isDroppedAsLoot,
-// helmet.isDroppedAsLoot). With the perk, a piece the base game would throw away is still kept 1 time in 3,
-// as long as anything of it is left.
-::RR.SalvagersEyeChance <- 33;
-local salvagersEye = function( _item, _dropped )
-{
-	if (_dropped || !_item.m.IsDroppedAsLoot || _item.m.Condition <= 0)
-		return _dropped;
-	if (_item.m.LastEquippedByFaction == ::Const.Faction.Player || !("State" in ::Tactical) || ::Tactical.State == null || ::Tactical.State.isScenarioMode())
-		return _dropped;
-	if (!::RR.hasPerk("follower.rr_armorer", "salvagers_eye"))
-		return _dropped;
-	return ::Math.rand(1, 100) <= ::RR.SalvagersEyeChance;
-};
-::RR.HooksMod.hook("scripts/items/armor/armor", function(q) {
-	q.isDroppedAsLoot = @(__original) { function isDroppedAsLoot()
+// ----- Hardened Steel: your men's weapons lose 1 less durability when attacking -----
+// The base game wears a weapon down only through weapon.lowerCondition, called when one of your men attacks:
+// 3 for a melee hit on armor (Const.Combat.WeaponDurabilityLossOnHit; also each head of the three-headed flail),
+// 2 for each shot or throw (WeaponDurabilityLossOnUse). With the perk, each of these is 1 less.
+::RR.HardenedSteelReduction <- 1.0;
+::RR.HooksMod.hook("scripts/items/weapons/weapon", function(q) {
+	q.lowerCondition = @(__original) { function lowerCondition( _value = ::Const.Combat.WeaponDurabilityLossOnHit )
 	{
-		return salvagersEye(this, __original());
-	}}.isDroppedAsLoot;
-});
-::RR.HooksMod.hook("scripts/items/helmets/helmet", function(q) {
-	q.isDroppedAsLoot = @(__original) { function isDroppedAsLoot()
-	{
-		return salvagersEye(this, __original());
-	}}.isDroppedAsLoot;
+		local container = this.getContainer();
+		if (container != null && container.getActor() != null && !container.getActor().isNull() && container.getActor().isPlayerControlled()
+			&& ::RR.hasPerk("follower.rr_armorer", "hardened_steel"))
+			_value = ::Math.maxf(0.0, _value - ::RR.HardenedSteelReduction);
+		return __original(_value);
+	}}.lowerCondition;
 });
 
 // ----- Fair Appraisal: damaged items sell as if 20% more of them were intact, up to full value -----

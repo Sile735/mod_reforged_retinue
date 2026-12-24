@@ -96,7 +96,7 @@ Every follower's 10 perks. The base ability is known from the start; the others 
 | **Mending the Fallen** | Hammer and Anvil | Your men's gear is never lost: when a man falls, his armor, helmet, shield and weapon are always left behind, and a shield broken in battle can be picked up and mended afterwards. |
 | **Spare Parts** | Hammer and Anvil | Repairs use 20% fewer tools. |
 | **Field Salvage** | None | Recover tools from every armor you destroy in battle. |
-| **Salvager's Eye** | Field Salvage | Enemy armor and helmets are left behind more often after battle. |
+| **Hardened Steel** | Field Salvage | Your men's weapons lose 1 less durability when attacking: 2 instead of 3 for a melee hit, 1 instead of 2 for a shot or throw. |
 | **Arrow Gathering** | None | Recover part of the ammunition used in battle. |
 | **Packed Stores** | None | Carry 100 more medical supplies and 100 more tools. |
 | **Ammo Wagon** | Packed Stores | Carry 200 more ammunition. |
@@ -178,6 +178,10 @@ Each release also has a **testing** zip (`mod_reforged_retinue_testing-<version>
 ---
 
 ## Changelog
+
+**0.2.21**
+- Perk tooltips in the follower screen: back to the box they had before 0.2.19 (flavour in italics, learned or not, what the perk does, requirements)
+- The Armorer: Salvager's Eye is replaced by **Hardened Steel**: your men's weapons lose 1 less durability when attacking (2 instead of 3 for a melee hit, 1 instead of 2 for a shot or throw). A save that had Salvager's Eye gets Hardened Steel
 
 **0.2.20**
 - Perk tooltips: the flavour line, whether the perk is learned and what it does are set apart again, as before 0.2.19

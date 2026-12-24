@@ -33,7 +33,7 @@
 		mending_the_fallen = { X = 380, Y = 150, Icon = "armor_body" },
 		spare_parts = { X = 330, Y = 360, Icon = "asset_supplies" },
 		field_salvage = { X = 90, Y = 140, Icon = "armor_damage" },
-		salvagers_eye = { X = 240, Y = 60, Icon = "armor_head" },
+		hardened_steel = { X = 240, Y = 60, Icon = "damage_dealt" },
 		packed_stores = { X = 90, Y = 300, Icon = "asset_medicine" },
 		ammo_wagon = { X = 180, Y = 420, Icon = "asset_ammo" },
 		arrow_gathering = { X = 470, Y = 420, Icon = "ammo" },
