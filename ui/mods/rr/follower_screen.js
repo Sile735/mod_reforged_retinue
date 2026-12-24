@@ -286,7 +286,6 @@ WorldCampfireScreen.prototype.rrCloseFollower = function ()
 	this.rrClosePerkPopup();
 	if (this.mRRLayer !== undefined && this.mRRLayer !== null)
 	{
-		this.mRRLayer.find('.rr-node').unbindTooltip();
 		this.mRRLayer.empty();
 		this.mRRLayer.remove();
 	}
@@ -317,7 +316,6 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	this.mRRDialog.find('.header .title').first().html(_data.Title);
 
 	var content = this.mRRDialog.findDialogContentContainer();
-	content.find('.rr-node').unbindTooltip();
 	content.empty();
 
 	// ----- Tier track across the top: five badges joined by arrows -----
@@ -407,6 +405,7 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 	field.append(arrowLayer);
 	var arrowSegments = this.rrDrawArrows(arrowLayer, _data.Perks, byId);
 	var nameLabels = [];
+	var tip = $('<div class="rr-tip display-none"/>');
 
 	// Perks look like a brother's: a gold ring once learned (the game's own perk frame), the picture in grey until
 	// then, and faded while its requirements are missing. A perk that can be learned gets the ring on mouse-over.
@@ -427,14 +426,49 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 			field.append(node);
 			nameLabels.push({ Perk: perk, Span: name, Div: nameDiv });
 
-			// The game's tooltip box, as on a brother's perks (rr/ui/follower_screen.nut builds it)
-			node.bindTooltip({ contentType: 'msu-generic', modId: 'mod_reforged_retinue', elementId: 'Follower.Perk', followerId: self.mRRData.ID, perkId: perk.ID });
+			node.mouseenter(function ()
+			{
+				var html = '<div class="rr-tip-title title-font-normal font-bold font-color-title">' + perk.Name + '</div>';
+				if (perk.Flavor)
+					html += '<div class="rr-tip-flavor text-font-small">' + perk.Flavor + '</div>';
+				html += '<div class="rr-tip-state text-font-small">' + (perk.IsBase ? 'Base ability, always learned' : (perk.Owned ? 'Learned' : 'Not learned')) + '</div>';
+				html += '<div class="rr-tip-text text-font-normal font-color-description">' + perk.Description + '</div>';
+				if (perk.NeedsNames.length > 0)
+					html += '<div class="rr-tip-req text-font-small">Requires: ' + perk.NeedsNames.join(', ') + '</div>';
+				if (perk.CanLearn)
+					html += '<div class="rr-tip-act text-font-small">Click to learn (1 perk point)</div>';
+				else if (!perk.Owned && self.mRRData.FreePoints <= 0)
+					html += '<div class="rr-tip-req is-bad text-font-small">No perk points. Fulfil ambitions to earn one.</div>';
+				tip.html(html);
+				// Show the tip beside the perk, on whichever side has room
+				var left = perk.X < 420 ? perk.X + 40 : perk.X - 330;
+				var top = Math.min(perk.Y - 20, 430);
+				tip.css({ left: RRFollowerScreen.toRem(left), top: RRFollowerScreen.toRem(top) });
+				tip.removeClass('display-none');
+				// Keep the whole tip visible: the perk field cuts off anything past its edges, and the window's bottom
+				// border may cover its lower part. A tip that would run past either is moved up until it fits.
+				var fieldTop = field.offset().top;
+				var bottom = fieldTop + field.innerHeight();
+				var footer = field.closest('.ui-control.dialog').find('.footer');
+				if (footer.length > 0 && footer.offset().top > fieldTop)
+					bottom = Math.min(bottom, footer.offset().top);
+				var margin = 8;
+				var maxTop = bottom - fieldTop - tip.outerHeight() - margin;
+				var topPx = tip.position().top;
+				if (topPx > maxTop)
+					tip.css({ top: Math.max(margin, maxTop) + 'px' });
+			});
+			node.mouseleave(function ()
+			{
+				tip.addClass('display-none');
+			});
 
 			if (perk.CanLearn)
 			{
 				// As for a brother: the game's "Unlock Perk" box asks first
 				node.click(function ()
 				{
+					tip.addClass('display-none');
 					self.rrShowPerkPopup(perk);
 				});
 			}
@@ -452,6 +486,8 @@ WorldCampfireScreen.prototype.rrFillFollowerInner = function (_data)
 		? _data.NextTier.Name + ' at ' + _data.NextTier.Points + ' perk points earned (' + _data.Earned + ' / ' + _data.NextTier.Points + ')'
 		: 'Every perk point earned';
 	field.append($('<div class="rr-next text-font-small">' + nextText + '</div>'));
+
+	field.append(tip);
 
 	// The Fence's Mobile Shop: a Taxidermist button in the footer while the perk is learned
 	var footer = this.mRRDialog.findDialogFooterContainer().find('.rr-button-bar');

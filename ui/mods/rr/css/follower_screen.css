@@ -670,6 +670,63 @@
 	margin-bottom: 0.4rem;
 }
 
+/* ----- The perk tip: the box shown beside a perk on mouse-over (as before 0.2.19) ----- */
+
+.rr-tip
+{
+	position: absolute;
+	width: 34.0rem;
+	padding: 1.0rem 1.2rem;
+	background-color: rgba(20, 14, 9, 0.96);
+	border: 0.1rem solid #a8834b;
+	z-index: 10;
+}
+
+.rr-tip-title
+{
+	line-height: 2.6rem;
+}
+
+.rr-tip-state
+{
+	color: #8f7e5f;
+	font-style: italic;
+	line-height: 2.0rem;
+	margin-bottom: 0.4rem;
+}
+
+.rr-tip-text
+{
+	line-height: 2.0rem;
+}
+
+.rr-tip-req
+{
+	margin-top: 0.4rem;
+	line-height: 2.0rem;
+	color: #8f7e5f;
+}
+
+.rr-tip-req.is-bad
+{
+	color: #c45b4b;
+}
+
+.rr-tip-act
+{
+	margin-top: 0.4rem;
+	line-height: 2.0rem;
+	color: #7fc46b;
+}
+
+.rr-tip-flavor
+{
+	font-style: italic;
+	color: #a8946c;
+	line-height: 1.6rem;
+	margin: 0.2rem 0 0.4rem 0;
+}
+
 /* ----- The Fence's Mobile Shop ----- */
 
 /* The Taxidermist button sits left of Back, outside the three centred buttons */

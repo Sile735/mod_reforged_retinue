@@ -5,7 +5,8 @@
 
 // Perks replaced by another in a later version: a save that owns the old one gets the new one (rr_follower.setStateTable)
 ::RR.RenamedPerks <- {
-	signing_bonus = "word_gets_around"		// 0.2.12: the Marshal's Signing Bonus became Word Gets Around
+	signing_bonus = "word_gets_around",		// 0.2.12: the Marshal's Signing Bonus became Word Gets Around
+	salvagers_eye = "hardened_steel"		// 0.2.21: the Armorer's Salvager's Eye became Hardened Steel
 };
 
 ::RR.Const <- {
